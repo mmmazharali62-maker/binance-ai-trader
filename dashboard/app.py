@@ -1,6 +1,15 @@
 """Read-only Binance market dashboard and research backtest. Never places orders."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Streamlit executes this file from the dashboard/ directory. Add the
+# repository root so sibling packages (strategy, config, exchange, etc.) resolve.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import pandas as pd
 import streamlit as st
 
