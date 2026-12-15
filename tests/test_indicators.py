@@ -13,3 +13,13 @@ def test_short_history_waits():
 
 def test_risk_limits_are_valid():
     RiskLimits().validate()
+
+def test_rsi_is_defined_for_monotonically_rising_prices():
+    df = pd.DataFrame({"close": [100 + i * 0.5 for i in range(80)], "volume": [100] * 80})
+    result = add_indicators(df)
+    assert result["rsi"].iloc[-1] == 100
+
+def test_rsi_is_neutral_for_flat_prices():
+    df = pd.DataFrame({"close": [100] * 80, "volume": [100] * 80})
+    result = add_indicators(df)
+    assert result["rsi"].iloc[-1] == 50
