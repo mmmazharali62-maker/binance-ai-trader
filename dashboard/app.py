@@ -4,6 +4,8 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from paper_trading.portfolio import PaperPortfolio
+
 from backtest.engine import run_backtest
 from config.settings import SETTINGS
 from exchange.public_client import BinancePublicClient
@@ -107,6 +109,78 @@ if st.button("Run backtest on fetched candles"):
             st.warning(result["note"])
         except Exception as exc:
             st.error(f"Backtest could not run: {exc}")
+
+st.divider()
+st.subheader("Paper wallet — simulated orders only")
+st.caption(
+    "This wallet exists only in the current Streamlit session. It is not connected to Binance, "
+    "does not persist after a session reset, and never sends real orders."
+)
+if "paper_wallet" not in st.session_state:
+    st.session_state["paper_wallet"] = PaperPortfolio(starting_cash=1000.0, fee_rate=0.001)
+
+wallet = st.session_state["paper_wallet"]
+paper_price = None
+if market and market["symbol"] == symbol and market["interval"] == interval:
+    paper_price = float(market["candles"].iloc[-1]["close"])
+
+if paper_price and paper_price > 0:
+    st.metric(f"Paper mark price — {symbol}", f"{paper_price:,.8g} USDT")
+    buy_amount = st.number_input(
+        "Simulated buy amount (USDT)", min_value=1.0,
+        max_value=float(max(wallet.cash, 1.0)), value=float(min(25.0, max(wallet.cash, 1.0))),
+        step=1.0, key="paper_buy_amount"
+    )
+    if st.button("Simulate BUY", disabled=wallet.cash < 1.0):
+        try:
+            wallet.buy(symbol, buy_amount, paper_price)
+            st.success("Paper BUY recorded. No Binance order was sent.")
+        except ValueError as exc:
+            st.error(str(exc))
+
+    position = wallet.positions.get(symbol)
+    if position:
+        st.write(f'Open {symbol} quantity: {position["quantity"]:.8g}')
+        sell_qty = st.number_input(
+            "Simulated sell quantity", min_value=0.00000001,
+            max_value=float(position["quantity"]), value=float(position["quantity"]),
+            format="%.8f", key=f"paper_sell_{symbol}"
+        )
+        if st.button("Simulate SELL"):
+            try:
+                trade = wallet.sell(symbol, sell_qty, paper_price)
+                st.success(f'Paper SELL recorded. Realized P/L: {trade["realized_pnl"]:.4f} USDT. No Binance order was sent.')
+            except ValueError as exc:
+                st.error(str(exc))
+else:
+    st.info("Fetch public market data for the selected pair before simulating paper orders.")
+
+mark_prices = {}
+for held_symbol in wallet.positions:
+    if market and market["symbol"] == held_symbol:
+        mark_prices[held_symbol] = float(market["candles"].iloc[-1]["close"])
+paper_equity = None
+if not wallet.positions:
+    paper_equity = wallet.cash
+elif len(mark_prices) == len(wallet.positions):
+    paper_equity = wallet.equity(mark_prices)
+
+w1, w2, w3 = st.columns(3)
+w1.metric("Paper cash", f"{wallet.cash:,.2f} USDT")
+w2.metric("Paper equity", f"{paper_equity:,.2f} USDT" if paper_equity is not None else "Fetch held-pair prices")
+w3.metric("Simulated trades", str(len(wallet.trades)))
+if wallet.positions:
+    st.write("Open paper positions")
+    st.dataframe(pd.DataFrame([
+        {"symbol": key, "quantity": value["quantity"], "cost_basis": value["cost_basis"]}
+        for key, value in wallet.positions.items()
+    ]), use_container_width=True)
+if wallet.trades:
+    st.write("Paper trade history")
+    st.dataframe(pd.DataFrame(wallet.trades), use_container_width=True)
+if st.button("Reset paper wallet to 1,000 USDT"):
+    st.session_state["paper_wallet"] = PaperPortfolio(starting_cash=1000.0, fee_rate=0.001)
+    st.rerun()
 
 st.divider()
 st.subheader("Safety status")
