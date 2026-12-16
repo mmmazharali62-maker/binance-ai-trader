@@ -1,38 +1,45 @@
 {
-  "generated_at_utc": "2026-12-16T18:21:32.295957+00:00",
+  "generated_at_utc": "2026-12-16T18:24:22.680189+00:00",
   "mode": "PAPER / READ-ONLY",
   "orders_enabled": false,
   "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
   "results": [
     {
       "symbol": "BTCUSDT",
-      "price": 42713.9,
+      "price": 42661.38,
       "high": 42773.61,
       "low": 42507.0,
       "candle_time": "1797444000000.0",
-      "rsi_1h": 27.18,
+      "rsi_1h": 26.55,
       "trend_15m": "DOWN",
       "trend_4h": "DOWN",
       "decision": {
         "alignment_score": 0,
         "assessment": "WEAK ALIGNMENT",
+        "breakdown": {
+          "trend_4h": 0,
+          "trend_15m": 0,
+          "rsi_1h": 0
+        },
+        "summary": "The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist.",
         "reasons": [],
         "warnings": [
           "4h trend is not upward.",
           "15m trend is not upward.",
           "1h RSI is below the preferred momentum band."
         ],
-        "score_type": "rule-based alignment; not win probability"
+        "score_type": "rule-based alignment; not win probability",
+        "orders_enabled": false
       },
-      "support": 42675.15,
+      "support": 42547.49,
       "resistance": 42773.61,
       "trade_plan": {
-        "entry_reference": 42713.9,
-        "stop_reference": 41935.7696164,
-        "take_profit_reference": 44270.1607672,
+        "entry_reference": 42661.38,
+        "stop_reference": 41883.2496164,
+        "take_profit_reference": 44217.6407672,
         "risk_reward": 2.0,
-        "risk_distance_pct": 1.822,
-        "support": 42675.15,
+        "risk_distance_pct": 1.824,
+        "support": 42547.49,
         "resistance": 42773.61,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
@@ -42,34 +49,41 @@
     },
     {
       "symbol": "ETHUSDT",
-      "price": 1319.97,
-      "high": 1320.47,
+      "price": 1319.4,
+      "high": 1321.26,
       "low": 1313.76,
       "candle_time": "1797444000000.0",
-      "rsi_1h": 28.01,
+      "rsi_1h": 27.66,
       "trend_15m": "DOWN",
       "trend_4h": "DOWN",
       "decision": {
         "alignment_score": 0,
         "assessment": "WEAK ALIGNMENT",
+        "breakdown": {
+          "trend_4h": 0,
+          "trend_15m": 0,
+          "rsi_1h": 0
+        },
+        "summary": "The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist.",
         "reasons": [],
         "warnings": [
           "4h trend is not upward.",
           "15m trend is not upward.",
           "1h RSI is below the preferred momentum band."
         ],
-        "score_type": "rule-based alignment; not win probability"
+        "score_type": "rule-based alignment; not win probability",
+        "orders_enabled": false
       },
       "support": 1313.76,
-      "resistance": 1320.47,
+      "resistance": 1321.26,
       "trade_plan": {
-        "entry_reference": 1319.97,
-        "stop_reference": 1294.4556165,
-        "take_profit_reference": 1370.99876699,
+        "entry_reference": 1319.4,
+        "stop_reference": 1293.80097365,
+        "take_profit_reference": 1370.59805271,
         "risk_reward": 2.0,
-        "risk_distance_pct": 1.933,
+        "risk_distance_pct": 1.94,
         "support": 1313.76,
-        "resistance": 1320.47,
+        "resistance": 1321.26,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
       },
@@ -78,33 +92,40 @@
     },
     {
       "symbol": "BNBUSDT",
-      "price": 418.22,
+      "price": 417.56,
       "high": 418.58,
       "low": 416.51,
       "candle_time": "1797444000000.0",
-      "rsi_1h": 28.23,
+      "rsi_1h": 26.13,
       "trend_15m": "DOWN",
       "trend_4h": "DOWN",
       "decision": {
         "alignment_score": 0,
         "assessment": "WEAK ALIGNMENT",
+        "breakdown": {
+          "trend_4h": 0,
+          "trend_15m": 0,
+          "rsi_1h": 0
+        },
+        "summary": "The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist.",
         "reasons": [],
         "warnings": [
           "4h trend is not upward.",
           "15m trend is not upward.",
           "1h RSI is below the preferred momentum band."
         ],
-        "score_type": "rule-based alignment; not win probability"
+        "score_type": "rule-based alignment; not win probability",
+        "orders_enabled": false
       },
-      "support": 417.57,
+      "support": 417.4,
       "resistance": 418.58,
       "trade_plan": {
-        "entry_reference": 418.22,
-        "stop_reference": 412.03158181,
-        "take_profit_reference": 430.59683638,
+        "entry_reference": 417.56,
+        "stop_reference": 411.37158181,
+        "take_profit_reference": 429.93683638,
         "risk_reward": 2.0,
-        "risk_distance_pct": 1.48,
-        "support": 417.57,
+        "risk_distance_pct": 1.482,
+        "support": 417.4,
         "resistance": 418.58,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
@@ -114,32 +135,39 @@
     },
     {
       "symbol": "SOLUSDT",
-      "price": 53.23,
+      "price": 53.16,
       "high": 53.27,
       "low": 52.97,
       "candle_time": "1797444000000.0",
-      "rsi_1h": 29.28,
+      "rsi_1h": 28.16,
       "trend_15m": "DOWN",
       "trend_4h": "DOWN",
       "decision": {
         "alignment_score": 0,
         "assessment": "WEAK ALIGNMENT",
+        "breakdown": {
+          "trend_4h": 0,
+          "trend_15m": 0,
+          "rsi_1h": 0
+        },
+        "summary": "The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist.",
         "reasons": [],
         "warnings": [
           "4h trend is not upward.",
           "15m trend is not upward.",
           "1h RSI is below the preferred momentum band."
         ],
-        "score_type": "rule-based alignment; not win probability"
+        "score_type": "rule-based alignment; not win probability",
+        "orders_enabled": false
       },
       "support": 53.08,
       "resistance": 53.27,
       "trade_plan": {
-        "entry_reference": 53.23,
-        "stop_reference": 52.2899093,
-        "take_profit_reference": 55.1101814,
+        "entry_reference": 53.16,
+        "stop_reference": 52.2199093,
+        "take_profit_reference": 55.0401814,
         "risk_reward": 2.0,
-        "risk_distance_pct": 1.766,
+        "risk_distance_pct": 1.768,
         "support": 53.08,
         "resistance": 53.27,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
@@ -150,33 +178,40 @@
     },
     {
       "symbol": "XRPUSDT",
-      "price": 0.7193,
+      "price": 0.7182,
       "high": 0.7197,
       "low": 0.7162,
       "candle_time": "1797444000000.0",
-      "rsi_1h": 30.61,
+      "rsi_1h": 29.0,
       "trend_15m": "DOWN",
       "trend_4h": "DOWN",
       "decision": {
         "alignment_score": 0,
         "assessment": "WEAK ALIGNMENT",
+        "breakdown": {
+          "trend_4h": 0,
+          "trend_15m": 0,
+          "rsi_1h": 0
+        },
+        "summary": "The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist.",
         "reasons": [],
         "warnings": [
           "4h trend is not upward.",
           "15m trend is not upward.",
           "1h RSI is below the preferred momentum band."
         ],
-        "score_type": "rule-based alignment; not win probability"
+        "score_type": "rule-based alignment; not win probability",
+        "orders_enabled": false
       },
-      "support": 0.7186,
+      "support": 0.7162,
       "resistance": 0.7197,
       "trade_plan": {
-        "entry_reference": 0.7193,
-        "stop_reference": 0.70869105,
-        "take_profit_reference": 0.7405179,
+        "entry_reference": 0.7182,
+        "stop_reference": 0.70759105,
+        "take_profit_reference": 0.7394179,
         "risk_reward": 2.0,
-        "risk_distance_pct": 1.475,
-        "support": 0.7186,
+        "risk_distance_pct": 1.477,
+        "support": 0.7162,
         "resistance": 0.7197,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
