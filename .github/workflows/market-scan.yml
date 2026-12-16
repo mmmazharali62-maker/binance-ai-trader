@@ -1,4 +1,4 @@
-name: Scheduled Binance market scan
+name: Frequent Binance market scan
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
       - "automation/**"
       - ".github/workflows/market-scan.yml"
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
