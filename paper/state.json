@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mode": "PAPER ONLY",
+  "real_orders_enabled": false,
+  "initial_quote_balance": 1000.0,
+  "quote_balance": 1000.0,
+  "positions": {},
+  "trades": [],
+  "last_processed": {}
+}
