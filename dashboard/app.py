@@ -50,6 +50,7 @@ if report:
     cols[3].metric("Realized P/L", f"{portfolio.get('realized_pnl', 0):+,.2f} USDT")
 
     st.subheader("Market scanner")
+    st.caption("Alignment score measures rule agreement, not probability of profit.")
     results = report.get("results", [])
     if results:
         st.dataframe(
@@ -61,6 +62,8 @@ if report:
                 "4h trend": item["trend_4h"],
                 "Support": item.get("support"),
                 "Resistance": item.get("resistance"),
+                "Alignment": f"{item.get('decision', {}).get('alignment_score', 0)}/100",
+                "Assessment": item.get("decision", {}).get("assessment", "N/A"),
                 "Watchlist": item["signal"],
             } for item in results],
             use_container_width=True,
