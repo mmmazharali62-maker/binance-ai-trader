@@ -30,7 +30,7 @@ st.warning(
 
 # Refresh the dashboard view periodically; source reports update on GitHub's schedule.
 st_autorefresh(interval=60_000, key="zavora_binance_dashboard_refresh")
-st.caption("Dashboard auto-refreshes every 60 seconds. Market data itself updates when the GitHub scan workflow completes (normally hourly).")
+st.caption("Dashboard auto-refreshes every 60 seconds. Market data itself updates when the GitHub scan workflow completes (normally every 5 minutes; GitHub may delay scheduled runs).")
 st.caption("This dashboard displays the latest report committed by GitHub Actions.")
 if REPORT_PATH.exists():
     try:
