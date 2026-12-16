@@ -69,6 +69,17 @@ if report:
             use_container_width=True,
             hide_index=True,
         )
+        for item in results:
+            decision = item.get("decision", {})
+            with st.expander(f"{item['symbol']} — decision explanation"):
+                st.write(decision.get("summary", "No explanation in this report."))
+                st.write(f"Alignment: {decision.get('alignment_score', 0)}/100")
+                st.json(decision.get("breakdown", {}))
+                for reason in decision.get("reasons", []):
+                    st.write(f"✓ {reason}")
+                for warning in decision.get("warnings", []):
+                    st.warning(warning)
+                st.caption("Rule-based explanation only; not an AI prediction or probability of profit.")
     else:
         st.info("The latest scan did not return usable market data.")
 
