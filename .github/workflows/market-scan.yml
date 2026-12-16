@@ -37,10 +37,11 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m automation.market_scan --out reports
-      - name: Save scan report
+      - name: Save scan report and diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: binance-market-scan
           path: reports/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
