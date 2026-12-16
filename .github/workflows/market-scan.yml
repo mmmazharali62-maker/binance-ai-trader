@@ -44,8 +44,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add paper/state.json reports/latest.json reports/latest.md
           git diff --cached --quiet || git commit -m "Update paper portfolio and market report"
-          git pull --rebase origin main
-          git push
+          # Both scheduled workflows may publish reports at the same time.
+          # Fetch/rebase/retry instead of failing on a concurrent main-branch update.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another workflow; retrying ($attempt/5)."
+            sleep 2
+          done
+          echo "Could not publish report after 5 attempts."
+          exit 1
       - name: Save scan report and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
