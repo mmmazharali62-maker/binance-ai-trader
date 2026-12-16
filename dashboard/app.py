@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import streamlit as st
+from streamlit_autorefresh import st_autorefresh
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "reports" / "latest.json"
@@ -27,6 +28,9 @@ st.warning(
     "or real Binance orders are used."
 )
 
+# Refresh the dashboard view periodically; source reports update on GitHub's schedule.
+st_autorefresh(interval=60_000, key="zavora_binance_dashboard_refresh")
+st.caption("Dashboard auto-refreshes every 60 seconds. Market data itself updates when the GitHub scan workflow completes (normally hourly).")
 st.caption("This dashboard displays the latest report committed by GitHub Actions.")
 if REPORT_PATH.exists():
     try:
