@@ -16,6 +16,17 @@ def load_state(path: Path) -> dict:
         state = json.loads(path.read_text(encoding="utf-8"))
         if state.get("version") != STATE_VERSION:
             raise ValueError("Unsupported paper state version; preserve the file and inspect it.")
+        # Backfill fields when opening state files created by earlier versions.
+        state.setdefault("mode", "PAPER ONLY")
+        state.setdefault("real_orders_enabled", False)
+        state.setdefault("initial_quote_balance", INITIAL_QUOTE)
+        state.setdefault("quote_balance", INITIAL_QUOTE)
+        state.setdefault("positions", {})
+        state.setdefault("trades", [])
+        state.setdefault("last_processed", {})
+        state.setdefault("realized_pnl", 0.0)
+        state.setdefault("unrealized_pnl", 0.0)
+        state.setdefault("equity", state["quote_balance"])
         return state
     return {
         "version": STATE_VERSION,
@@ -26,6 +37,9 @@ def load_state(path: Path) -> dict:
         "positions": {},
         "trades": [],
         "last_processed": {},
+        "equity": INITIAL_QUOTE,
+        "realized_pnl": 0.0,
+        "unrealized_pnl": 0.0,
     }
 
 
