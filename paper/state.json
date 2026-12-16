@@ -6,5 +6,15 @@
   "quote_balance": 1000.0,
   "positions": {},
   "trades": [],
-  "last_processed": {}
+  "last_processed": {
+    "BTCUSDT": "1797440400000.0",
+    "ETHUSDT": "1797440400000.0",
+    "BNBUSDT": "1797440400000.0",
+    "SOLUSDT": "1797440400000.0",
+    "XRPUSDT": "1797440400000.0"
+  },
+  "updated_at": "2026-12-16T17:53:42.186481+00:00",
+  "equity": 1000.0,
+  "unrealized_pnl": 1000.0,
+  "realized_pnl": 0
 }

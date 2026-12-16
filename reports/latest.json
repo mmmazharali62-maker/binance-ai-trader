@@ -1,0 +1,142 @@
+{
+  "generated_at_utc": "2026-12-16T17:53:42.186481+00:00",
+  "mode": "PAPER / READ-ONLY",
+  "orders_enabled": false,
+  "analysis_type": "deterministic EMA/RSI/ATR; no external LLM",
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "price": 42850.46,
+      "high": 43147.73,
+      "low": 42813.94,
+      "candle_time": "1797440400000.0",
+      "rsi_1h": 28.05,
+      "trend_15m": "DOWN",
+      "trend_4h": "DOWN",
+      "support": 42813.94,
+      "resistance": 42970.54,
+      "trade_plan": {
+        "entry_reference": 42850.46,
+        "stop_reference": 42058.10652518,
+        "take_profit_reference": 44435.16694965,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.849,
+        "support": 42813.94,
+        "resistance": 42970.54,
+        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
+        "is_order": false
+      },
+      "signal": "WAIT",
+      "reason": "Trend conditions are not suitable for a Spot buy watchlist."
+    },
+    {
+      "symbol": "ETHUSDT",
+      "price": 1316.68,
+      "high": 1325.44,
+      "low": 1311.22,
+      "candle_time": "1797440400000.0",
+      "rsi_1h": 25.89,
+      "trend_15m": "DOWN",
+      "trend_4h": "DOWN",
+      "support": 1311.22,
+      "resistance": 1321.9,
+      "trade_plan": {
+        "entry_reference": 1316.68,
+        "stop_reference": 1289.97720518,
+        "take_profit_reference": 1370.08558965,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 2.028,
+        "support": 1311.22,
+        "resistance": 1321.9,
+        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
+        "is_order": false
+      },
+      "signal": "WAIT",
+      "reason": "Trend conditions are not suitable for a Spot buy watchlist."
+    },
+    {
+      "symbol": "BNBUSDT",
+      "price": 418.4,
+      "high": 420.95,
+      "low": 418.02,
+      "candle_time": "1797440400000.0",
+      "rsi_1h": 27.05,
+      "trend_15m": "DOWN",
+      "trend_4h": "DOWN",
+      "support": 418.02,
+      "resistance": 419.8,
+      "trade_plan": {
+        "entry_reference": 418.4,
+        "stop_reference": 412.04082386,
+        "take_profit_reference": 431.11835229,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.52,
+        "support": 418.02,
+        "resistance": 419.8,
+        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
+        "is_order": false
+      },
+      "signal": "WAIT",
+      "reason": "Trend conditions are not suitable for a Spot buy watchlist."
+    },
+    {
+      "symbol": "SOLUSDT",
+      "price": 53.22,
+      "high": 53.95,
+      "low": 53.16,
+      "candle_time": "1797440400000.0",
+      "rsi_1h": 27.77,
+      "trend_15m": "DOWN",
+      "trend_4h": "DOWN",
+      "support": 53.16,
+      "resistance": 53.86,
+      "trade_plan": {
+        "entry_reference": 53.22,
+        "stop_reference": 52.25078145,
+        "take_profit_reference": 55.15843709,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.821,
+        "support": 53.16,
+        "resistance": 53.86,
+        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
+        "is_order": false
+      },
+      "signal": "WAIT",
+      "reason": "Trend conditions are not suitable for a Spot buy watchlist."
+    },
+    {
+      "symbol": "XRPUSDT",
+      "price": 0.7172,
+      "high": 0.7258,
+      "low": 0.7166,
+      "candle_time": "1797440400000.0",
+      "rsi_1h": 27.17,
+      "trend_15m": "DOWN",
+      "trend_4h": "DOWN",
+      "support": 0.7166,
+      "resistance": 0.7242,
+      "trade_plan": {
+        "entry_reference": 0.7172,
+        "stop_reference": 0.70632882,
+        "take_profit_reference": 0.73894236,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.516,
+        "support": 0.7166,
+        "resistance": 0.7242,
+        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
+        "is_order": false
+      },
+      "signal": "WAIT",
+      "reason": "Trend conditions are not suitable for a Spot buy watchlist."
+    }
+  ],
+  "errors": [],
+  "paper_portfolio": {
+    "equity": 1000.0,
+    "quote_balance": 1000.0,
+    "open_positions": 0,
+    "closed_trades": 0,
+    "realized_pnl": 0,
+    "events": []
+  }
+}
