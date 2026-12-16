@@ -7,14 +7,14 @@
   "positions": {},
   "trades": [],
   "last_processed": {
-    "BTCUSDT": "1797440400000.0",
-    "ETHUSDT": "1797440400000.0",
-    "BNBUSDT": "1797440400000.0",
-    "SOLUSDT": "1797440400000.0",
-    "XRPUSDT": "1797440400000.0"
+    "BTCUSDT": "1797444000000.0",
+    "ETHUSDT": "1797444000000.0",
+    "BNBUSDT": "1797444000000.0",
+    "SOLUSDT": "1797444000000.0",
+    "XRPUSDT": "1797444000000.0"
   },
-  "updated_at": "2026-12-16T17:53:42.186481+00:00",
+  "updated_at": "2026-12-16T18:21:32.295957+00:00",
   "equity": 1000.0,
-  "unrealized_pnl": 1000.0,
+  "unrealized_pnl": 0.0,
   "realized_pnl": 0
 }

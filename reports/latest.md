@@ -1,18 +1,18 @@
 # Binance Spot Market Scan
 
-- Generated (UTC): 2026-12-16T17:53:42.186481+00:00
+- Generated (UTC): 2026-12-16T18:21:32.295957+00:00
 - Mode: **PAPER / READ-ONLY**
 - Real orders: **DISABLED**
 - Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.
 - Levels and signals are educational estimates, not trade recommendations.
 
-| Pair | Price (USDT) | RSI 1h | 15m | 4h | Result |
-|---|---:|---:|---|---|---|
-| BTCUSDT | 42850.46 | 28.05 | DOWN | DOWN | WAIT |
-| ETHUSDT | 1316.68 | 25.89 | DOWN | DOWN | WAIT |
-| BNBUSDT | 418.4 | 27.05 | DOWN | DOWN | WAIT |
-| SOLUSDT | 53.22 | 27.77 | DOWN | DOWN | WAIT |
-| XRPUSDT | 0.7172 | 27.17 | DOWN | DOWN | WAIT |
+| Pair | Price (USDT) | RSI 1h | 15m | 4h | Alignment | Result |
+|---|---:|---:|---|---|---:|---|
+| BTCUSDT | 42713.9 | 27.18 | DOWN | DOWN | 0/100 | WAIT |
+| ETHUSDT | 1319.97 | 28.01 | DOWN | DOWN | 0/100 | WAIT |
+| BNBUSDT | 418.22 | 28.23 | DOWN | DOWN | 0/100 | WAIT |
+| SOLUSDT | 53.23 | 29.28 | DOWN | DOWN | 0/100 | WAIT |
+| XRPUSDT | 0.7193 | 30.61 | DOWN | DOWN | 0/100 | WAIT |
 
 ## Paper portfolio (virtual funds only)
 
@@ -24,16 +24,16 @@
 
 ## Signal notes
 
-- **BTCUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
-- **ETHUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
-- **BNBUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
-- **SOLUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
-- **XRPUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
+- **BTCUSDT** — Trend conditions are not suitable for a Spot buy watchlist. Alignment 0/100 (WEAK ALIGNMENT).
+- **ETHUSDT** — Trend conditions are not suitable for a Spot buy watchlist. Alignment 0/100 (WEAK ALIGNMENT).
+- **BNBUSDT** — Trend conditions are not suitable for a Spot buy watchlist. Alignment 0/100 (WEAK ALIGNMENT).
+- **SOLUSDT** — Trend conditions are not suitable for a Spot buy watchlist. Alignment 0/100 (WEAK ALIGNMENT).
+- **XRPUSDT** — Trend conditions are not suitable for a Spot buy watchlist. Alignment 0/100 (WEAK ALIGNMENT).
 
 ## Illustrative risk plans (not orders)
 
-- **BTCUSDT**: entry ref 42850.46, stop ref 42058.10652518, target ref 44435.16694965; support 42813.94, resistance 42970.54.
-- **ETHUSDT**: entry ref 1316.68, stop ref 1289.97720518, target ref 1370.08558965; support 1311.22, resistance 1321.9.
-- **BNBUSDT**: entry ref 418.4, stop ref 412.04082386, target ref 431.11835229; support 418.02, resistance 419.8.
-- **SOLUSDT**: entry ref 53.22, stop ref 52.25078145, target ref 55.15843709; support 53.16, resistance 53.86.
-- **XRPUSDT**: entry ref 0.7172, stop ref 0.70632882, target ref 0.73894236; support 0.7166, resistance 0.7242.
+- **BTCUSDT**: entry ref 42713.9, stop ref 41935.7696164, target ref 44270.1607672; support 42675.15, resistance 42773.61.
+- **ETHUSDT**: entry ref 1319.97, stop ref 1294.4556165, target ref 1370.99876699; support 1313.76, resistance 1320.47.
+- **BNBUSDT**: entry ref 418.22, stop ref 412.03158181, target ref 430.59683638; support 417.57, resistance 418.58.
+- **SOLUSDT**: entry ref 53.23, stop ref 52.2899093, target ref 55.1101814; support 53.08, resistance 53.27.
+- **XRPUSDT**: entry ref 0.7193, stop ref 0.70869105, target ref 0.7405179; support 0.7186, resistance 0.7197.
