@@ -40,3 +40,29 @@ def test_duplicate_candle_does_not_duplicate_trade():
     first = process_scan(state, [sample(candle="same")])["state"]
     second = process_scan(first, [sample(candle="same")])["state"]
     assert len(second["trades"]) == 1
+
+
+
+def test_new_wallet_initializes_pnl_and_equity_fields(tmp_path):
+    state = load_state(tmp_path / "new-state.json")
+    assert state["equity"] == 1000
+    assert state["realized_pnl"] == 0
+    assert state["unrealized_pnl"] == 0
+    assert state["real_orders_enabled"] is False
+
+
+def test_older_wallet_state_is_backfilled(tmp_path):
+    path = tmp_path / "older-state.json"
+    path.write_text(json.dumps({
+        "version": 1,
+        "quote_balance": 875.0,
+        "initial_quote_balance": 1000.0,
+        "positions": {},
+        "trades": [],
+        "last_processed": {},
+    }), encoding="utf-8")
+    state = load_state(path)
+    assert state["realized_pnl"] == 0
+    assert state["unrealized_pnl"] == 0
+    assert state["equity"] == 875.0
+    assert state["real_orders_enabled"] is False
