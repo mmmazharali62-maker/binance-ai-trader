@@ -30,3 +30,23 @@ def test_mixed_trends_have_weak_alignment():
 def test_score_is_not_described_as_profit_probability():
     result = score_setup("UP", "UP", 60)
     assert "not win probability" in result["score_type"]
+
+
+
+def test_decision_contains_explanation_and_score_breakdown():
+    result = score_setup("UP", "UP", 60)
+    assert result["breakdown"] == {"trend_4h": 35, "trend_15m": 25, "rsi_1h": 40}
+    assert "monitor only" in result["summary"]
+    assert result["orders_enabled"] is False
+
+
+def test_invalid_trend_is_rejected():
+    import pytest
+    with pytest.raises(ValueError):
+        score_setup("BULLISH", "UP", 60)
+
+
+def test_invalid_rsi_is_rejected():
+    import pytest
+    with pytest.raises(ValueError):
+        score_setup("UP", "UP", 105)
