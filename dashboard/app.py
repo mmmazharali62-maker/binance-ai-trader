@@ -1,26 +1,36 @@
 """Read-only Binance market dashboard and research backtest. Never places orders."""
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
-# Streamlit executes this file from the dashboard/ directory. Add the
-# repository root so sibling packages (strategy, config, exchange, etc.) resolve.
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
-import pandas as pd
 import streamlit as st
 
-from paper_trading.portfolio import PaperPortfolio
+# Render a visible shell before loading project modules. This ensures that a
+# dependency/import failure appears as an actionable message, not a blank app.
+st.set_page_config(page_title="Binance Spot Trading Lab", page_icon="📈", layout="wide")
+st.title("Binance Spot Trading Lab")
+st.caption("Starting dashboard…")
 
-from backtest.engine import run_backtest
-from config.settings import SETTINGS
-from exchange.public_client import BinancePublicClient
-from risk.guardrails import RiskLimits
-from strategy.indicators import add_indicators, classify_signal
+try:
+    import sys
+    from pathlib import Path
 
+    PROJECT_ROOT = Path(__file__).resolve().parents[1]
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+
+    import pandas as pd
+    from paper_trading.portfolio import PaperPortfolio
+    from backtest.engine import run_backtest
+    from config.settings import SETTINGS
+    from exchange.public_client import BinancePublicClient
+    from risk.guardrails import RiskLimits
+    from strategy.indicators import add_indicators, classify_signal
+except Exception as exc:
+    st.error("Dashboard startup failed while loading a project module.")
+    st.exception(exc)
+    st.info("The page shell is running. The error above identifies the missing dependency or import.")
+    st.stop()
+
+st.success("Dashboard modules loaded successfully.")
 st.set_page_config(page_title="Binance Spot Trading Lab", page_icon="📈", layout="wide")
 st.title("Binance Spot — Market & Paper Trading Lab")
 st.warning(
