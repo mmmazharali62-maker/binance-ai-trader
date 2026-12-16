@@ -98,8 +98,12 @@ def run_scan(output_dir: Path) -> list[dict]:
     lines.extend(["", "## Notes", ""])
     lines.extend(f"- **{item['symbol']}** — {item['reason']}" for item in results)
     (output_dir / "latest.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if errors:
+        print(f"Data errors for {len(errors)} pair(s); details saved in latest.json and latest.md.")
+        for item in errors:
+            print(f"{item['symbol']}: {item['error']}")
     if not results:
-        raise RuntimeError("No symbols could be scanned. See latest.json for errors.")
+        print("No pairs returned usable market data. The run will preserve diagnostic reports.")
     return results
 
 
