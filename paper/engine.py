@@ -1,0 +1,130 @@
+"""Persistent paper-only portfolio engine. It has no exchange order capability."""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+FEE_RATE = 0.001
+INITIAL_QUOTE = 1000.0
+TRADE_ALLOCATION = 0.05  # 5% of initial virtual balance per position
+STATE_VERSION = 1
+
+
+def load_state(path: Path) -> dict:
+    if path.exists():
+        state = json.loads(path.read_text(encoding="utf-8"))
+        if state.get("version") != STATE_VERSION:
+            raise ValueError("Unsupported paper state version; preserve the file and inspect it.")
+        return state
+    return {
+        "version": STATE_VERSION,
+        "mode": "PAPER ONLY",
+        "real_orders_enabled": False,
+        "initial_quote_balance": INITIAL_QUOTE,
+        "quote_balance": INITIAL_QUOTE,
+        "positions": {},
+        "trades": [],
+        "last_processed": {},
+    }
+
+
+def mark_to_market(state: dict, prices: dict[str, float]) -> float:
+    equity = float(state["quote_balance"])
+    for symbol, position in state["positions"].items():
+        equity += float(position["quantity"]) * float(prices.get(symbol, position["entry_price"]))
+    return round(equity, 8)
+
+
+def process_scan(state: dict, results: list[dict], timestamp: str | None = None) -> dict:
+    """Process each hourly candle once; conservative stop-first if SL and TP both touched."""
+    timestamp = timestamp or datetime.now(timezone.utc).isoformat()
+    events = []
+    for item in results:
+        symbol = item["symbol"]
+        price = float(item["price"])
+        high = float(item.get("high", price))
+        low = float(item.get("low", price))
+        candle_id = str(item.get("candle_time", timestamp))
+        if state["last_processed"].get(symbol) == candle_id:
+            continue
+        state["last_processed"][symbol] = candle_id
+
+        position = state["positions"].get(symbol)
+        if position:
+            stop, target = float(position["stop_price"]), float(position["target_price"])
+            exit_reason = None
+            exit_price = None
+            if low <= stop:
+                exit_reason, exit_price = "STOP_LOSS", stop
+            elif high >= target:
+                exit_reason, exit_price = "TAKE_PROFIT", target
+            elif item.get("signal") == "WAIT" and item.get("trend_4h") == "DOWN":
+                exit_reason, exit_price = "TREND_EXIT", price
+            if exit_reason:
+                gross = float(position["quantity"]) * exit_price
+                fee = gross * FEE_RATE
+                proceeds = gross - fee
+                state["quote_balance"] += proceeds
+                pnl = proceeds - float(position["cost_quote"])
+                state["trades"].append({
+                    "symbol": symbol, "side": "PAPER_SELL", "reason": exit_reason,
+                    "price": exit_price, "quantity": position["quantity"],
+                    "fee_quote": round(fee, 8), "pnl_quote": round(pnl, 8),
+                    "closed_at": timestamp,
+                })
+                del state["positions"][symbol]
+                events.append(f"{symbol}: simulated exit ({exit_reason}), P/L {pnl:.4f} USDT")
+            continue
+
+        if item.get("signal") != "WATCH BUY" or not item.get("trade_plan"):
+            continue
+        allocation = min(
+            float(state["initial_quote_balance"]) * TRADE_ALLOCATION,
+            float(state["quote_balance"]),
+        )
+        if allocation <= 0:
+            continue
+        fee = allocation * FEE_RATE
+        quantity = (allocation - fee) / price
+        plan = item["trade_plan"]
+        if float(plan["stop_reference"]) >= price or float(plan["take_profit_reference"]) <= price:
+            continue
+        state["quote_balance"] -= allocation
+        state["positions"][symbol] = {
+            "entry_price": price,
+            "quantity": quantity,
+            "cost_quote": allocation,
+            "stop_price": float(plan["stop_reference"]),
+            "target_price": float(plan["take_profit_reference"]),
+            "opened_at": timestamp,
+        }
+        state["trades"].append({
+            "symbol": symbol, "side": "PAPER_BUY", "price": price,
+            "quantity": round(quantity, 12), "cost_quote": round(allocation, 8),
+            "fee_quote": round(fee, 8), "opened_at": timestamp,
+        })
+        events.append(f"{symbol}: simulated buy at {price:.8g} USDT; no real order sent")
+
+    prices = {x["symbol"]: float(x["price"]) for x in results}
+    state["updated_at"] = timestamp
+    state["equity"] = mark_to_market(state, prices)
+    state["unrealized_pnl"] = round(
+        state["equity"] - sum(float(t.get("cost_quote", 0)) for t in state["trades"] if t["side"] == "PAPER_BUY")
+        + sum(float(t.get("pnl_quote", 0)) for t in state["trades"] if t["side"] == "PAPER_SELL"),
+        8,
+    )
+    state["realized_pnl"] = round(
+        sum(float(t.get("pnl_quote", 0)) for t in state["trades"] if t["side"] == "PAPER_SELL"),
+        8,
+    )
+    state["mode"] = "PAPER ONLY"
+    state["real_orders_enabled"] = False
+    return {"state": state, "events": events}
+
+
+def save_state(path: Path, state: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    temporary.replace(path)
