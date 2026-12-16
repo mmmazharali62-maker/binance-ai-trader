@@ -1,0 +1,57 @@
+name: Historical strategy evaluation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "backtest/**"
+      - "automation/backtest_eval.py"
+      - ".github/workflows/historical-backtest.yml"
+  schedule:
+    - cron: "43 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: historical-strategy-evaluation
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run historical evaluation using public candles
+        env:
+          PYTHONPATH: .
+        run: python -m automation.backtest_eval
+      - name: Commit latest historical report
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/backtest_latest.json reports/backtest_latest.md
+          git diff --cached --quiet || git commit -m "Update historical strategy evaluation"
+          git pull --rebase origin main
+          git push
+      - name: Upload historical evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-backtest-report
+          path: reports/backtest_latest.*
+          if-no-files-found: warn
+          retention-days: 30
