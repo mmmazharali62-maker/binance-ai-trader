@@ -47,3 +47,9 @@ def run_backtest(candles: pd.DataFrame, fee_rate: float = 0.001, initial_cash: f
         "open_position_value": units * last_price,
         "note": "Simplified research model; excludes spread, market impact, partial fills, and tax. Not predictive.",
     }
+
+# Streamlit Community Cloud currently points to this file as the app entrypoint.
+# Keep the backtest importable for tests, but render the safe dashboard when
+# this file is executed directly by Streamlit.
+if __name__ == "__main__":
+    from dashboard import app as _dashboard_app  # noqa: F401
