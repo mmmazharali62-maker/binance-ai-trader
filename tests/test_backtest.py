@@ -13,3 +13,39 @@ def test_backtest_returns_metrics():
     result = run_backtest(df)
     assert "return_pct" in result
     assert result["final_equity"] > 0
+
+
+
+def test_backtest_reports_risk_and_benchmark_metrics():
+    close = [100 + i * 0.5 for i in range(80)]
+    df = pd.DataFrame({"open": close, "close": close, "volume": [100] * len(close)})
+    result = run_backtest(df, fee_rate=0.001, initial_cash=1000)
+    assert result["mode"] == "HISTORICAL BACKTEST ONLY"
+    assert result["orders_enabled"] is False
+    assert "max_drawdown_pct" in result
+    assert "buy_hold_return_pct" in result
+    assert "total_fees_quote" in result
+    assert isinstance(result["equity_curve"], list)
+
+
+def test_backtest_rejects_invalid_fee_rate():
+    close = [100 + i * 0.5 for i in range(80)]
+    df = pd.DataFrame({"close": close, "volume": [100] * len(close)})
+    with pytest.raises(ValueError):
+        run_backtest(df, fee_rate=1.0)
+
+
+def test_backtest_rejects_non_positive_prices():
+    close = [100 + i * 0.5 for i in range(80)]
+    close[50] = 0
+    df = pd.DataFrame({"close": close, "volume": [100] * len(close)})
+    with pytest.raises(ValueError):
+        run_backtest(df)
+
+
+def test_backtest_counts_fees_and_never_enables_orders():
+    close = [100 + i * 0.5 for i in range(80)]
+    df = pd.DataFrame({"open": close, "close": close, "volume": [100] * len(close)})
+    result = run_backtest(df)
+    assert result["total_fees_quote"] >= 0
+    assert result["orders_enabled"] is False
