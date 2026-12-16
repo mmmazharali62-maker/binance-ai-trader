@@ -110,8 +110,7 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
     state["updated_at"] = timestamp
     state["equity"] = mark_to_market(state, prices)
     state["unrealized_pnl"] = round(
-        state["equity"] - sum(float(t.get("cost_quote", 0)) for t in state["trades"] if t["side"] == "PAPER_BUY")
-        + sum(float(t.get("pnl_quote", 0)) for t in state["trades"] if t["side"] == "PAPER_SELL"),
+        state["equity"] - float(state["initial_quote_balance"]) - state["realized_pnl"],
         8,
     )
     state["realized_pnl"] = round(
