@@ -2,6 +2,11 @@ name: Scheduled Binance market scan
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "automation/**"
+      - ".github/workflows/market-scan.yml"
   schedule:
     - cron: "17 * * * *"
 
