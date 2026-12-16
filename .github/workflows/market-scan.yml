@@ -11,7 +11,7 @@ on:
     - cron: "17 * * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: binance-market-scan
@@ -37,6 +37,14 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m automation.market_scan --out reports
+      - name: Commit persistent paper state and latest report
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/state.json reports/latest.json reports/latest.md
+          git diff --cached --quiet || git commit -m "Update paper portfolio and market report"
+          git push
       - name: Save scan report and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
