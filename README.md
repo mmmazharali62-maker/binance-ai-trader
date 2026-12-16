@@ -18,19 +18,20 @@ Main app: `dashboard/app.py`
 - Public Binance Spot candles for selected trading pairs and timeframes.
 - EMA/RSI indicators and exchange symbol/filter information.
 - Simplified historical backtesting with a fee assumption.
-- Session-only simulated wallet with paper BUY/SELL and trade history.
+- Persistent simulated wallet with paper BUY/SELL, stop-loss/take-profit exits, fees, and trade history.
+- GitHub Actions scheduled market scans that commit the latest report and virtual wallet state to the repository.
 - Automated unit tests via GitHub Actions.
 
 ## Current limitations
-- Paper wallet is in-memory for the current Streamlit session; it is not a persistent database.
+- The paper wallet is persisted as a versioned JSON file in the GitHub repository. This is suitable for a small educational simulation, not a production trading ledger.
 - Backtesting omits spread, slippage, latency, partial fills, taxes, and full portfolio/exchange execution constraints.
 - No Binance account connection, Spot Testnet order adapter, or live order execution exists.
 - A green CI check confirms automated tests passed; it does not mean the app is deployed or proven profitable.
 
 ## Roadmap
-1. Validate market-data and dashboard behavior in a hosted environment.
-2. Expand paper-trading tests, persistence, and audit logs.
-3. Add a separately reviewed Binance Spot Testnet adapter with strict limits.
-4. Consider any real-money functionality only after extensive testing and explicit user approval.
+1. Validate scheduled market-data scans and repository-persisted paper state.
+2. Improve paper portfolio accounting, audit logs, and dashboard reporting.
+3. Add optional external AI analysis only after defining provider, cost, and privacy controls.
+4. Consider a separately reviewed Spot Testnet adapter only after extensive paper testing.
 
 No automatic live trading will be enabled by default.
