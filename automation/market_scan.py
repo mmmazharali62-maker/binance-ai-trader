@@ -17,6 +17,7 @@ from strategy.indicators import add_indicators, classify_signal
 from strategy.levels import add_atr, support_resistance
 from risk.trade_plan import build_spot_plan
 from paper.engine import load_state, process_scan, save_state
+from strategy.decision import score_setup
 
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 
@@ -47,6 +48,10 @@ def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
     down4 = bool(row4["ema_fast"] < row4["ema_slow"])
     raw_signal = classify_signal(ind1)
 
+    trend15 = "UP" if up15 else "DOWN" if row15["ema_fast"] < row15["ema_slow"] else "FLAT"
+    trend4 = "UP" if up4 else "DOWN" if down4 else "FLAT"
+    decision = score_setup(trend15, trend4, float(row1["rsi"]))
+
     if raw_signal == "WATCH LONG" and up15 and up4:
         signal = "WATCH BUY"
         reason = "1h momentum is positive and both 15m and 4h EMA trends confirm."
@@ -64,8 +69,9 @@ def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
         "low": float(hourly.iloc[-1]["low"]),
         "candle_time": str(hourly.iloc[-1].get("open_time", hourly.index[-1])),
         "rsi_1h": round(float(row1["rsi"]), 2),
-        "trend_15m": "UP" if up15 else "DOWN" if row15["ema_fast"] < row15["ema_slow"] else "FLAT",
-        "trend_4h": "UP" if up4 else "DOWN" if down4 else "FLAT",
+        "trend_15m": trend15,
+        "trend_4h": trend4,
+        "decision": decision,
         "support": levels["support"],
         "resistance": levels["resistance"],
         "trade_plan": plan,
@@ -89,7 +95,7 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
         "generated_at_utc": generated_at,
         "mode": "PAPER / READ-ONLY",
         "orders_enabled": False,
-        "analysis_type": "deterministic EMA/RSI/ATR; no external LLM",
+        "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
         "results": results,
         "errors": errors,
     }
@@ -114,13 +120,13 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
         "- Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.",
         "- Levels and signals are educational estimates, not trade recommendations.",
         "",
-        "| Pair | Price (USDT) | RSI 1h | 15m | 4h | Result |",
-        "|---|---:|---:|---|---|---|",
+        "| Pair | Price (USDT) | RSI 1h | 15m | 4h | Alignment | Result |",
+        "|---|---:|---:|---|---|---:|---|",
     ]
     for item in results:
         lines.append(
             f"| {item['symbol']} | {item['price']:.8g} | {item['rsi_1h']:.2f} | "
-            f"{item['trend_15m']} | {item['trend_4h']} | {item['signal']} |"
+            f"{item['trend_15m']} | {item['trend_4h']} | {item['decision']['alignment_score']}/100 | {item['signal']} |"
         )
     if errors:
         lines.extend(["", "## Data errors", ""])
@@ -133,7 +139,7 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
     lines.append("- Real Binance orders: **DISABLED**")
     lines.extend(f"- {event}" for event in paper_result["events"])
     lines.extend(["", "## Signal notes", ""])
-    lines.extend(f"- **{item['symbol']}** — {item['reason']}" for item in results)
+    lines.extend(f"- **{item['symbol']}** — {item['reason']} Alignment {item['decision']['alignment_score']}/100 ({item['decision']['assessment']})." for item in results)
     lines.extend(["", "## Illustrative risk plans (not orders)", ""])
     for item in results:
         plan = item.get("trade_plan")
