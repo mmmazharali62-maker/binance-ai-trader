@@ -4,7 +4,7 @@ import time
 from typing import Any
 import requests
 
-BASE_URL = "https://api.binance.com"
+BASE_URL = "https://data-api.binance.vision"
 
 class BinancePublicClient:
     def __init__(self, timeout: int = 10, session: requests.Session | None = None):
