@@ -1,55 +1,158 @@
-"""Simple, transparent long-only research backtest; not a live execution engine."""
+"""Transparent long-only historical research backtest; never places orders."""
 from __future__ import annotations
+
+import math
 import sys
 from pathlib import Path
 
-# Ensure imports work when Streamlit Cloud launches the dashboard from a subfolder.
+# Support imports when this file is launched from a subdirectory.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import pandas as pd
+
 from strategy.indicators import add_indicators
 
-def run_backtest(candles: pd.DataFrame, fee_rate: float = 0.001, initial_cash: float = 1000.0) -> dict:
-    if fee_rate < 0 or initial_cash <= 0:
-        raise ValueError("fee_rate must be non-negative and initial_cash must be positive")
+
+def run_backtest(
+    candles: pd.DataFrame,
+    fee_rate: float = 0.001,
+    initial_cash: float = 1000.0,
+) -> dict:
+    """Run a simple EMA/RSI Spot strategy with next-candle fills and fee accounting.
+
+    Signal uses the previous completed candle; fills use the current candle open
+    (or close if open is unavailable). Equity is marked at each candle close.
+    This is an educational model, not a simulation of real execution quality.
+    """
+    if not math.isfinite(float(fee_rate)) or not 0 <= fee_rate < 1:
+        raise ValueError("fee_rate must be finite and between 0 (inclusive) and 1 (exclusive)")
+    if not math.isfinite(float(initial_cash)) or initial_cash <= 0:
+        raise ValueError("initial_cash must be finite and positive")
     if not {"close", "volume"}.issubset(candles.columns):
         raise ValueError("candles must contain close and volume columns")
     if len(candles) < 40:
         raise ValueError("At least 40 candles are required")
-    data = add_indicators(candles).dropna().copy()
-    cash, units, entry_cost = float(initial_cash), 0.0, 0.0
-    trades = []
-    # Signal is calculated on candle close; position change applies to the next candle.
+
+    data = candles.copy()
+    for column in ("close", "volume"):
+        data[column] = pd.to_numeric(data[column], errors="coerce")
+    if "open" in data.columns:
+        data["open"] = pd.to_numeric(data["open"], errors="coerce")
+    data = data.dropna(subset=["close", "volume"])
+    if len(data) < 40:
+        raise ValueError("At least 40 valid candles are required")
+    if (data["close"] <= 0).any() or (data["volume"] < 0).any():
+        raise ValueError("Prices must be positive and volume cannot be negative")
+    if "open" in data.columns and ((data["open"].dropna() <= 0).any()):
+        raise ValueError("Open prices must be positive")
+
+    data = add_indicators(data).dropna(subset=["ema_fast", "ema_slow", "rsi"]).copy()
+    if len(data) < 2:
+        raise ValueError("Not enough valid candles after indicator warm-up")
+
+    cash = float(initial_cash)
+    units = 0.0
+    entry_cost = 0.0
+    entry_price = 0.0
+    entry_index = None
+    total_fees = 0.0
+    trades: list[dict] = []
+    equity_curve: list[dict] = []
+    peak_equity = float(initial_cash)
+    max_drawdown_pct = 0.0
+
     for i in range(1, len(data)):
-        prev = data.iloc[i - 1]
-        price = float(data.iloc[i]["open"]) if "open" in data.columns else float(data.iloc[i]["close"])
-        if units == 0 and prev["ema_fast"] > prev["ema_slow"] and 50 <= prev["rsi"] <= 68:
-            spend = cash
-            if spend > 0:
-                units = (spend * (1 - fee_rate)) / price
-                entry_cost = spend
-                cash = 0.0
-        elif units > 0 and (prev["ema_fast"] < prev["ema_slow"] or prev["rsi"] > 72 or prev["rsi"] < 35):
-            proceeds = units * price * (1 - fee_rate)
-            trades.append({"entry_cost": entry_cost, "exit_value": proceeds, "pnl": proceeds - entry_cost})
-            cash, units, entry_cost = proceeds, 0.0, 0.0
+        previous = data.iloc[i - 1]
+        current = data.iloc[i]
+        fill_price = float(current["open"]) if "open" in data.columns and pd.notna(current["open"]) else float(current["close"])
+        if not math.isfinite(fill_price) or fill_price <= 0:
+            continue
+
+        buy_signal = previous["ema_fast"] > previous["ema_slow"] and 50 <= previous["rsi"] <= 68
+        sell_signal = previous["ema_fast"] < previous["ema_slow"] or previous["rsi"] > 72 or previous["rsi"] < 35
+
+        if units == 0 and buy_signal and cash > 0:
+            entry_cost = cash
+            entry_fee = entry_cost * float(fee_rate)
+            total_fees += entry_fee
+            units = (entry_cost - entry_fee) / fill_price
+            cash = 0.0
+            entry_price = fill_price
+            entry_index = i
+        elif units > 0 and sell_signal:
+            gross = units * fill_price
+            exit_fee = gross * float(fee_rate)
+            total_fees += exit_fee
+            proceeds = gross - exit_fee
+            pnl = proceeds - entry_cost
+            trades.append({
+                "entry_index": int(entry_index),
+                "exit_index": int(i),
+                "entry_price": entry_price,
+                "exit_price": fill_price,
+                "entry_cost": entry_cost,
+                "exit_value": proceeds,
+                "fees_quote": round((entry_cost * float(fee_rate)) + exit_fee, 8),
+                "pnl": round(pnl, 8),
+                "return_pct": round((pnl / entry_cost) * 100, 6),
+                "bars_held": int(i - entry_index),
+            })
+            cash = proceeds
+            units = 0.0
+            entry_cost = 0.0
+            entry_price = 0.0
+            entry_index = None
+
+        close_price = float(current["close"])
+        equity = cash + units * close_price
+        peak_equity = max(peak_equity, equity)
+        drawdown = ((peak_equity - equity) / peak_equity) * 100 if peak_equity else 0.0
+        max_drawdown_pct = max(max_drawdown_pct, drawdown)
+        equity_curve.append({
+            "index": str(data.index[i]),
+            "equity": round(equity, 8),
+            "drawdown_pct": round(drawdown, 6),
+        })
+
     last_price = float(data.iloc[-1]["close"])
-    equity = cash + units * last_price
+    open_value = units * last_price
+    final_equity = cash + open_value
+    closed_pnls = [float(trade["pnl"]) for trade in trades]
+    winners = [pnl for pnl in closed_pnls if pnl > 0]
+    losers = [pnl for pnl in closed_pnls if pnl < 0]
+    gross_profit = sum(winners)
+    gross_loss = abs(sum(losers))
+    profit_factor = (gross_profit / gross_loss) if gross_loss > 0 else (float("inf") if gross_profit > 0 else 0.0)
+    buy_hold_return = ((last_price / float(data.iloc[0]["close"])) - 1) * 100
+
     return {
+        "mode": "HISTORICAL BACKTEST ONLY",
+        "orders_enabled": False,
         "initial_cash": float(initial_cash),
-        "final_equity": float(equity),
-        "return_pct": (equity / initial_cash - 1) * 100,
+        "final_equity": round(final_equity, 8),
+        "return_pct": round((final_equity / float(initial_cash) - 1) * 100, 6),
+        "buy_hold_return_pct": round(buy_hold_return, 6),
+        "max_drawdown_pct": round(max_drawdown_pct, 6),
         "closed_trades": len(trades),
-        "win_rate_pct": (sum(t["pnl"] > 0 for t in trades) / len(trades) * 100) if trades else 0.0,
+        "win_rate_pct": round((len(winners) / len(trades) * 100), 4) if trades else 0.0,
+        "profit_factor": round(profit_factor, 6) if math.isfinite(profit_factor) else None,
+        "gross_profit_quote": round(gross_profit, 8),
+        "gross_loss_quote": round(gross_loss, 8),
+        "total_fees_quote": round(total_fees, 8),
+        "average_trade_pnl_quote": round(sum(closed_pnls) / len(trades), 8) if trades else 0.0,
+        "open_position_value": round(open_value, 8),
+        "open_position": bool(units),
         "trades": trades,
-        "open_position_value": units * last_price,
-        "note": "Simplified research model; excludes spread, market impact, partial fills, and tax. Not predictive.",
+        "equity_curve": equity_curve,
+        "note": (
+            "Research model only. Uses next-candle open fills and fees; excludes spread, "
+            "slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+        ),
     }
 
-# Streamlit Community Cloud currently points to this file as the app entrypoint.
-# Keep the backtest importable for tests, but render the safe dashboard when
-# this file is executed directly by Streamlit.
+
+# Streamlit Cloud compatibility: keep importable, render dashboard only when executed.
 if __name__ == "__main__":
     from dashboard import app as _dashboard_app  # noqa: F401
