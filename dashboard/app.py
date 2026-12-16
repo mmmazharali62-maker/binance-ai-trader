@@ -1,9 +1,17 @@
-"""Minimal, dependency-light Binance Spot dashboard smoke test.
+"""Read-only Binance market and paper portfolio dashboard.
 
-This page intentionally avoids importing the project's other modules until the
-basic Streamlit UI is proven to render. It never places or manages orders.
+Displays repository reports only. It has no exchange credentials or order functions.
 """
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
 import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT_PATH = ROOT / "reports" / "latest.json"
+STATE_PATH = ROOT / "paper" / "state.json"
 
 st.set_page_config(
     page_title="Binance Spot Trading Lab",
@@ -14,39 +22,90 @@ st.set_page_config(
 st.title("📈 Binance Spot Trading Lab")
 st.success("Dashboard is running.")
 st.warning(
-    "SAFE MODE — public market data only. No Binance account connection, "
-    "API keys, or real orders are used."
+    "SAFE MODE — PAPER / READ-ONLY. No API keys, account connection, "
+    "or real Binance orders are used."
 )
 
-st.subheader("Market overview")
-st.write(
-    "This is the first stable deployment screen. Once this page is visible, "
-    "we can safely add market charts and paper-trading features in separate steps."
-)
-
-pair = st.selectbox(
-    "Select a Spot pair",
-    ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT"],
-)
-if st.button("Load public Binance price", type="primary"):
+st.caption("This dashboard displays the latest report committed by GitHub Actions.")
+if REPORT_PATH.exists():
     try:
-        import requests
+        report = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        report = {}
+        st.error(f"Could not read latest market report: {exc}")
+else:
+    report = {}
+    st.info("No committed market scan report yet. Run the Scheduled Binance market scan workflow.")
 
-        response = requests.get(
-            "https://api.binance.com/api/v3/ticker/price",
-            params={"symbol": pair},
-            timeout=10,
+if report:
+    st.caption(f"Last scan (UTC): {report.get('generated_at_utc', 'unknown')}")
+    if report.get("errors"):
+        st.warning(f"Market data errors for {len(report['errors'])} pair(s). See the report in GitHub.")
+    portfolio = report.get("paper_portfolio", {})
+    st.subheader("Virtual portfolio")
+    cols = st.columns(4)
+    cols[0].metric("Virtual equity", f"{portfolio.get('equity', 1000):,.2f} USDT")
+    cols[1].metric("Available USDT", f"{portfolio.get('quote_balance', 1000):,.2f}")
+    cols[2].metric("Open positions", str(portfolio.get("open_positions", 0)))
+    cols[3].metric("Realized P/L", f"{portfolio.get('realized_pnl', 0):+,.2f} USDT")
+
+    st.subheader("Market scanner")
+    results = report.get("results", [])
+    if results:
+        st.dataframe(
+            [{
+                "Pair": item["symbol"],
+                "Price (USDT)": item["price"],
+                "RSI 1h": item["rsi_1h"],
+                "15m trend": item["trend_15m"],
+                "4h trend": item["trend_4h"],
+                "Support": item.get("support"),
+                "Resistance": item.get("resistance"),
+                "Watchlist": item["signal"],
+            } for item in results],
+            use_container_width=True,
+            hide_index=True,
         )
-        response.raise_for_status()
-        price = response.json()["price"]
-        st.metric(f"{pair} latest price", f"{float(price):,.8g} USDT")
-        st.caption("Public ticker response from Binance. Not a trading signal.")
-    except Exception as exc:
-        st.error(f"Could not load public Binance price: {exc}")
+    else:
+        st.info("The latest scan did not return usable market data.")
+
+    events = portfolio.get("events", [])
+    if events:
+        st.subheader("Latest paper events")
+        for event in events:
+            st.write(f"• {event}")
 
 st.divider()
-st.subheader("Project status")
-st.write("Deployment smoke test: UI rendering")
-st.write("Trading mode: PAPER / READ-ONLY")
-st.write("Live orders: DISABLED")
-st.caption("Research software only. No profitability or execution guarantee.")
+st.subheader("Paper positions and trade history")
+if STATE_PATH.exists():
+    try:
+        state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+        positions = state.get("positions", {})
+        if positions:
+            st.write("Open virtual positions")
+            st.dataframe(
+                [{"Pair": symbol, **position} for symbol, position in positions.items()],
+                use_container_width=True,
+                hide_index=True,
+            )
+        else:
+            st.info("No open virtual positions.")
+        trades = state.get("trades", [])
+        if trades:
+            st.write("Recent simulated trades")
+            st.dataframe(list(reversed(trades[-30:])), use_container_width=True, hide_index=True)
+        st.caption(f"Virtual wallet last updated: {state.get('updated_at', 'not yet updated')}")
+    except (OSError, json.JSONDecodeError) as exc:
+        st.error(f"Could not read paper wallet state: {exc}")
+else:
+    st.info("Paper wallet will appear after the first successful scan.")
+
+st.divider()
+st.subheader("System safeguards")
+st.write("Trading mode: PAPER ONLY")
+st.write("Real Binance orders: DISABLED")
+st.write("External AI model: NOT CONNECTED")
+st.caption(
+    "Signals and simulated fills are educational estimates. They do not guarantee "
+    "execution prices or profitability. GitHub scheduled runs are periodic, not 24/7."
+)
