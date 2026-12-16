@@ -138,8 +138,17 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
     lines.append(f"- Realized P/L: {paper_result['state']['realized_pnl']:.4f} USDT")
     lines.append("- Real Binance orders: **DISABLED**")
     lines.extend(f"- {event}" for event in paper_result["events"])
+    lines.extend(["", "## Explainable decision notes", ""])
+    for item in results:
+        decision = item["decision"]
+        lines.append(
+            f"- **{item['symbol']}** — {decision['summary']} "
+            f"Score {decision['alignment_score']}/100 ({decision['assessment']})."
+        )
+        for warning in decision["warnings"]:
+            lines.append(f"  - Risk flag: {warning}")
     lines.extend(["", "## Signal notes", ""])
-    lines.extend(f"- **{item['symbol']}** — {item['reason']} Alignment {item['decision']['alignment_score']}/100 ({item['decision']['assessment']})." for item in results)
+    lines.extend(f"- **{item['symbol']}** — {item['reason']}" for item in results)
     lines.extend(["", "## Illustrative risk plans (not orders)", ""])
     for item in results:
         plan = item.get("trade_plan")
