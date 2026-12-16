@@ -16,6 +16,7 @@ from exchange.public_client import BinancePublicClient
 from strategy.indicators import add_indicators, classify_signal
 from strategy.levels import add_atr, support_resistance
 from risk.trade_plan import build_spot_plan
+from paper.engine import load_state, process_scan, save_state
 
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 
@@ -59,6 +60,9 @@ def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
     return {
         "symbol": symbol,
         "price": float(hourly.iloc[-1]["close"]),
+        "high": float(hourly.iloc[-1]["high"]),
+        "low": float(hourly.iloc[-1]["low"]),
+        "candle_time": str(hourly.iloc[-1].get("open_time", hourly.index[-1])),
         "rsi_1h": round(float(row1["rsi"]), 2),
         "trend_15m": "UP" if up15 else "DOWN" if row15["ema_fast"] < row15["ema_slow"] else "FLAT",
         "trend_4h": "UP" if up4 else "DOWN" if down4 else "FLAT",
@@ -70,7 +74,7 @@ def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
     }
 
 
-def run_scan(output_dir: Path) -> list[dict]:
+def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')) -> list[dict]:
     client = BinancePublicClient(timeout=15)
     results, errors = [], []
     for symbol in SYMBOLS:
@@ -88,6 +92,17 @@ def run_scan(output_dir: Path) -> list[dict]:
         "analysis_type": "deterministic EMA/RSI/ATR; no external LLM",
         "results": results,
         "errors": errors,
+    }
+    paper_state = load_state(paper_state_path)
+    paper_result = process_scan(paper_state, results, generated_at)
+    save_state(paper_state_path, paper_result["state"])
+    payload["paper_portfolio"] = {
+        "equity": paper_result["state"]["equity"],
+        "quote_balance": paper_result["state"]["quote_balance"],
+        "open_positions": len(paper_result["state"]["positions"]),
+        "closed_trades": sum(1 for trade in paper_result["state"]["trades"] if trade["side"] == "PAPER_SELL"),
+        "realized_pnl": paper_result["state"]["realized_pnl"],
+        "events": paper_result["events"],
     }
     (output_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
@@ -110,6 +125,13 @@ def run_scan(output_dir: Path) -> list[dict]:
     if errors:
         lines.extend(["", "## Data errors", ""])
         lines.extend(f"- {item['symbol']}: {item['error']}" for item in errors)
+    lines.extend(["", "## Paper portfolio (virtual funds only)", ""])
+    lines.append(f"- Virtual equity: {paper_result['state']['equity']:.4f} USDT")
+    lines.append(f"- Available USDT: {paper_result['state']['quote_balance']:.4f}")
+    lines.append(f"- Open positions: {len(paper_result['state']['positions'])}")
+    lines.append(f"- Realized P/L: {paper_result['state']['realized_pnl']:.4f} USDT")
+    lines.append("- Real Binance orders: **DISABLED**")
+    lines.extend(f"- {event}" for event in paper_result["events"])
     lines.extend(["", "## Signal notes", ""])
     lines.extend(f"- **{item['symbol']}** — {item['reason']}" for item in results)
     lines.extend(["", "## Illustrative risk plans (not orders)", ""])
