@@ -12,6 +12,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "reports" / "latest.json"
 STATE_PATH = ROOT / "paper" / "state.json"
+BACKTEST_PATH = ROOT / "reports" / "backtest_latest.json"
 
 st.set_page_config(
     page_title="Binance Spot Trading Lab",
@@ -113,6 +114,36 @@ if STATE_PATH.exists():
         st.error(f"Could not read paper wallet state: {exc}")
 else:
     st.info("Paper wallet will appear after the first successful scan.")
+
+st.divider()
+st.subheader("Historical strategy evaluation")
+st.caption("Historical simulation only. Results are not predictions and do not imply future profitability.")
+if BACKTEST_PATH.exists():
+    try:
+        backtest = json.loads(BACKTEST_PATH.read_text(encoding="utf-8"))
+        st.caption(f"Last evaluation (UTC): {backtest.get('generated_at_utc', 'unknown')}")
+        if backtest.get("results"):
+            st.dataframe(
+                [{
+                    "Pair": item["symbol"],
+                    "Strategy return": f"{item['return_pct']:.2f}%",
+                    "Buy & hold": f"{item['buy_hold_return_pct']:.2f}%",
+                    "Max drawdown": f"{item['max_drawdown_pct']:.2f}%",
+                    "Closed trades": item["closed_trades"],
+                    "Win rate": f"{item['win_rate_pct']:.1f}%",
+                    "Fees": f"{item['total_fees_quote']:.4f} USDT",
+                } for item in backtest["results"]],
+                use_container_width=True,
+                hide_index=True,
+            )
+        else:
+            st.info("No pair produced a valid historical evaluation.")
+        for error in backtest.get("errors", []):
+            st.warning(f"{error['symbol']}: {error['error']}")
+    except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+        st.error(f"Could not read historical evaluation: {exc}")
+else:
+    st.info("No historical evaluation report yet. Run the Historical strategy evaluation workflow in GitHub Actions.")
 
 st.divider()
 st.subheader("System safeguards")
