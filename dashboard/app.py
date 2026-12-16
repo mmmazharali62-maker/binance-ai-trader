@@ -31,7 +31,6 @@ except Exception as exc:
     st.stop()
 
 st.success("Dashboard modules loaded successfully.")
-st.set_page_config(page_title="Binance Spot Trading Lab", page_icon="📈", layout="wide")
 st.title("Binance Spot — Market & Paper Trading Lab")
 st.warning(
     "SAFE MODE: This dashboard reads public Binance market data only. "
