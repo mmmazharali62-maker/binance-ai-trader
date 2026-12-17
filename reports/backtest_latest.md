@@ -1,6 +1,6 @@
 # Historical Strategy Evaluation
 
-- Generated (UTC): 2026-12-17T00:38:33.290944+00:00
+- Generated (UTC): 2026-12-17T06:39:36.320712+00:00
 - Mode: **HISTORICAL BACKTEST ONLY**
 - Real orders: **DISABLED**
 - Timeframe: 1h; last potentially incomplete candle excluded.
@@ -9,11 +9,11 @@
 
 | Pair | Return | Buy & hold | Max drawdown | Closed trades | Win rate | Fees |
 |---|---:|---:|---:|---:|---:|---:|
-| BTCUSDT | -1.49% | -27.28% | 6.72% | 8 | 37.5% | 15.5979 USDT |
-| ETHUSDT | -6.54% | -19.37% | 9.92% | 13 | 15.4% | 24.8492 USDT |
-| BNBUSDT | -2.79% | -22.56% | 5.62% | 10 | 40.0% | 19.7097 USDT |
-| SOLUSDT | -8.64% | -23.30% | 10.08% | 13 | 15.4% | 24.7249 USDT |
-| XRPUSDT | -2.01% | -22.79% | 6.10% | 7 | 42.9% | 13.5655 USDT |
+| BTCUSDT | -0.93% | -25.84% | 6.24% | 8 | 37.5% | 16.6635 USDT |
+| ETHUSDT | -5.96% | -17.77% | 9.08% | 13 | 15.4% | 25.7567 USDT |
+| BNBUSDT | -2.04% | -21.34% | 5.62% | 10 | 40.0% | 20.7143 USDT |
+| SOLUSDT | -5.05% | -21.52% | 8.95% | 14 | 21.4% | 28.5601 USDT |
+| XRPUSDT | 0.55% | -21.27% | 5.84% | 8 | 50.0% | 16.8628 USDT |
 
 ## Limitations
 
