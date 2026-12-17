@@ -41,7 +41,7 @@ function connectTicker(){
 }
 connectTicker();
 async function fetchJsonWithFallback(paths){let failures=[];for(const path of paths){try{const response=await fetch(path+(path.includes("?")?"&":"?")+"ts="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return await response.json();}catch(error){failures.push(path+": "+error.message);}}throw Error(failures.join(" | "));}
-async function load(){try{const embedded=document.getElementById("embeddedScanData");const d=embedded&&embedded.textContent.trim()&&embedded.textContent.trim()!=="__EMBEDDED_SCAN_DATA__"?JSON.parse(embedded.textContent):await fetchJsonWithFallback(["./data/latest.json","/binance-ai-trader/data/latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/latest.json"]);const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
+async function load(){try{const embedded=document.getElementById("embeddedScanData");const d=embedded&&embedded.textContent.trim()&&embedded.textContent.trim()!=="__NO_EMBEDDED_DATA__"?JSON.parse(embedded.textContent):await fetchJsonWithFallback(["./data/latest.json","/binance-ai-trader/data/latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/latest.json"]);const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
 const ageMinutes=Math.max(0,(Date.now()-scanTime.getTime())/60000);
 const health=d.scan_health||{};
 const ageStatus=ageMinutes<=10?"FRESH":ageMinutes<=30?"DELAYED":"STALE";
