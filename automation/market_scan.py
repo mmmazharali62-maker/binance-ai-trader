@@ -136,6 +136,47 @@ def update_history(history_path: Path, timestamp: str, portfolio: dict, results:
     history_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
     return history
 
+def summarize_paper_performance(trades: list[dict], equity_history: list[dict]) -> dict:
+    """Summarize closed paper trades, recorded fees, and sampled equity drawdown."""
+    closed = [
+        trade for trade in trades
+        if trade.get("side") == "PAPER_SELL" and trade.get("pnl_quote") is not None
+    ]
+    pnls = [float(trade["pnl_quote"]) for trade in closed]
+    wins = [value for value in pnls if value > 0]
+    losses = [value for value in pnls if value < 0]
+    gross_wins = sum(wins)
+    gross_losses = abs(sum(losses))
+    equity_values = [
+        float(point["equity"])
+        for point in equity_history
+        if point.get("equity") is not None and float(point["equity"]) > 0
+    ]
+    peak = 0.0
+    max_drawdown = 0.0
+    for value in equity_values:
+        peak = max(peak, value)
+        if peak > 0:
+            max_drawdown = max(max_drawdown, (peak - value) / peak * 100.0)
+
+    total_fees = sum(float(trade.get("fee_quote", 0.0)) for trade in trades)
+    return {
+        "closed_trades": len(closed),
+        "winning_trades": len(wins),
+        "losing_trades": len(losses),
+        "breakeven_trades": len(closed) - len(wins) - len(losses),
+        "win_rate_pct": round(len(wins) / len(closed) * 100.0, 2) if closed else None,
+        "gross_profit_quote": round(gross_wins, 8),
+        "gross_loss_quote": round(gross_losses, 8),
+        "profit_factor": round(gross_wins / gross_losses, 4) if gross_losses > 0 else None,
+        "net_realized_pnl_quote": round(sum(pnls), 8),
+        "total_recorded_fees_quote": round(total_fees, 8),
+        "max_sampled_drawdown_pct": round(max_drawdown, 4),
+        "drawdown_method": "peak-to-trough from sampled virtual equity history",
+        "profit_factor_note": "null means no losing closed trades yet or no closed trades",
+    }
+
+
 def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
     # Use Binance server time, not the runner clock, to avoid timezone/clock drift.
     server_time_ms = client.server_time()
@@ -256,6 +297,9 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
     payload["equity_history"] = history["equity"][-200:]
     payload["signal_history"] = history["signals"][-100:]
     payload["signal_performance"] = summarize_signal_performance(history["signals"])
+    payload["paper_performance"] = summarize_paper_performance(
+        paper_result["state"]["trades"], history["equity"]
+    )
     (output_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     lines = [
