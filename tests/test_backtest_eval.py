@@ -7,6 +7,9 @@ class FakeClient:
     def __init__(self):
         self.requested = []
 
+    def server_time(self):
+        return 100000
+
     def klines(self, symbol, interval="1h", limit=500):
         self.requested.append((symbol, interval, limit))
         rows = []
@@ -19,7 +22,9 @@ class FakeClient:
                 "low": price - 1,
                 "close": price,
                 "volume": 1000,
+                "close_time": 100 + i,
             })
+        rows[-1]["close_time"] = 100000  # forming candle: must be excluded
         return rows
 
 
@@ -30,6 +35,8 @@ def test_evaluation_uses_public_hourly_candles_and_never_enables_orders():
     assert payload["mode"] == "HISTORICAL BACKTEST ONLY"
     assert payload["orders_enabled"] is False
     assert payload["results"][0]["mode"] == "HISTORICAL BACKTEST ONLY"
+    assert payload["results"][0]["candles"] == 89
+    assert payload["results"][0]["orders_enabled"] is False
 
 
 def test_backtest_report_is_saved_as_json_and_markdown(tmp_path):
