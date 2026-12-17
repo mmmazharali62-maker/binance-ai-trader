@@ -156,8 +156,8 @@ def run_backtest(
         "trades": trades,
         "equity_curve": equity_curve,
         "note": (
-            "Research model only. Uses next-candle open fills and fees; excludes spread, "
-            "slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+            "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, "
+            "market impact, partial fills, latency, and tax. No future performance is implied."
         ),
     }
 
