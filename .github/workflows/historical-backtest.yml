@@ -37,7 +37,7 @@ jobs:
       - name: Run historical evaluation using public candles
         env:
           PYTHONPATH: .
-        run: python -m automation.backtest_eval
+        run: python -m automation.backtest_eval --all-timeframes --limit 1000
       - name: Publish historical report safely
         if: success()
         env:
