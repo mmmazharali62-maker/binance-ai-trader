@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T14:22:11.509108+00:00",
+  "generated_at_utc": "2026-12-17T14:27:29.711609+00:00",
   "mode": "MULTI-TIMEFRAME HISTORICAL BACKTEST ONLY",
   "orders_enabled": false,
   "timeframes": [
@@ -44,6 +44,26 @@
           "total_fees_quote": 91.5047619
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 1.20093,
+          "out_of_sample_max_drawdown_pct": 2.570586,
+          "out_of_sample_closed_trades": 5
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 0.645865,
+          "out_of_sample_max_drawdown_pct": 2.813867,
+          "out_of_sample_closed_trades": 5
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": 0.09387,
+          "out_of_sample_max_drawdown_pct": 3.056566,
+          "out_of_sample_closed_trades": 5
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -70,6 +90,7 @@
       "gross_profit_quote": 104.57909559,
       "gross_loss_quote": 166.59928206,
       "total_fees_quote": 46.84904832,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -2.58417444,
       "open_position_value": 948.0334325,
       "open_position": true,
@@ -107,6 +128,26 @@
           "total_fees_quote": 109.56775134
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -0.197377,
+          "out_of_sample_max_drawdown_pct": 3.34571,
+          "out_of_sample_closed_trades": 7
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -0.893556,
+          "out_of_sample_max_drawdown_pct": 3.731555,
+          "out_of_sample_closed_trades": 7
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -1.584879,
+          "out_of_sample_max_drawdown_pct": 4.11586,
+          "out_of_sample_closed_trades": 7
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -133,6 +174,7 @@
       "gross_profit_quote": 72.21677577,
       "gross_loss_quote": 205.09698874,
       "total_fees_quote": 56.42687836,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -4.28645848,
       "open_position_value": 0.0,
       "open_position": false,
@@ -170,6 +212,26 @@
           "total_fees_quote": 102.4196662
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 1.190138,
+          "out_of_sample_max_drawdown_pct": 2.552268,
+          "out_of_sample_closed_trades": 6
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 0.534547,
+          "out_of_sample_max_drawdown_pct": 2.746969,
+          "out_of_sample_closed_trades": 6
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -0.116771,
+          "out_of_sample_max_drawdown_pct": 2.94128,
+          "out_of_sample_closed_trades": 6
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -196,6 +258,7 @@
       "gross_profit_quote": 68.18392965,
       "gross_loss_quote": 173.00747559,
       "total_fees_quote": 52.63118098,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -3.74369807,
       "open_position_value": 899.21751282,
       "open_position": true,
@@ -233,6 +296,26 @@
           "total_fees_quote": 105.77263214
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -2.286377,
+          "out_of_sample_max_drawdown_pct": 6.181639,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -3.306991,
+          "out_of_sample_max_drawdown_pct": 6.602885,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -4.31692,
+          "out_of_sample_max_drawdown_pct": 7.022262,
+          "out_of_sample_closed_trades": 10
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -259,6 +342,7 @@
       "gross_profit_quote": 96.55624832,
       "gross_loss_quote": 172.17869739,
       "total_fees_quote": 54.35479364,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -2.70080175,
       "open_position_value": 923.61535341,
       "open_position": true,
@@ -296,6 +380,26 @@
           "total_fees_quote": 122.15993913
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 1.407007,
+          "out_of_sample_max_drawdown_pct": 4.03402,
+          "out_of_sample_closed_trades": 9
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 0.448214,
+          "out_of_sample_max_drawdown_pct": 4.417117,
+          "out_of_sample_closed_trades": 9
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -0.501489,
+          "out_of_sample_max_drawdown_pct": 4.798686,
+          "out_of_sample_closed_trades": 9
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -322,6 +426,7 @@
       "gross_profit_quote": 115.03728331,
       "gross_loss_quote": 223.70186781,
       "total_fees_quote": 63.13259922,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -3.19601719,
       "open_position_value": 882.43147685,
       "open_position": true,
@@ -359,6 +464,26 @@
           "total_fees_quote": 88.2831771
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 6.684909,
+          "out_of_sample_max_drawdown_pct": 5.675221,
+          "out_of_sample_closed_trades": 5
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 6.099766,
+          "out_of_sample_max_drawdown_pct": 5.769498,
+          "out_of_sample_closed_trades": 5
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": 5.517858,
+          "out_of_sample_max_drawdown_pct": 5.863682,
+          "out_of_sample_closed_trades": 5
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -385,6 +510,7 @@
       "gross_profit_quote": 138.50892214,
       "gross_loss_quote": 244.92704627,
       "total_fees_quote": 45.18476588,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -4.43408851,
       "open_position_value": 903.04174307,
       "open_position": true,
@@ -422,6 +548,26 @@
           "total_fees_quote": 101.05812732
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 5.639607,
+          "out_of_sample_max_drawdown_pct": 6.639734,
+          "out_of_sample_closed_trades": 9
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 4.693116,
+          "out_of_sample_max_drawdown_pct": 6.919395,
+          "out_of_sample_closed_trades": 9
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": 3.755104,
+          "out_of_sample_max_drawdown_pct": 7.24931,
+          "out_of_sample_closed_trades": 9
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -448,6 +594,7 @@
       "gross_profit_quote": 219.2598532,
       "gross_loss_quote": 356.0788088,
       "total_fees_quote": 51.94302811,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -4.71789502,
       "open_position_value": 0.0,
       "open_position": false,
@@ -485,6 +632,26 @@
           "total_fees_quote": 88.88805334
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 1.602019,
+          "out_of_sample_max_drawdown_pct": 5.617156,
+          "out_of_sample_closed_trades": 6
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 0.94376,
+          "out_of_sample_max_drawdown_pct": 6.134849,
+          "out_of_sample_closed_trades": 6
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": 0.28979,
+          "out_of_sample_max_drawdown_pct": 6.672127,
+          "out_of_sample_closed_trades": 6
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -511,6 +678,7 @@
       "gross_profit_quote": 129.60296901,
       "gross_loss_quote": 233.71589381,
       "total_fees_quote": 45.50327331,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -4.33803853,
       "open_position_value": 908.18454979,
       "open_position": true,
@@ -548,6 +716,26 @@
           "total_fees_quote": 88.86318735
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -0.809381,
+          "out_of_sample_max_drawdown_pct": 8.950416,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -1.796345,
+          "out_of_sample_max_drawdown_pct": 9.758914,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -2.773488,
+          "out_of_sample_max_drawdown_pct": 10.567441,
+          "out_of_sample_closed_trades": 10
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -574,6 +762,7 @@
       "gross_profit_quote": 184.9802099,
       "gross_loss_quote": 260.30835822,
       "total_fees_quote": 45.47298878,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -3.13867285,
       "open_position_value": 0.0,
       "open_position": false,
@@ -611,6 +800,26 @@
           "total_fees_quote": 84.065163
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 6.832807,
+          "out_of_sample_max_drawdown_pct": 4.956263,
+          "out_of_sample_closed_trades": 5
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 6.299977,
+          "out_of_sample_max_drawdown_pct": 5.173619,
+          "out_of_sample_closed_trades": 5
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": 5.769803,
+          "out_of_sample_max_drawdown_pct": 5.457672,
+          "out_of_sample_closed_trades": 5
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -637,6 +846,7 @@
       "gross_profit_quote": 192.78418744,
       "gross_loss_quote": 243.01611423,
       "total_fees_quote": 42.97461586,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -2.18399682,
       "open_position_value": 0.0,
       "open_position": false,
@@ -674,6 +884,26 @@
           "total_fees_quote": 115.45264027
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -24.192762,
+          "out_of_sample_max_drawdown_pct": 24.343304,
+          "out_of_sample_closed_trades": 8
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -24.7968,
+          "out_of_sample_max_drawdown_pct": 24.908616,
+          "out_of_sample_closed_trades": 8
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -25.396026,
+          "out_of_sample_max_drawdown_pct": 25.469723,
+          "out_of_sample_closed_trades": 8
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -700,6 +930,7 @@
       "gross_profit_quote": 214.13842097,
       "gross_loss_quote": 511.09665034,
       "total_fees_quote": 59.4997355,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -9.27994467,
       "open_position_value": 0.0,
       "open_position": false,
@@ -737,6 +968,26 @@
           "total_fees_quote": 144.53560037
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -18.983067,
+          "out_of_sample_max_drawdown_pct": 18.983067,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -19.789199,
+          "out_of_sample_max_drawdown_pct": 19.789199,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -20.58731,
+          "out_of_sample_max_drawdown_pct": 20.58731,
+          "out_of_sample_closed_trades": 10
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -763,6 +1014,7 @@
       "gross_profit_quote": 364.06507538,
       "gross_loss_quote": 644.07839375,
       "total_fees_quote": 75.04832143,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -7.00033296,
       "open_position_value": 0.0,
       "open_position": false,
@@ -800,6 +1052,26 @@
           "total_fees_quote": 111.29282473
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -19.720848,
+          "out_of_sample_max_drawdown_pct": 19.720848,
+          "out_of_sample_closed_trades": 6
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -20.201081,
+          "out_of_sample_max_drawdown_pct": 20.201081,
+          "out_of_sample_closed_trades": 6
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -20.678441,
+          "out_of_sample_max_drawdown_pct": 20.678441,
+          "out_of_sample_closed_trades": 6
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -826,6 +1098,7 @@
       "gross_profit_quote": 217.89849784,
       "gross_loss_quote": 433.69021655,
       "total_fees_quote": 57.27916466,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -7.19305729,
       "open_position_value": 0.0,
       "open_position": false,
@@ -863,6 +1136,26 @@
           "total_fees_quote": 127.27023743
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -24.755419,
+          "out_of_sample_max_drawdown_pct": 24.755419,
+          "out_of_sample_closed_trades": 9
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -25.429582,
+          "out_of_sample_max_drawdown_pct": 25.429582,
+          "out_of_sample_closed_trades": 9
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -26.097705,
+          "out_of_sample_max_drawdown_pct": 26.097705,
+          "out_of_sample_closed_trades": 9
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -889,6 +1182,7 @@
       "gross_profit_quote": 470.38008899,
       "gross_loss_quote": 560.27364331,
       "total_fees_quote": 65.5539368,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -2.99645181,
       "open_position_value": 0.0,
       "open_position": false,
@@ -926,6 +1220,26 @@
           "total_fees_quote": 88.70256638
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -27.712412,
+          "out_of_sample_max_drawdown_pct": 28.219755,
+          "out_of_sample_closed_trades": 8
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -28.288405,
+          "out_of_sample_max_drawdown_pct": 28.756102,
+          "out_of_sample_closed_trades": 8
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -28.85981,
+          "out_of_sample_max_drawdown_pct": 29.288459,
+          "out_of_sample_closed_trades": 8
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -952,6 +1266,7 @@
       "gross_profit_quote": 162.13852792,
       "gross_loss_quote": 648.02916896,
       "total_fees_quote": 45.49481476,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -16.75484969,
       "open_position_value": 0.0,
       "open_position": false,
@@ -989,6 +1304,26 @@
           "total_fees_quote": 136.45220412
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -2.477866,
+          "out_of_sample_max_drawdown_pct": 14.519044,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -3.448228,
+          "out_of_sample_max_drawdown_pct": 14.945382,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -4.408934,
+          "out_of_sample_max_drawdown_pct": 15.369594,
+          "out_of_sample_closed_trades": 10
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1015,6 +1350,7 @@
       "gross_profit_quote": 918.27345114,
       "gross_loss_quote": 823.22161176,
       "total_fees_quote": 70.54425922,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": 2.88035877,
       "open_position_value": 0.0,
       "open_position": false,
@@ -1052,6 +1388,26 @@
           "total_fees_quote": 77.57400671
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 28.828945,
+          "out_of_sample_max_drawdown_pct": 17.365055,
+          "out_of_sample_closed_trades": 5
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 28.186408,
+          "out_of_sample_max_drawdown_pct": 17.447649,
+          "out_of_sample_closed_trades": 5
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": 27.547075,
+          "out_of_sample_max_drawdown_pct": 17.53016,
+          "out_of_sample_closed_trades": 5
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1078,6 +1434,7 @@
       "gross_profit_quote": 1053.65917709,
       "gross_loss_quote": 1044.89667676,
       "total_fees_quote": 39.75194469,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": 0.36510418,
       "open_position_value": 0.0,
       "open_position": false,
@@ -1115,6 +1472,26 @@
           "total_fees_quote": 133.75877799
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -14.03899,
+          "out_of_sample_max_drawdown_pct": 26.884342,
+          "out_of_sample_closed_trades": 9
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -14.809168,
+          "out_of_sample_max_drawdown_pct": 27.17622,
+          "out_of_sample_closed_trades": 9
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -15.572446,
+          "out_of_sample_max_drawdown_pct": 27.466934,
+          "out_of_sample_closed_trades": 9
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1141,6 +1518,7 @@
       "gross_profit_quote": 1191.08467053,
       "gross_loss_quote": 1144.78461788,
       "total_fees_quote": 69.32831915,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": 1.32285865,
       "open_position_value": 0.0,
       "open_position": false,
@@ -1178,6 +1556,26 @@
           "total_fees_quote": 108.65399502
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -3.038773,
+          "out_of_sample_max_drawdown_pct": 25.416278,
+          "out_of_sample_closed_trades": 8
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -3.811368,
+          "out_of_sample_max_drawdown_pct": 25.86244,
+          "out_of_sample_closed_trades": 8
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -4.577808,
+          "out_of_sample_max_drawdown_pct": 26.305934,
+          "out_of_sample_closed_trades": 8
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1204,6 +1602,7 @@
       "gross_profit_quote": 1631.12443115,
       "gross_loss_quote": 1737.44016365,
       "total_fees_quote": 55.78485875,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -3.79699045,
       "open_position_value": 0.0,
       "open_position": false,
@@ -1241,6 +1640,26 @@
           "total_fees_quote": 80.88627676
         }
       },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": -29.005067,
+          "out_of_sample_max_drawdown_pct": 29.712988,
+          "out_of_sample_closed_trades": 7
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -29.500297,
+          "out_of_sample_max_drawdown_pct": 30.168363,
+          "out_of_sample_closed_trades": 7
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -29.992072,
+          "out_of_sample_max_drawdown_pct": 30.620771,
+          "out_of_sample_closed_trades": 7
+        }
+      },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1267,6 +1686,7 @@
       "gross_profit_quote": 626.75042434,
       "gross_loss_quote": 1127.88420759,
       "total_fees_quote": 41.42003221,
+      "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -18.56051049,
       "open_position_value": 0.0,
       "open_position": false,
