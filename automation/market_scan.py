@@ -129,6 +129,18 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
         "realized_pnl": paper_result["state"]["realized_pnl"],
         "events": paper_result["events"],
     }
+    payload["open_positions_detail"] = [
+        {
+            "symbol": symbol,
+            "entry_price": position["entry_price"],
+            "quantity": position["quantity"],
+            "stop_price": position["stop_price"],
+            "target_price": position["target_price"],
+            "opened_at": position["opened_at"],
+        }
+        for symbol, position in paper_result["state"]["positions"].items()
+    ]
+    payload["recent_trades"] = paper_result["state"]["trades"][-10:]
     (output_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     lines = [
