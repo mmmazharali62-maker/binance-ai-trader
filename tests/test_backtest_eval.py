@@ -106,3 +106,7 @@ def test_evaluation_includes_chronological_out_of_sample_metrics():
     assert all("out_of_sample_return_pct" in item for item in result["fee_sensitivity"].values())
     assert all(item["fee_rate_per_side"] in (0.001, 0.0015, 0.002) for item in result["fee_sensitivity"].values())
     assert result["orders_enabled"] is False
+    walk_forward = result["walk_forward"]
+    assert len(walk_forward["folds"]) == 3
+    assert walk_forward["method"].startswith("three sequential expanding-history folds")
+    assert all("return_pct" in fold and "max_drawdown_pct" in fold for fold in walk_forward["folds"])
