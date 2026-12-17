@@ -12,6 +12,7 @@ Build a transparent Binance Spot market-monitoring and, only after validation an
 - Paper trading state and performance summaries.
 - Historical backtest and walk-forward evaluation.
 - Real exchange order placement is not implemented/enabled.
+- FastAPI read-only backend scaffold exposes `/health` and `/market/prices`; browser CORS is restricted to the GitHub Pages origin. Backend is not yet deployed.
 
 ## Data freshness definitions
 - Live price: event-driven public WebSocket updates when a trade occurs; not a fixed one-second update guarantee.
@@ -22,11 +23,12 @@ Build a transparent Binance Spot market-monitoring and, only after validation an
 ## Target architecture
 1. Public market-data adapter: WebSocket trade and kline streams, reconnect logic, heartbeat, stale-feed detection, and REST recovery.
 2. Persistent backend worker: always-on process in a suitable cloud host; owns strategy scheduling and exchange connectivity.
-3. Strategy service: closed-candle calculations, multi-timeframe confirmation, explicit entry/exit rules, and versioned strategy configuration.
-4. Risk service: maximum per-trade risk, daily loss cap, position limits, symbol allowlist, quantity/precision checks, and kill switch.
-5. Execution adapter: Binance Spot signed API requests, idempotent client order IDs, order-state reconciliation, and exchange-side protective orders where supported.
-6. Database: encrypted secrets outside source control; durable orders, fills, balances, positions, signals, and audit events.
-7. Dashboard: live feed status, per-symbol last trade time, signal rationale, paper/live mode separation, order status, and emergency stop.
+3. Browser integration: configure the deployed backend URL in the dashboard and display API health/data age; fail closed when unavailable.
+4. Strategy service: closed-candle calculations, multi-timeframe confirmation, explicit entry/exit rules, and versioned strategy configuration.
+5. Risk service: maximum per-trade risk, daily loss cap, position limits, symbol allowlist, quantity/precision checks, and kill switch.
+6. Execution adapter: Binance Spot signed API requests, idempotent client order IDs, order-state reconciliation, and exchange-side protective orders where supported.
+7. Database: encrypted secrets outside source control; durable orders, fills, balances, positions, signals, and audit events.
+8. Dashboard: live feed status, per-symbol last trade time, signal rationale, paper/live mode separation, order status, and emergency stop.
 
 ## Delivery stages
 - Stage 1 — Dashboard and read-only scanner: implemented.
