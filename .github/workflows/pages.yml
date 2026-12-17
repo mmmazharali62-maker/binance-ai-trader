@@ -53,17 +53,28 @@ jobs:
         run: |
           python - <<'PY'
           import json
-          import re
           from pathlib import Path
           html = Path("site/index.html").read_text(encoding="utf-8")
-          script = re.search(r"<script>([\\s\\S]*?)</script>", html)
-          embedded = re.search(r'<script id="embeddedScanData" type="application/json">([\\s\\S]*?)</script>', html)
-          if not script or not embedded:
-              raise SystemExit("Dashboard script or embedded report is missing")
-          report = json.loads(embedded.group(1))
+          data_open = '<script id="embeddedScanData" type="application/json">'
+          data_start = html.find(data_open)
+          if data_start < 0:
+              raise SystemExit("Embedded scan report tag is missing")
+          data_start += len(data_open)
+          data_end = html.find("</script>", data_start)
+          if data_end < 0:
+              raise SystemExit("Embedded scan report closing tag is missing")
+          report = json.loads(html[data_start:data_end])
           if not report.get("results"):
               raise SystemExit("Embedded report has no scan results")
-          Path("/tmp/dashboard.js").write_text(script.group(1), encoding="utf-8")
+          script_open = "<script>"
+          script_start = html.find(script_open, data_end)
+          if script_start < 0:
+              raise SystemExit("Dashboard JavaScript tag is missing")
+          script_start += len(script_open)
+          script_end = html.find("</script>", script_start)
+          if script_end < 0:
+              raise SystemExit("Dashboard JavaScript closing tag is missing")
+          Path("/tmp/dashboard.js").write_text(html[script_start:script_end], encoding="utf-8")
           print(f"Embedded report valid: {len(report['results'])} symbols")
           PY
           node --check /tmp/dashboard.js
