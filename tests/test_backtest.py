@@ -75,3 +75,10 @@ def test_adverse_slippage_reduces_backtest_equity():
     assert stressed['final_equity'] <= baseline['final_equity']
     assert stressed['slippage_rate_per_side'] == 0.001
     assert stressed['orders_enabled'] is False
+
+
+def test_backtest_rejects_invalid_slippage_rate():
+    close = [100 + i * 0.5 for i in range(80)]
+    df = pd.DataFrame({'close': close, 'volume': [100] * len(close)})
+    with pytest.raises(ValueError):
+        run_backtest(df, slippage_rate=1.0)
