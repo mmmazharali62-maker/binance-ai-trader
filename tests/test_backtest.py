@@ -65,3 +65,13 @@ def test_out_of_sample_start_index_must_be_valid():
     df = pd.DataFrame({"close": close, "volume": [100] * len(close)})
     with pytest.raises(ValueError):
         run_backtest(df, start_index=0)
+
+
+def test_adverse_slippage_reduces_backtest_equity():
+    close = [100 + i * 0.5 for i in range(120)]
+    df = pd.DataFrame({'open': close, 'close': close, 'volume': [100] * len(close)})
+    baseline = run_backtest(df, fee_rate=0.001, slippage_rate=0.0)
+    stressed = run_backtest(df, fee_rate=0.001, slippage_rate=0.001)
+    assert stressed['final_equity'] <= baseline['final_equity']
+    assert stressed['slippage_rate_per_side'] == 0.001
+    assert stressed['orders_enabled'] is False
