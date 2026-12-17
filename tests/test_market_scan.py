@@ -95,6 +95,8 @@ def test_signal_evaluation_uses_only_watch_buy_and_records_horizons():
 
     assert signals[0]["evaluation_1h"]["outcome"] == "UP"
     assert signals[0]["evaluation_1h"]["return_pct"] == 2.0
+    assert signals[0]["evaluation_1h"]["evaluation_lag_minutes"] == 0.0
+    assert signals[0]["evaluation_1h"]["method"] == "first observed scan at or after target horizon"
     assert "evaluation_1h" not in signals[1]
     stats = summarize_signal_performance(signals)
     assert stats["1h"]["evaluated"] == 1
