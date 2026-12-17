@@ -31,15 +31,17 @@ let socket,retry=1000,streamLast=0;
 function setStreamStatus(message,ok=false){document.getElementById("streamStatus").textContent=message;document.getElementById("streamDot").style.background=ok?"var(--green)":"var(--gold)";}
 function connectTicker(){
  try{
-  const streams=symbols.map(x=>x+"@ticker").join("/");
-  socket=new WebSocket("wss://stream.binance.com:9443/stream?streams="+streams);
-  socket.onopen=()=>{retry=1000;setStreamStatus("Binance live prices connected",true);};
-  socket.onmessage=(event)=>{try{const packet=JSON.parse(event.data);const t=packet.data;if(!t||!t.s||!t.c)return;const symbol=t.s.toUpperCase();livePrices[symbol]=Number(t.c);streamLast=Date.now();const cell=document.querySelector('[data-live-price="'+symbol+'"]');if(cell)cell.textContent=fmt(livePrices[symbol],8);document.getElementById("streamTime").textContent=" · Updated "+new Date(streamLast).toLocaleTimeString();}catch(e){}};
-  socket.onerror=()=>{setStreamStatus("Live stream reconnecting…",false);};
-  socket.onclose=()=>{setStreamStatus("Live stream disconnected · reconnecting…",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);};
- }catch(e){setStreamStatus("Live stream unavailable · retrying",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);}
+  // Trade streams push each executed public Spot trade, rather than periodic 24h ticker snapshots.
+  const streams=symbols.map(x=>x+"@trade").join("/");
+  socket=new WebSocket("wss://stream.binance.com:443/stream?streams="+streams);
+  socket.onopen=()=>{retry=1000;setStreamStatus("Binance trade stream connected · waiting for trades",true);};
+  socket.onmessage=(event)=>{try{const packet=JSON.parse(event.data);const t=packet.data;if(!t||!t.s||!t.p)return;const symbol=t.s.toUpperCase();livePrices[symbol]=Number(t.p);streamLast=Date.now();const cell=document.querySelector('[data-live-price="'+symbol+'"]');if(cell)cell.textContent=fmt(livePrices[symbol],8);document.getElementById("streamTime").textContent=" · Last trade "+new Date(streamLast).toLocaleTimeString();setStreamStatus("Binance live trade feed · 5 symbols updating",true);}catch(e){}};
+  socket.onerror=()=>{setStreamStatus("Live trade stream error · reconnecting…",false);};
+  socket.onclose=()=>{setStreamStatus("Live trade stream disconnected · reconnecting…",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);};
+ }catch(e){setStreamStatus("Live trade stream unavailable · retrying",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);}
 }
 connectTicker();
+setInterval(()=>{if(streamLast&&Date.now()-streamLast>15000)setStreamStatus("Connected, but no trade update for 15s · checking feed",false);},3000);
 async function fetchJsonWithFallback(paths){let failures=[];for(const path of paths){try{const response=await fetch(path+(path.includes("?")?"&":"?")+"ts="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return await response.json();}catch(error){failures.push(path+": "+error.message);}}throw Error(failures.join(" | "));}
 async function load(){try{const embedded=document.getElementById("embeddedScanData");const rawEmbedded=embedded?.textContent?.trim()||"";const d=rawEmbedded.startsWith("{")?JSON.parse(rawEmbedded):await fetchJsonWithFallback(["./data/latest.json","/binance-ai-trader/data/latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/latest.json"]);const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
 const ageMinutes=Math.max(0,(Date.now()-scanTime.getTime())/60000);
