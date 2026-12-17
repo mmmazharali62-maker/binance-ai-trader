@@ -114,7 +114,7 @@ def test_signal_evaluation_does_not_rewrite_existing_evaluation():
     }]
     evaluate_signal_history(
         signals,
-        [{"symbol": "BTCUSDT", "candle_time": str(7_201_000), "price": 80.0}],
+        [{"symbol": "BTCUSDT", "candle_time": str(14_401_000), "price": 80.0}],
     )
     assert signals[0]["evaluation_1h"]["return_pct"] == 1.0
     assert signals[0]["evaluation_4h"]["outcome"] == "DOWN"
