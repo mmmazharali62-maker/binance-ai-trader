@@ -1,6 +1,20 @@
 {
-  "generated_at_utc": "2026-12-17T14:32:04.241473+00:00",
+  "generated_at_utc": "2026-12-17T14:36:04.315076+00:00",
   "mode": "MULTI-TIMEFRAME HISTORICAL BACKTEST ONLY",
+  "research_gate": {
+    "status": "NOT READY FOR REAL-MONEY TRADING",
+    "method": "Conservative research screen only; not a profitability guarantee.",
+    "slippage_assumption_per_side": 0.0005,
+    "evaluations": 20,
+    "positive_evaluations": 7,
+    "positive_rate_pct": 35.0,
+    "average_oos_return_pct": -6.4912,
+    "total_oos_closed_trades": 152,
+    "reasons": [
+      "Average out-of-sample return at 0.05% adverse slippage per side is not positive.",
+      "Fewer than 60% of pair/timeframe results are positive after slippage."
+    ]
+  },
   "orders_enabled": false,
   "timeframes": [
     "15m",
