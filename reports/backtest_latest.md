@@ -1,6 +1,6 @@
 # Historical Strategy Evaluation
 
-- Generated (UTC): 2026-12-17T14:36:04.315076+00:00
+- Generated (UTC): 2026-12-17T14:46:04.047660+00:00
 - Mode: **HISTORICAL BACKTEST ONLY**
 - Real orders: **DISABLED**
 - Timeframes: 15m, 1h, 4h, 1d; only fully closed candles.
@@ -9,11 +9,11 @@
 
 | Pair | Timeframe | Full return | OOS @ 0.10% | OOS @ 0.15% | OOS @ 0.20% | OOS slip 0.00% | OOS slip 0.05% | OOS slip 0.10% | OOS Max drawdown | Buy & hold | Full Max drawdown | Trades | Fees |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| BTCUSDT | 15m | -4.87% | 0.86% | 0.31% | -0.24% | 0.86% | 0.31% | -0.24% | 2.57% | -5.01% | 8.22% | 25 | 49.1750 USDT |
-| ETHUSDT | 15m | -13.18% | -0.20% | -0.89% | -1.59% | -0.20% | -0.89% | -1.58% | 3.35% | -3.32% | 15.92% | 31 | 56.4979 USDT |
-| BNBUSDT | 15m | -10.34% | 0.82% | 0.17% | -0.48% | 0.82% | 0.17% | -0.48% | 2.55% | -6.16% | 11.58% | 28 | 52.6690 USDT |
-| SOLUSDT | 15m | -8.53% | -2.72% | -3.73% | -4.74% | -2.72% | -3.73% | -4.74% | 6.18% | -8.49% | 11.89% | 29 | 56.0706 USDT |
-| XRPUSDT | 15m | -12.83% | 0.93% | -0.03% | -0.98% | 0.93% | -0.03% | -0.97% | 4.03% | -3.58% | 15.91% | 33 | 60.6705 USDT |
+| BTCUSDT | 15m | -4.96% | 0.98% | 0.43% | -0.12% | 0.98% | 0.43% | -0.12% | 2.57% | -5.08% | 8.26% | 25 | 49.0842 USDT |
+| ETHUSDT | 15m | -13.96% | -0.07% | -0.82% | -1.56% | -0.07% | -0.82% | -1.56% | 3.35% | -2.88% | 16.78% | 31 | 56.7874 USDT |
+| BNBUSDT | 15m | -10.10% | 0.80% | 0.14% | -0.51% | 0.80% | 0.14% | -0.51% | 2.55% | -6.18% | 11.65% | 28 | 52.8182 USDT |
+| SOLUSDT | 15m | -8.04% | -2.48% | -3.50% | -4.50% | -2.48% | -3.49% | -4.50% | 6.18% | -8.16% | 11.89% | 28 | 54.2264 USDT |
+| XRPUSDT | 15m | -9.97% | 1.30% | 0.34% | -0.61% | 1.30% | 0.34% | -0.61% | 4.03% | -3.25% | 14.90% | 33 | 62.4168 USDT |
 | BTCUSDT | 1h | -9.70% | 6.68% | 6.10% | 5.52% | 6.68% | 6.10% | 5.52% | 5.68% | -40.31% | 15.39% | 24 | 45.1848 USDT |
 | ETHUSDT | 1h | -13.68% | 5.64% | 4.69% | 3.75% | 5.64% | 4.69% | 3.76% | 6.64% | -35.59% | 18.67% | 29 | 51.9430 USDT |
 | BNBUSDT | 1h | -9.18% | 1.60% | 0.94% | 0.29% | 1.60% | 0.94% | 0.29% | 5.62% | -36.98% | 11.96% | 24 | 45.5033 USDT |
@@ -32,4 +32,4 @@
 
 ## Limitations
 
-Historical research only. Each timeframe covers a different calendar span at the same candle count. Results are not directly comparable across unequal periods and do not predict future performance. Includes illustrative adverse slippage sensitivity; excludes spread, market impact, latency, partial fills and taxes. No orders are submitted.
+Historical research only. Includes a three-fold expanding-history walk-forward diagnostic; each fold starts with fresh virtual cash and trades are not carried between folds. Each timeframe covers a different calendar span at the same candle count. Results are not directly comparable across unequal periods and do not predict future performance. Includes illustrative adverse slippage sensitivity; excludes spread, market impact, latency, partial fills and taxes. No orders are submitted.
