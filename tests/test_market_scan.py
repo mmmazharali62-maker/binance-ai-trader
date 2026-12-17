@@ -164,3 +164,21 @@ def test_paper_performance_handles_no_closed_trades():
     assert stats["net_realized_pnl_quote"] == 0.0
     assert stats["total_recorded_fees_quote"] == 0.1
     assert stats["max_sampled_drawdown_pct"] == 0.0
+
+
+def test_scan_health_distinguishes_healthy_partial_and_failed():
+    from automation.market_scan import summarize_scan_health, SYMBOLS
+
+    full = [{"symbol": symbol} for symbol in SYMBOLS]
+    healthy = summarize_scan_health(full, [])
+    assert healthy["status"] == "HEALTHY"
+    assert healthy["symbols_scanned"] == len(SYMBOLS)
+
+    partial = summarize_scan_health(full[:-1], [{"symbol": SYMBOLS[-1], "error": "timeout"}])
+    assert partial["status"] == "PARTIAL"
+    assert partial["symbols_scanned"] == len(SYMBOLS) - 1
+    assert partial["failed_symbols"] == [SYMBOLS[-1]]
+
+    failed = summarize_scan_health([], [{"symbol": symbol, "error": "timeout"} for symbol in SYMBOLS])
+    assert failed["status"] == "FAILED"
+    assert failed["symbols_scanned"] == 0
