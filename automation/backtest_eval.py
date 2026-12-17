@@ -11,6 +11,7 @@ from backtest.engine import run_backtest
 from exchange.public_client import BinancePublicClient
 
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
+TIMEFRAMES = ("15m", "1h", "4h", "1d")
 
 
 def evaluate_symbols(
@@ -69,6 +70,46 @@ def evaluate_symbols(
         ),
     }
 
+
+def evaluate_multiple_timeframes(
+    client: BinancePublicClient,
+    symbols: tuple[str, ...] = SYMBOLS,
+    intervals: tuple[str, ...] = TIMEFRAMES,
+    limit: int = 1000,
+) -> dict:
+    """Compare the same Spot rule set across several candle intervals."""
+    if not intervals or any(x not in TIMEFRAMES for x in intervals):
+        raise ValueError("Intervals must be selected from 15m, 1h, 4h, 1d")
+    if not 40 <= limit <= 1000:
+        raise ValueError("limit must be between 40 and 1000")
+    combined = []
+    errors = []
+    for interval in intervals:
+        payload = evaluate_symbols(client, symbols=symbols, interval=interval, limit=limit)
+        for result in payload["results"]:
+            result.pop("trades", None)
+            result.pop("equity_curve", None)
+            combined.append(result)
+        errors.extend({**item, "interval": interval} for item in payload["errors"])
+    return {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "mode": "MULTI-TIMEFRAME HISTORICAL BACKTEST ONLY",
+        "orders_enabled": False,
+        "timeframes": list(intervals),
+        "candles_requested_per_pair": limit,
+        "fee_rate_per_side": 0.001,
+        "strategy": "EMA 7/25 + RSI 14; prior closed candle signal, next candle open fill",
+        "results": combined,
+        "errors": errors,
+        "disclaimer": (
+            "Historical research only. Each timeframe covers a different calendar span "
+            "at the same candle count. Results are not directly comparable across unequal "
+            "periods and do not predict future performance. Excludes spread, slippage, "
+            "market impact, latency, partial fills and taxes. No orders are submitted."
+        ),
+    }
+
+
 def write_reports(payload: dict, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "backtest_latest.json").write_text(
@@ -80,22 +121,22 @@ def write_reports(payload: dict, output_dir: Path) -> None:
         f"- Generated (UTC): {payload['generated_at_utc']}",
         "- Mode: **HISTORICAL BACKTEST ONLY**",
         "- Real orders: **DISABLED**",
-        "- Timeframe: 1h; last potentially incomplete candle excluded.",
+        f"- Timeframes: {', '.join(payload.get('timeframes', [payload.get('timeframe', '1h')]))}; only fully closed candles.",
         "- Starting virtual cash: 1,000 USDT per pair.",
         "- Fee assumption: 0.1% per side.",
         "",
-        "| Pair | Return | Buy & hold | Max drawdown | Closed trades | Win rate | Fees |",
+        "| Pair | Timeframe | Return | Buy & hold | Max drawdown | Closed trades | Win rate | Fees |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for item in payload["results"]:
         lines.append(
-            f"| {item['symbol']} | {item['return_pct']:.2f}% | "
+            f"| {item['symbol']} | {item.get('interval', payload.get('timeframe', '1h'))} | {item['return_pct']:.2f}% | "
             f"{item['buy_hold_return_pct']:.2f}% | {item['max_drawdown_pct']:.2f}% | "
             f"{item['closed_trades']} | {item['win_rate_pct']:.1f}% | "
             f"{item['total_fees_quote']:.4f} USDT |"
         )
     if not payload["results"]:
-        lines.append("| No successful pair results | — | — | — | — | — | — |")
+        lines.append("| No successful pair results | — | — | — | — | — | — | — |")
     if payload["errors"]:
         lines.extend(["", "## Data errors", ""])
         lines.extend(f"- {x['symbol']}: {x['error']}" for x in payload["errors"])
@@ -105,7 +146,12 @@ def write_reports(payload: dict, output_dir: Path) -> None:
 
 def main() -> None:
     client = BinancePublicClient(timeout=20)
-    payload = evaluate_symbols(client)
+    import argparse
+    parser = argparse.ArgumentParser(description="Read-only Binance historical backtest")
+    parser.add_argument("--all-timeframes", action="store_true", help="Compare 15m, 1h, 4h and 1d")
+    parser.add_argument("--limit", type=int, default=1000)
+    args = parser.parse_args()
+    payload = evaluate_multiple_timeframes(client, limit=args.limit) if args.all_timeframes else evaluate_symbols(client, limit=min(args.limit, 1000))
     write_reports(payload, Path("reports"))
     print(
         f"Historical evaluation complete: {len(payload['results'])} pair(s), "
