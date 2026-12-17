@@ -35,10 +35,12 @@ def keep_closed_candles(frame: pd.DataFrame, server_time_ms: int) -> pd.DataFram
 
 
 def evaluate_signal_history(signals: list[dict], results: list[dict]) -> None:
-    """Evaluate WATCH BUY observations at the first completed 1h/4h horizon.
+    """Evaluate WATCH BUY observations at the first scan observed at/after 1h/4h.
 
-    Returns are raw close-to-close price changes, not fee-adjusted trade P/L
-    and not a probability of future profit.
+    If a scheduled scan is delayed, the mark can be later than the exact
+    horizon. evaluation_lag_minutes makes that sampling delay explicit.
+    Returns are raw close-to-close changes, not fee-adjusted trade P/L and
+    not a probability of future profit.
     """
     current = {item["symbol"]: item for item in results}
     for signal in signals:
@@ -52,7 +54,7 @@ def evaluate_signal_history(signals: list[dict], results: list[dict]) -> None:
             mark = float(item["price"])
         except (KeyError, TypeError, ValueError, OverflowError):
             continue
-        if entry <= 0 or current_ms < origin_ms:
+        if entry <= 0 or current_ms < origin_ms or mark <= 0:
             continue
         elapsed = current_ms - origin_ms
         for label, horizon_ms in (("1h", 3_600_000), ("4h", 14_400_000)):
@@ -65,6 +67,9 @@ def evaluate_signal_history(signals: list[dict], results: list[dict]) -> None:
                 "status": "EVALUATED",
                 "mark_price": mark,
                 "mark_candle_time": str(item["candle_time"]),
+                "elapsed_minutes": round(elapsed / 60_000.0, 2),
+                "evaluation_lag_minutes": round((elapsed - horizon_ms) / 60_000.0, 2),
+                "method": "first observed scan at or after target horizon",
                 "return_pct": round(change, 6),
                 "outcome": outcome,
             }
