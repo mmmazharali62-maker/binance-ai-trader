@@ -39,6 +39,16 @@ jobs:
           cp index.html site/index.html
           cp reports/latest.json site/data/latest.json
           cp reports/backtest_latest.json site/data/backtest_latest.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          page = Path("site/index.html")
+          report = json.loads(Path("reports/latest.json").read_text(encoding="utf-8"))
+          payload = json.dumps(report, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
+          html = page.read_text(encoding="utf-8")
+          html = html.replace("__EMBEDDED_SCAN_DATA__", payload)
+          page.write_text(html, encoding="utf-8")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
