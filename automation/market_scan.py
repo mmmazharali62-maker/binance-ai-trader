@@ -393,3 +393,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Trigger a fresh scheduled-style scan after dashboard freshness diagnostics.
