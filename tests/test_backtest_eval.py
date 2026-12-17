@@ -65,3 +65,14 @@ def test_multi_timeframe_evaluation_covers_selected_intervals_and_is_compact():
         ("BTCUSDT", "4h", 90),
         ("BTCUSDT", "1d", 90),
     ]
+
+
+def test_evaluation_includes_chronological_out_of_sample_metrics():
+    payload = evaluate_symbols(FakeClient(), symbols=("BTCUSDT",), interval="1h", limit=90)
+    result = payload["results"][0]
+    oos = result["out_of_sample"]
+    assert oos["train_fraction_pct"] == 70
+    assert oos["test_candles"] > 0
+    assert "return_pct" in oos
+    assert "max_drawdown_pct" in oos
+    assert result["orders_enabled"] is False
