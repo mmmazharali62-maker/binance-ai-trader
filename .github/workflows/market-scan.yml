@@ -64,6 +64,39 @@ jobs:
           done
           echo "Could not publish report after 5 recalculation attempts."
           exit 1
+      - name: Add scan summary to the Actions run
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = Path("reports/latest.json")
+          lines = ["## Binance market scan", ""]
+          if not report.exists():
+              lines.append("No scan report was generated in this run.")
+          else:
+              data = json.loads(report.read_text(encoding="utf-8"))
+              health = data.get("scan_health", {})
+              results = data.get("results", [])
+              errors = data.get("errors", [])
+              buys = sum(item.get("signal") == "WATCH BUY" for item in results)
+              waits = sum(item.get("signal") == "WAIT" for item in results)
+              lines.extend([
+                  f"- **Health:** {health.get('status', 'UNKNOWN')}",
+                  f"- **Symbols scanned:** {health.get('symbols_scanned', len(results))}/{health.get('symbols_expected', 5)}",
+                  f"- **Signals:** {buys} WATCH BUY · {waits} WAIT",
+                  f"- **Data errors:** {len(errors)}",
+                  f"- **Mode:** {data.get('mode', 'PAPER / READ-ONLY')}",
+                  "- **Real orders:** DISABLED",
+              ])
+              if errors:
+                  lines.extend(["", "### Data errors"])
+                  lines.extend(f"- {item.get('symbol', 'Unknown')}: {item.get('error', 'Unknown error')}" for item in errors)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
+              stream.write("\\n".join(lines) + "\\n")
+          PY
       - name: Save scan report and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
