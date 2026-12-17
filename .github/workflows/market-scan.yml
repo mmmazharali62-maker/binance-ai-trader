@@ -39,25 +39,32 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m automation.market_scan --out reports
-      - name: Commit persistent paper state and latest report
+      - name: Publish latest scan without losing concurrent paper state
         if: success()
+        env:
+          PYTHONPATH: .
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add paper/state.json reports/latest.json reports/latest.md reports/history.json
-          git diff --cached --quiet || git commit -m "Update paper portfolio and market report"
-          # Both scheduled workflows may publish reports at the same time.
-          # Fetch/rebase/retry instead of failing on a concurrent main-branch update.
+          # If another scheduled run publishes first, restart from its state
+          # and recalculate. Never rebase stale portfolio JSON over newer state.
           for attempt in 1 2 3 4 5; do
             git fetch origin main
-            git rebase origin/main
+            git reset --hard origin/main
+            python -m automation.market_scan --out reports
+            git add paper/state.json reports/latest.json reports/latest.md reports/history.json
+            if git diff --cached --quiet; then
+              echo "No report changes to publish."
+              exit 0
+            fi
+            git commit -m "Update paper portfolio and market report"
             if git push origin HEAD:main; then
               exit 0
             fi
-            echo "Push raced with another workflow; retrying ($attempt/5)."
+            echo "Concurrent update detected; recalculating from latest main ($attempt/5)."
             sleep 2
           done
-          echo "Could not publish report after 5 attempts."
+          echo "Could not publish report after 5 recalculation attempts."
           exit 1
       - name: Save scan report and diagnostics
         if: always()
