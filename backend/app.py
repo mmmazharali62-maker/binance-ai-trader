@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 logger = logging.getLogger(__name__)
 BINANCE_BASE = "https://api.binance.com"
-BINANCE_WS = "wss://stream.binance.com:9443/stream"
+BINANCE_WS = "wss://stream.binance.com:443/stream"
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 STREAMS = "/".join(f"{symbol.lower()}@trade" for symbol in SYMBOLS)
 TIMEOUT_SECONDS = 8
