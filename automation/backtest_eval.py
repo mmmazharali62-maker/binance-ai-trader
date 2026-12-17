@@ -146,7 +146,7 @@ def write_reports(payload: dict, output_dir: Path) -> None:
         "- Starting virtual cash: 1,000 USDT per pair.",
         "- Fee assumption: 0.1% per side.",
         "",
-        "| Pair | Timeframe | Full return | OOS return (last 30%) | OOS max drawdown | Buy & hold | Full max drawdown | Trades | Fees |",
+        "| Pair | Timeframe | Full return | OOS return (last 30%) | OOS Max drawdown | Buy & hold | Full Max drawdown | Trades | Fees |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for item in payload["results"]:
