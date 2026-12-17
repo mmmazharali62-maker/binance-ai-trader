@@ -1,6 +1,6 @@
 # Historical Strategy Evaluation
 
-- Generated (UTC): 2026-12-17T13:46:14.902051+00:00
+- Generated (UTC): 2026-12-17T13:49:03.734146+00:00
 - Mode: **HISTORICAL BACKTEST ONLY**
 - Real orders: **DISABLED**
 - Timeframes: 15m, 1h, 4h, 1d; only fully closed candles.
