@@ -65,6 +65,13 @@ def test_multi_timeframe_evaluation_covers_selected_intervals_and_is_compact():
         ("BTCUSDT", "4h", 90),
         ("BTCUSDT", "1d", 90),
     ]
+    
+    gate = payload["research_gate"]
+    assert gate["status"] in {"RESEARCH GATE PASSED", "NOT READY FOR REAL-MONEY TRADING"}
+    assert gate["method"] == "Conservative research screen only; not a profitability guarantee."
+    assert gate["evaluations"] == 4
+    assert gate["total_oos_closed_trades"] >= 0
+
 
 
 def test_evaluation_includes_chronological_out_of_sample_metrics():
