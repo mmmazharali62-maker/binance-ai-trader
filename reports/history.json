@@ -167,6 +167,14 @@
       "realized_pnl": 0.0,
       "unrealized_pnl": 0.0,
       "open_positions": 0
+    },
+    {
+      "timestamp": "2026-12-17T15:01:07.977822+00:00",
+      "equity": 1000.0,
+      "quote_balance": 1000.0,
+      "realized_pnl": 0.0,
+      "unrealized_pnl": 0.0,
+      "open_positions": 0
     }
   ],
   "signals": [
@@ -289,6 +297,46 @@
       "signal": "WAIT",
       "price": 0.7631,
       "alignment_score": 45
+    },
+    {
+      "symbol": "BTCUSDT",
+      "candle_time": "1797516000000.0",
+      "recorded_at": "2026-12-17T15:01:07.977822+00:00",
+      "signal": "WAIT",
+      "price": 46006.02,
+      "alignment_score": 45
+    },
+    {
+      "symbol": "ETHUSDT",
+      "candle_time": "1797516000000.0",
+      "recorded_at": "2026-12-17T15:01:07.977822+00:00",
+      "signal": "WAIT",
+      "price": 1479.79,
+      "alignment_score": 25
+    },
+    {
+      "symbol": "BNBUSDT",
+      "candle_time": "1797516000000.0",
+      "recorded_at": "2026-12-17T15:01:07.977822+00:00",
+      "signal": "WAIT",
+      "price": 442.6,
+      "alignment_score": 25
+    },
+    {
+      "symbol": "SOLUSDT",
+      "candle_time": "1797516000000.0",
+      "recorded_at": "2026-12-17T15:01:07.977822+00:00",
+      "signal": "WAIT",
+      "price": 57.79,
+      "alignment_score": 25
+    },
+    {
+      "symbol": "XRPUSDT",
+      "candle_time": "1797516000000.0",
+      "recorded_at": "2026-12-17T15:01:07.977822+00:00",
+      "signal": "WAIT",
+      "price": 0.7727,
+      "alignment_score": 25
     }
   ]
 }
