@@ -1,0 +1,53 @@
+name: Read-only API container
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'requirements-api.txt'
+      - 'Dockerfile.api'
+      - '.github/workflows/api-container.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'requirements-api.txt'
+      - 'Dockerfile.api'
+      - '.github/workflows/api-container.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api-container:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          tags: binance-ai-trader-api:ci
+          load: true
+      - name: Start API container
+        run: docker run -d --name trader-api -p 8000:8000 binance-ai-trader-api:ci
+      - name: Verify health endpoint
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8000/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs trader-api
+          exit 1
+      - name: Verify public market endpoint
+        run: curl --fail --silent --show-error http://127.0.0.1:8000/market/prices
+      - name: Stop API container
+        if: always()
+        run: docker rm -f trader-api || true
