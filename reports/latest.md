@@ -1,6 +1,6 @@
 # Binance Spot Market Scan
 
-- Generated (UTC): 2026-12-17T15:36:39.437112+00:00
+- Generated (UTC): 2026-12-17T18:38:26.317433+00:00
 - Mode: **PAPER / READ-ONLY**
 - Real orders: **DISABLED**
 - Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.
@@ -8,11 +8,11 @@
 
 | Pair | Price (USDT) | RSI 1h | 15m | 4h | Alignment | Result |
 |---|---:|---:|---|---|---:|---|
-| BTCUSDT | 46006.02 | 67.44 | UP | DOWN | 45/100 | WAIT |
-| ETHUSDT | 1479.79 | 81.81 | UP | DOWN | 25/100 | WAIT |
-| BNBUSDT | 442.6 | 70.99 | UP | DOWN | 25/100 | WAIT |
-| SOLUSDT | 57.79 | 76.37 | UP | DOWN | 25/100 | WAIT |
-| XRPUSDT | 0.7727 | 73.13 | UP | DOWN | 25/100 | WAIT |
+| BTCUSDT | 46287.8 | 66.56 | UP | DOWN | 45/100 | WAIT |
+| ETHUSDT | 1492.61 | 78.51 | UP | UP | 60/100 | WAIT |
+| BNBUSDT | 445.6 | 71.38 | UP | DOWN | 25/100 | WAIT |
+| SOLUSDT | 58.35 | 73.39 | UP | DOWN | 25/100 | WAIT |
+| XRPUSDT | 0.7787 | 73.41 | UP | DOWN | 25/100 | WAIT |
 
 ## Paper portfolio (virtual funds only)
 
@@ -27,8 +27,7 @@
 - **BTCUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 45/100 (WEAK ALIGNMENT).
   - Risk flag: 4h trend is not upward.
   - Risk flag: Momentum may be extended; avoid chasing.
-- **ETHUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
-  - Risk flag: 4h trend is not upward.
+- **ETHUSDT** — Momentum is extended; wait for conditions to cool rather than chase price. Score 60/100 (PARTIAL ALIGNMENT).
   - Risk flag: 1h RSI is above 70; overbought-condition warning.
 - **BNBUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
   - Risk flag: 4h trend is not upward.
@@ -43,15 +42,15 @@
 ## Signal notes
 
 - **BTCUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
-- **ETHUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
+- **ETHUSDT** — The multi-timeframe conditions are not aligned.
 - **BNBUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
 - **SOLUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
 - **XRPUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
 
 ## Illustrative risk plans (not orders)
 
-- **BTCUSDT**: entry ref 46006.02, stop ref 45245.60771948, target ref 47526.84456104; support 45590.9, resistance 46258.0.
-- **ETHUSDT**: entry ref 1479.79, stop ref 1452.92196671, target ref 1533.52606658; support 1437.81, resistance 1494.83.
-- **BNBUSDT**: entry ref 442.6, stop ref 436.81897878, target ref 454.16204244; support 437.38, resistance 445.0.
-- **SOLUSDT**: entry ref 57.79, stop ref 56.8934679, target ref 59.5830642; support 56.9, resistance 57.95.
-- **XRPUSDT**: entry ref 0.7727, stop ref 0.76110655, target ref 0.7958869; support 0.765, resistance 0.7747.
+- **BTCUSDT**: entry ref 46287.8, stop ref 45454.2145109, target ref 47954.97097819; support 45761.86, resistance 46302.64.
+- **ETHUSDT**: entry ref 1492.61, stop ref 1462.30647001, target ref 1553.21705997; support 1480.21, resistance 1492.95.
+- **BNBUSDT**: entry ref 445.6, stop ref 439.39447821, target ref 458.01104358; support 441.3, resistance 446.5.
+- **SOLUSDT**: entry ref 58.35, stop ref 57.33008719, target ref 60.38982562; support 57.6, resistance 58.65.
+- **XRPUSDT**: entry ref 0.7787, stop ref 0.76633914, target ref 0.80342173; support 0.7703, resistance 0.7799.
