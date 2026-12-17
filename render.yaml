@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: binance-ai-trader-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
