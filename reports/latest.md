@@ -1,6 +1,6 @@
 # Binance Spot Market Scan
 
-- Generated (UTC): 2026-12-17T13:46:20.613490+00:00
+- Generated (UTC): 2026-12-17T14:15:54.157232+00:00
 - Mode: **PAPER / READ-ONLY**
 - Real orders: **DISABLED**
 - Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.
@@ -8,11 +8,11 @@
 
 | Pair | Price (USDT) | RSI 1h | 15m | 4h | Alignment | Result |
 |---|---:|---:|---|---|---:|---|
-| BTCUSDT | 45607.23 | 63.42 | UP | DOWN | 65/100 | WAIT |
-| ETHUSDT | 1441.16 | 74.26 | UP | DOWN | 25/100 | WAIT |
-| BNBUSDT | 436.4 | 61.23 | UP | DOWN | 65/100 | WAIT |
-| SOLUSDT | 56.93 | 69.92 | UP | DOWN | 45/100 | WAIT |
-| XRPUSDT | 0.7655 | 70.81 | UP | DOWN | 25/100 | WAIT |
+| BTCUSDT | 45564.43 | 62.57 | UP | DOWN | 65/100 | WAIT |
+| ETHUSDT | 1447.41 | 75.79 | UP | DOWN | 25/100 | WAIT |
+| BNBUSDT | 437.8 | 63.83 | UP | DOWN | 65/100 | WAIT |
+| SOLUSDT | 57.03 | 70.79 | UP | DOWN | 25/100 | WAIT |
+| XRPUSDT | 0.7631 | 67.15 | UP | DOWN | 45/100 | WAIT |
 
 ## Paper portfolio (virtual funds only)
 
@@ -31,12 +31,12 @@
   - Risk flag: 1h RSI is above 70; overbought-condition warning.
 - **BNBUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 65/100 (PARTIAL ALIGNMENT).
   - Risk flag: 4h trend is not upward.
-- **SOLUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 45/100 (WEAK ALIGNMENT).
-  - Risk flag: 4h trend is not upward.
-  - Risk flag: Momentum may be extended; avoid chasing.
-- **XRPUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
+- **SOLUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
   - Risk flag: 4h trend is not upward.
   - Risk flag: 1h RSI is above 70; overbought-condition warning.
+- **XRPUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 45/100 (WEAK ALIGNMENT).
+  - Risk flag: 4h trend is not upward.
+  - Risk flag: Momentum may be extended; avoid chasing.
 
 ## Signal notes
 
@@ -48,8 +48,8 @@
 
 ## Illustrative risk plans (not orders)
 
-- **BTCUSDT**: entry ref 45607.23, stop ref 44884.9514126, target ref 47051.78717479; support 45590.9, resistance 45691.53.
-- **ETHUSDT**: entry ref 1441.16, stop ref 1418.7613073, target ref 1485.9573854; support 1433.03, resistance 1442.62.
-- **BNBUSDT**: entry ref 436.4, stop ref 431.27260289, target ref 446.65479423; support 436.1, resistance 436.63.
-- **SOLUSDT**: entry ref 56.93, stop ref 56.10902207, target ref 58.57195586; support 56.9, resistance 57.12.
-- **XRPUSDT**: entry ref 0.7655, stop ref 0.75557269, target ref 0.78535463; support 0.765, resistance 0.7676.
+- **BTCUSDT**: entry ref 45564.43, stop ref 44873.54806433, target ref 46946.19387134; support 45562.17, resistance 45570.72.
+- **ETHUSDT**: entry ref 1447.41, stop ref 1425.0544163, target ref 1492.1211674; support 1435.47, resistance 1450.0.
+- **BNBUSDT**: entry ref 437.8, stop ref 432.72812844, target ref 447.94374312; support 437.38, resistance 437.95.
+- **SOLUSDT**: entry ref 57.03, stop ref 56.22373426, target ref 58.64253149; support 56.9, resistance 57.12.
+- **XRPUSDT**: entry ref 0.7631, stop ref 0.7528532, target ref 0.7835936; support 0.7627, resistance 0.7676.
