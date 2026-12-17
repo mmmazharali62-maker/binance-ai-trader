@@ -152,8 +152,9 @@ def evaluate_multiple_timeframes(
         "disclaimer": (
             "Historical research only. Each timeframe covers a different calendar span "
             "at the same candle count. Results are not directly comparable across unequal "
-            "periods and do not predict future performance. Excludes spread, slippage, "
-            "market impact, latency, partial fills and taxes. No orders are submitted."
+            "periods and do not predict future performance. Includes illustrative adverse "
+            "slippage sensitivity; excludes spread, market impact, latency, partial fills "
+            "and taxes. No orders are submitted."
         ),
     }
 
@@ -174,7 +175,7 @@ def write_reports(payload: dict, output_dir: Path) -> None:
         "- Fee assumption: 0.1% per side.",
         "",
         "| Pair | Timeframe | Full return | OOS @ 0.10% | OOS @ 0.15% | OOS @ 0.20% | OOS slip 0.00% | OOS slip 0.05% | OOS slip 0.10% | OOS Max drawdown | Buy & hold | Full Max drawdown | Trades | Fees |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for item in payload["results"]:
         lines.append(
@@ -189,7 +190,7 @@ def write_reports(payload: dict, output_dir: Path) -> None:
             f"{item['max_drawdown_pct']:.2f}% | {item['closed_trades']} | {item['total_fees_quote']:.4f} USDT |"
         )
     if not payload["results"]:
-        lines.append("| No successful pair results | — | — | — | — | — | — | — |")
+        lines.append("| No successful pair results | — | — | — | — | — | — | — | — | — | — | — | — |")
     if payload["errors"]:
         lines.extend(["", "## Data errors", ""])
         lines.extend(f"- {x['symbol']}: {x['error']}" for x in payload["errors"])
