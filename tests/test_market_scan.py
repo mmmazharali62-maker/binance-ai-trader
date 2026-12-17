@@ -104,6 +104,27 @@ def test_signal_evaluation_uses_only_watch_buy_and_records_horizons():
     assert stats["4h"]["evaluated"] == 0
 
 
+def test_signal_evaluation_reports_lag_when_scan_misses_target_horizon():
+    from automation.market_scan import evaluate_signal_history
+
+    signals = [{
+        "symbol": "BTCUSDT",
+        "candle_time": "1000",
+        "signal": "WATCH BUY",
+        "price": 100.0,
+    }]
+    evaluate_signal_history(
+        signals,
+        [{"symbol": "BTCUSDT", "candle_time": str(3_901_000), "price": 103.0}],
+    )
+
+    result = signals[0]["evaluation_1h"]
+    assert result["return_pct"] == 3.0
+    assert result["elapsed_minutes"] == 65.0
+    assert result["evaluation_lag_minutes"] == 5.0
+    assert result["method"] == "first observed scan at or after target horizon"
+
+
 def test_signal_evaluation_does_not_rewrite_existing_evaluation():
     from automation.market_scan import evaluate_signal_history
 
