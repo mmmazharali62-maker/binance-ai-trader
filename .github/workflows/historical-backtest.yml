@@ -38,25 +38,32 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m automation.backtest_eval
-      - name: Commit latest historical report
+      - name: Publish historical report safely
         if: success()
+        env:
+          PYTHONPATH: .
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/backtest_latest.json reports/backtest_latest.md
-          git diff --cached --quiet || git commit -m "Update historical strategy evaluation"
-          # Both scheduled workflows may publish reports at the same time.
-          # Fetch/rebase/retry instead of failing on a concurrent main-branch update.
+          # Recalculate from the latest main branch on every retry. Never
+          # rebase stale historical report JSON over another workflow's report.
           for attempt in 1 2 3 4 5; do
             git fetch origin main
-            git rebase origin/main
+            git reset --hard origin/main
+            python -m automation.backtest_eval
+            git add reports/backtest_latest.json reports/backtest_latest.md
+            if git diff --cached --quiet; then
+              echo "Historical report unchanged."
+              exit 0
+            fi
+            git commit -m "Update historical strategy evaluation"
             if git push origin HEAD:main; then
               exit 0
             fi
-            echo "Push raced with another workflow; retrying ($attempt/5)."
+            echo "Concurrent report update; recalculating ($attempt/5)."
             sleep 2
           done
-          echo "Could not publish report after 5 attempts."
+          echo "Could not publish historical report after 5 recalculation attempts."
           exit 1
       - name: Upload historical evaluation report
         if: always()
