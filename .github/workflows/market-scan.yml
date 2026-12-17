@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: binance-market-scan
@@ -65,4 +67,21 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 14
-# Manual refresh trigger: 2026-12-17 dashboard validation
+
+      - name: Prepare updated dashboard
+        if: success()
+        run: |
+          mkdir -p site/data
+          cp index.html site/index.html
+          cp reports/latest.json site/data/latest.json
+      - name: Configure GitHub Pages
+        if: success()
+        uses: actions/configure-pages@v5
+      - name: Upload updated dashboard
+        if: success()
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy updated dashboard
+        if: success()
+        uses: actions/deploy-pages@v4
