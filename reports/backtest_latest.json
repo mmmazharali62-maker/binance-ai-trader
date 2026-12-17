@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T14:27:29.711609+00:00",
+  "generated_at_utc": "2026-12-17T14:29:11.982133+00:00",
   "mode": "MULTI-TIMEFRAME HISTORICAL BACKTEST ONLY",
   "orders_enabled": false,
   "timeframes": [
@@ -94,7 +94,7 @@
       "average_trade_pnl_quote": -2.58417444,
       "open_position_value": 948.0334325,
       "open_position": true,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "ETHUSDT",
@@ -178,7 +178,7 @@
       "average_trade_pnl_quote": -4.28645848,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BNBUSDT",
@@ -262,7 +262,7 @@
       "average_trade_pnl_quote": -3.74369807,
       "open_position_value": 899.21751282,
       "open_position": true,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "SOLUSDT",
@@ -346,7 +346,7 @@
       "average_trade_pnl_quote": -2.70080175,
       "open_position_value": 923.61535341,
       "open_position": true,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "XRPUSDT",
@@ -430,7 +430,7 @@
       "average_trade_pnl_quote": -3.19601719,
       "open_position_value": 882.43147685,
       "open_position": true,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BTCUSDT",
@@ -514,7 +514,7 @@
       "average_trade_pnl_quote": -4.43408851,
       "open_position_value": 903.04174307,
       "open_position": true,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "ETHUSDT",
@@ -598,7 +598,7 @@
       "average_trade_pnl_quote": -4.71789502,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BNBUSDT",
@@ -682,7 +682,7 @@
       "average_trade_pnl_quote": -4.33803853,
       "open_position_value": 908.18454979,
       "open_position": true,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "SOLUSDT",
@@ -766,7 +766,7 @@
       "average_trade_pnl_quote": -3.13867285,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "XRPUSDT",
@@ -850,7 +850,7 @@
       "average_trade_pnl_quote": -2.18399682,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BTCUSDT",
@@ -934,7 +934,7 @@
       "average_trade_pnl_quote": -9.27994467,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "ETHUSDT",
@@ -1018,7 +1018,7 @@
       "average_trade_pnl_quote": -7.00033296,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BNBUSDT",
@@ -1102,7 +1102,7 @@
       "average_trade_pnl_quote": -7.19305729,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "SOLUSDT",
@@ -1186,7 +1186,7 @@
       "average_trade_pnl_quote": -2.99645181,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "XRPUSDT",
@@ -1270,7 +1270,7 @@
       "average_trade_pnl_quote": -16.75484969,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BTCUSDT",
@@ -1354,7 +1354,7 @@
       "average_trade_pnl_quote": 2.88035877,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "ETHUSDT",
@@ -1438,7 +1438,7 @@
       "average_trade_pnl_quote": 0.36510418,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BNBUSDT",
@@ -1522,7 +1522,7 @@
       "average_trade_pnl_quote": 1.32285865,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "SOLUSDT",
@@ -1606,7 +1606,7 @@
       "average_trade_pnl_quote": -3.79699045,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "XRPUSDT",
@@ -1690,7 +1690,7 @@
       "average_trade_pnl_quote": -18.56051049,
       "open_position_value": 0.0,
       "open_position": false,
-      "note": "Research model only. Uses next-candle open fills and fees; excludes spread, slippage, market impact, partial fills, latency, and tax. No future performance is implied."
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     }
   ],
   "errors": [],
