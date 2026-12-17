@@ -77,3 +77,44 @@ def test_update_history_bounds_saved_points(tmp_path):
     assert len(saved["equity"]) == 1000
     assert len(saved["signals"]) == 1000
     assert saved["equity"][-1]["timestamp"] == "new"
+
+
+
+def test_signal_evaluation_uses_only_watch_buy_and_records_horizons():
+    from automation.market_scan import evaluate_signal_history, summarize_signal_performance
+
+    signals = [
+        {"symbol": "BTCUSDT", "candle_time": "1000", "signal": "WATCH BUY", "price": 100.0},
+        {"symbol": "ETHUSDT", "candle_time": "1000", "signal": "WAIT", "price": 100.0},
+    ]
+    current = [
+        {"symbol": "BTCUSDT", "candle_time": str(3_601_000), "price": 102.0},
+        {"symbol": "ETHUSDT", "candle_time": str(3_601_000), "price": 110.0},
+    ]
+    evaluate_signal_history(signals, current)
+
+    assert signals[0]["evaluation_1h"]["outcome"] == "UP"
+    assert signals[0]["evaluation_1h"]["return_pct"] == 2.0
+    assert "evaluation_1h" not in signals[1]
+    stats = summarize_signal_performance(signals)
+    assert stats["1h"]["evaluated"] == 1
+    assert stats["1h"]["positive_rate_pct"] == 100.0
+    assert stats["4h"]["evaluated"] == 0
+
+
+def test_signal_evaluation_does_not_rewrite_existing_evaluation():
+    from automation.market_scan import evaluate_signal_history
+
+    signals = [{
+        "symbol": "BTCUSDT",
+        "candle_time": "1000",
+        "signal": "WATCH BUY",
+        "price": 100.0,
+        "evaluation_1h": {"status": "EVALUATED", "return_pct": 1.0, "outcome": "UP"},
+    }]
+    evaluate_signal_history(
+        signals,
+        [{"symbol": "BTCUSDT", "candle_time": str(7_201_000), "price": 80.0}],
+    )
+    assert signals[0]["evaluation_1h"]["return_pct"] == 1.0
+    assert signals[0]["evaluation_4h"]["outcome"] == "DOWN"
