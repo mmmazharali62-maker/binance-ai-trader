@@ -40,7 +40,8 @@ function connectTicker(){
  }catch(e){setStreamStatus("Live stream unavailable · retrying",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);}
 }
 connectTicker();
-async function load(){try{const r=await fetch("./data/latest.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("Report not published yet");const d=await r.json();const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
+async function fetchJsonWithFallback(paths){let failures=[];for(const path of paths){try{const response=await fetch(path+(path.includes("?")?"&":"?")+"ts="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return await response.json();}catch(error){failures.push(path+": "+error.message);}}throw Error(failures.join(" | "));}
+async function load(){try{const d=await fetchJsonWithFallback(["./data/latest.json","/binance-ai-trader/data/latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/latest.json"]);const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
 const ageMinutes=Math.max(0,(Date.now()-scanTime.getTime())/60000);
 const health=d.scan_health||{};
 const ageStatus=ageMinutes<=10?"FRESH":ageMinutes<=30?"DELAYED":"STALE";
@@ -93,9 +94,7 @@ for(const horizon of ["1h","4h"]){
 const evalLabel=(s,h)=>{const e=s["evaluation_"+h];if(e?.status==="EVALUATED"){const lag=Number(e.evaluation_lag_minutes||0);return e.outcome+" ("+fmt(e.return_pct,3)+"%) · "+(lag>0?fmt(lag,0)+"m late":"on time");}return s.signal==="WAIT"?"Not a trade":"Pending";};
 document.getElementById("evaluationRows").innerHTML=signalHistory.map(s=>'<tr><td><b>'+s.symbol+'</b></td><td>'+s.signal+'</td><td>'+evalLabel(s,"1h")+'</td><td>'+evalLabel(s,"4h")+'</td><td>'+new Date(s.recorded_at).toLocaleString()+'</td></tr>').join("")||'<tr><td colspan="5">No evaluated signals yet.</td></tr>';
 try{
- const br=await fetch("./data/backtest_latest.json?ts="+Date.now(),{cache:"no-store"});
- if(!br.ok)throw Error("Historical report not published yet");
- const bt=await br.json();
+ const bt=await fetchJsonWithFallback(["./data/backtest_latest.json","/binance-ai-trader/data/backtest_latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/backtest_latest.json"]);
  const gate=bt.research_gate||{};
  const gateReasons=Array.isArray(gate.reasons)?gate.reasons:[];
  document.getElementById("researchGate").innerHTML='<div class="k">Conservative research gate</div><div class="v" style="font-size:20px;color:var(--red)">'+(gate.status||"NOT VERIFIED")+'</div><p class="muted">Average OOS return at 0.05% slippage/side: '+fmt(gate.average_oos_return_pct,2)+'% · Positive tests: '+fmt(gate.positive_evaluations,0)+'/'+fmt(gate.evaluations,0)+' · OOS trades: '+fmt(gate.total_oos_closed_trades,0)+'</p><p class="muted">'+(gateReasons.length?gateReasons.join(" "):"Research screen passed; this is not a profitability guarantee.")+'</p>';
@@ -105,7 +104,7 @@ try{
 }catch(err){
  document.getElementById("backtestUpdated").textContent="Historical report unavailable: "+err.message;
 }
-if(d.errors?.length)document.getElementById("footnote").textContent="Some symbols could not be scanned: "+d.errors.map(e=>e.symbol).join(", ")+". No real orders are enabled.";}catch(e){document.getElementById("updated").textContent="Data unavailable: "+e.message;}}
+if(d.errors?.length)document.getElementById("footnote").textContent="Some symbols could not be scanned: "+d.errors.map(e=>e.symbol).join(", ")+". No real orders are enabled.";}catch(e){document.getElementById("updated").textContent="DATA CONNECTION ERROR: "+e.message;document.getElementById("botStatus").textContent="DATA ERROR";document.getElementById("botStatus").style.color="var(--red)";document.getElementById("botStatusDetail").textContent="Could not load scan report. Refresh in a minute; diagnostic shown above.";document.getElementById("lastScanTime").textContent="Report fetch failed";document.getElementById("rows").innerHTML='<tr><td colspan="7" class="err">Scan report unavailable: '+e.message.replace(/</g,"&lt;")+'</td></tr>';}}
 load();setInterval(load,60000);
 </script><!-- GitHub Pages deployment refresh 2026-12-17 -->
 </body></html>
