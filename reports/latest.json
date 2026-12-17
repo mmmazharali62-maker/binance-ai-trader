@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T12:50:13.396193+00:00",
+  "generated_at_utc": "2026-12-17T12:52:00.862579+00:00",
   "mode": "PAPER / READ-ONLY",
   "orders_enabled": false,
   "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
@@ -239,7 +239,7 @@
   "recent_trades": [],
   "equity_history": [
     {
-      "timestamp": "2026-12-17T12:50:13.396193+00:00",
+      "timestamp": "2026-12-17T12:52:00.862579+00:00",
       "equity": 1000.0,
       "quote_balance": 1000.0,
       "realized_pnl": 0.0,
@@ -251,7 +251,7 @@
     {
       "symbol": "BTCUSDT",
       "candle_time": "1797505200000.0",
-      "recorded_at": "2026-12-17T12:50:13.396193+00:00",
+      "recorded_at": "2026-12-17T12:52:00.862579+00:00",
       "signal": "WAIT",
       "price": 45763.13,
       "alignment_score": 45
@@ -259,7 +259,7 @@
     {
       "symbol": "ETHUSDT",
       "candle_time": "1797505200000.0",
-      "recorded_at": "2026-12-17T12:50:13.396193+00:00",
+      "recorded_at": "2026-12-17T12:52:00.862579+00:00",
       "signal": "WAIT",
       "price": 1434.62,
       "alignment_score": 25
@@ -267,7 +267,7 @@
     {
       "symbol": "BNBUSDT",
       "candle_time": "1797505200000.0",
-      "recorded_at": "2026-12-17T12:50:13.396193+00:00",
+      "recorded_at": "2026-12-17T12:52:00.862579+00:00",
       "signal": "WAIT",
       "price": 436.8,
       "alignment_score": 65
@@ -275,7 +275,7 @@
     {
       "symbol": "SOLUSDT",
       "candle_time": "1797505200000.0",
-      "recorded_at": "2026-12-17T12:50:13.396193+00:00",
+      "recorded_at": "2026-12-17T12:52:00.862579+00:00",
       "signal": "WAIT",
       "price": 57.06,
       "alignment_score": 25
@@ -283,10 +283,30 @@
     {
       "symbol": "XRPUSDT",
       "candle_time": "1797505200000.0",
-      "recorded_at": "2026-12-17T12:50:13.396193+00:00",
+      "recorded_at": "2026-12-17T12:52:00.862579+00:00",
       "signal": "WAIT",
       "price": 0.7678,
       "alignment_score": 25
     }
-  ]
+  ],
+  "signal_performance": {
+    "1h": {
+      "evaluated": 0,
+      "up": 0,
+      "down": 0,
+      "flat": 0,
+      "positive_rate_pct": null,
+      "average_return_pct": null,
+      "method": "raw close-to-close price change; excludes fees and slippage"
+    },
+    "4h": {
+      "evaluated": 0,
+      "up": 0,
+      "down": 0,
+      "flat": 0,
+      "positive_rate_pct": null,
+      "average_return_pct": null,
+      "method": "raw close-to-close price change; excludes fees and slippage"
+    }
+  }
 }
