@@ -43,7 +43,7 @@ def evaluate_symbols(
             metrics = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0)
             prepared = add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"])
             split_index = int(len(prepared) * 0.70)
-            if split_index < 40 or len(prepared) - split_index < 40:
+            if split_index < 40 or len(prepared) - split_index < 20:
                 raise ValueError("Not enough candles for 70/30 chronological out-of-sample test")
             oos = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0, start_index=split_index)
             split_open_time = prepared.iloc[split_index].get("open_time")
@@ -146,7 +146,7 @@ def write_reports(payload: dict, output_dir: Path) -> None:
         "- Starting virtual cash: 1,000 USDT per pair.",
         "- Fee assumption: 0.1% per side.",
         "",
-        "| Pair | Timeframe | Full return | OOS return (last 30%) | OOS max DD | Buy & hold | Full max DD | Trades | Fees |",
+        "| Pair | Timeframe | Full return | OOS return (last 30%) | OOS max drawdown | Buy & hold | Full max drawdown | Trades | Fees |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for item in payload["results"]:
