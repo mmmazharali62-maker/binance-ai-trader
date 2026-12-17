@@ -99,7 +99,7 @@ def run_backtest(
                 "entry_index": int(entry_index),
                 "exit_index": int(i),
                 "entry_price": entry_price,
-                "exit_price": fill_price,
+                "exit_price": sell_fill_price,
                 "entry_cost": entry_cost,
                 "exit_value": proceeds,
                 "fees_quote": round((entry_cost * float(fee_rate)) + exit_fee, 8),
