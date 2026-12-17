@@ -14,6 +14,15 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for Streamlit Community Cloud and Windows set
 
 Main app: `dashboard/app.py`
 
+## GitHub-hosted dashboard and automation
+
+- Public dashboard: https://mmmazharali62-maker.github.io/binance-ai-trader/
+- The Pages dashboard is a static website. It displays the latest committed scan and research reports; it does not run the Python scanner in the browser.
+- GitHub Actions requests a read-only Binance Spot scan on a five-minute schedule. GitHub scheduled workflows are best-effort and may start late; this is not a real-time service or guaranteed uptime.
+- The current scanner watches BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, and XRPUSDT. It evaluates fully closed 15m, 1h, 4h, and 1d candles.
+- The scanner uses deterministic EMA/RSI/ATR and multi-timeframe alignment rules. It is not an autonomous LLM trader and an alignment score is not a probability of profit.
+- A displayed WAIT is a valid result. Do not interpret a missing update as a trade signal.
+
 ## Current features
 - Public Binance Spot candles for selected trading pairs and timeframes.
 - EMA/RSI indicators and exchange symbol/filter information.
