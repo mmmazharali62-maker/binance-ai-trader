@@ -46,7 +46,7 @@ def walk_forward_evaluation(
         folds.append({
             "fold": number,
             "history_fraction_at_test_start_pct": round(start_fraction * 100, 2),
-            "test_candles": max(0, int((raw_end - len(frame) + prepared_candles))),
+            "test_candles": len(fold["equity_curve"]),
             "return_pct": fold["return_pct"],
             "max_drawdown_pct": fold["max_drawdown_pct"],
             "closed_trades": fold["closed_trades"],
