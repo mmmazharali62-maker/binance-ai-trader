@@ -57,7 +57,7 @@ def test_out_of_sample_mode_only_trades_after_chronological_split():
     split = 80
     result = run_backtest(df, start_index=split)
     assert all(t["entry_index"] >= split and t["exit_index"] >= split for t in result["trades"])
-    assert len(result["equity_curve"]) == len(df) - split
+    assert len(result["equity_curve"]) == len(df) - split - 1  # first RSI row is dropped during warm-up
     assert result["orders_enabled"] is False
 
 def test_out_of_sample_start_index_must_be_valid():
