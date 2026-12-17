@@ -22,10 +22,29 @@ from strategy.decision import score_setup
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 
 
+def keep_closed_candles(frame: pd.DataFrame, server_time_ms: int) -> pd.DataFrame:
+    """Drop the currently-forming candle using Binance close timestamps."""
+    if "close_time" not in frame.columns:
+        raise ValueError("Kline data is missing close_time; refusing to analyse an unverified candle.")
+    close_times = pd.to_numeric(frame["close_time"], errors="coerce")
+    closed = frame.loc[close_times < int(server_time_ms)].copy()
+    if closed.empty:
+        raise RuntimeError("No fully closed candles are available yet.")
+    return closed
+
+
 def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
-    fifteen = pd.DataFrame(client.klines(symbol, interval="15m", limit=200))
-    hourly = pd.DataFrame(client.klines(symbol, interval="1h", limit=200))
-    four_hour = pd.DataFrame(client.klines(symbol, interval="4h", limit=200))
+    # Use Binance server time, not the runner clock, to avoid timezone/clock drift.
+    server_time_ms = client.server_time()
+    fifteen = keep_closed_candles(
+        pd.DataFrame(client.klines(symbol, interval="15m", limit=200)), server_time_ms
+    )
+    hourly = keep_closed_candles(
+        pd.DataFrame(client.klines(symbol, interval="1h", limit=200)), server_time_ms
+    )
+    four_hour = keep_closed_candles(
+        pd.DataFrame(client.klines(symbol, interval="4h", limit=200)), server_time_ms
+    )
     if min(len(fifteen), len(hourly), len(four_hour)) < 40:
         raise RuntimeError(f"Not enough candles returned for {symbol}")
 
