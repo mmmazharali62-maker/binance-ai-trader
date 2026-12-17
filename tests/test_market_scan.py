@@ -118,3 +118,49 @@ def test_signal_evaluation_does_not_rewrite_existing_evaluation():
     )
     assert signals[0]["evaluation_1h"]["return_pct"] == 1.0
     assert signals[0]["evaluation_4h"]["outcome"] == "DOWN"
+
+
+def test_paper_performance_metrics_include_fees_win_rate_and_drawdown():
+    from automation.market_scan import summarize_paper_performance
+
+    trades = [
+        {"side": "PAPER_BUY", "fee_quote": 0.05},
+        {"side": "PAPER_SELL", "fee_quote": 0.06, "pnl_quote": 4.0},
+        {"side": "PAPER_BUY", "fee_quote": 0.05},
+        {"side": "PAPER_SELL", "fee_quote": 0.04, "pnl_quote": -2.0},
+    ]
+    equity = [
+        {"equity": 1000.0},
+        {"equity": 1050.0},
+        {"equity": 1008.0},
+        {"equity": 1020.0},
+    ]
+
+    stats = summarize_paper_performance(trades, equity)
+
+    assert stats["closed_trades"] == 2
+    assert stats["winning_trades"] == 1
+    assert stats["losing_trades"] == 1
+    assert stats["win_rate_pct"] == 50.0
+    assert stats["gross_profit_quote"] == 4.0
+    assert stats["gross_loss_quote"] == 2.0
+    assert stats["profit_factor"] == 2.0
+    assert stats["net_realized_pnl_quote"] == 2.0
+    assert stats["total_recorded_fees_quote"] == 0.2
+    assert stats["max_sampled_drawdown_pct"] == 4.0
+
+
+def test_paper_performance_handles_no_closed_trades():
+    from automation.market_scan import summarize_paper_performance
+
+    stats = summarize_paper_performance(
+        [{"side": "PAPER_BUY", "fee_quote": 0.1}],
+        [{"equity": 999.9}],
+    )
+
+    assert stats["closed_trades"] == 0
+    assert stats["win_rate_pct"] is None
+    assert stats["profit_factor"] is None
+    assert stats["net_realized_pnl_quote"] == 0.0
+    assert stats["total_recorded_fees_quote"] == 0.1
+    assert stats["max_sampled_drawdown_pct"] == 0.0
