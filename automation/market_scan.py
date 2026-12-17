@@ -34,6 +34,67 @@ def keep_closed_candles(frame: pd.DataFrame, server_time_ms: int) -> pd.DataFram
 
 
 
+def evaluate_signal_history(signals: list[dict], results: list[dict]) -> None:
+    """Evaluate WATCH BUY observations at the first completed 1h/4h horizon.
+
+    Returns are raw close-to-close price changes, not fee-adjusted trade P/L
+    and not a probability of future profit.
+    """
+    current = {item["symbol"]: item for item in results}
+    for signal in signals:
+        item = current.get(signal.get("symbol"))
+        if not item or signal.get("signal") != "WATCH BUY":
+            continue
+        try:
+            origin_ms = int(float(signal["candle_time"]))
+            current_ms = int(float(item["candle_time"]))
+            entry = float(signal["price"])
+            mark = float(item["price"])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+        if entry <= 0 or current_ms < origin_ms:
+            continue
+        elapsed = current_ms - origin_ms
+        for label, horizon_ms in (("1h", 3_600_000), ("4h", 14_400_000)):
+            key = f"evaluation_{label}"
+            if key in signal or elapsed < horizon_ms:
+                continue
+            change = (mark / entry - 1.0) * 100.0
+            outcome = "UP" if change > 0 else "DOWN" if change < 0 else "FLAT"
+            signal[key] = {
+                "status": "EVALUATED",
+                "mark_price": mark,
+                "mark_candle_time": str(item["candle_time"]),
+                "return_pct": round(change, 6),
+                "outcome": outcome,
+            }
+
+
+def summarize_signal_performance(signals: list[dict]) -> dict:
+    summary = {}
+    for label in ("1h", "4h"):
+        evaluated = [
+            signal[f"evaluation_{label}"]
+            for signal in signals
+            if signal.get("signal") == "WATCH BUY"
+            and signal.get(f"evaluation_{label}", {}).get("status") == "EVALUATED"
+        ]
+        up = sum(item["outcome"] == "UP" for item in evaluated)
+        down = sum(item["outcome"] == "DOWN" for item in evaluated)
+        flat = sum(item["outcome"] == "FLAT" for item in evaluated)
+        count = len(evaluated)
+        summary[label] = {
+            "evaluated": count,
+            "up": up,
+            "down": down,
+            "flat": flat,
+            "positive_rate_pct": round(up / count * 100.0, 2) if count else None,
+            "average_return_pct": round(sum(item["return_pct"] for item in evaluated) / count, 6) if count else None,
+            "method": "raw close-to-close price change; excludes fees and slippage",
+        }
+    return summary
+
+
 def update_history(history_path: Path, timestamp: str, portfolio: dict, results: list[dict]) -> dict:
     """Persist bounded equity snapshots and one signal record per closed hourly candle."""
     history_path.parent.mkdir(parents=True, exist_ok=True)
@@ -56,6 +117,7 @@ def update_history(history_path: Path, timestamp: str, portfolio: dict, results:
     history["equity"] = equity[-1000:]
 
     signals = history.setdefault("signals", [])
+    evaluate_signal_history(signals, results)
     seen = {(item.get("symbol"), str(item.get("candle_time"))) for item in signals}
     for result in results:
         key = (result["symbol"], str(result.get("candle_time", timestamp)))
@@ -193,6 +255,7 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
     )
     payload["equity_history"] = history["equity"][-200:]
     payload["signal_history"] = history["signals"][-100:]
+    payload["signal_performance"] = summarize_signal_performance(history["signals"])
     (output_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     lines = [
