@@ -45,7 +45,10 @@ def test_backtest_report_is_saved_as_json_and_markdown(tmp_path):
     saved = json.loads((tmp_path / "backtest_latest.json").read_text())
     assert saved["orders_enabled"] is False
     assert (tmp_path / "backtest_latest.md").exists()
-    assert "Max drawdown" in (tmp_path / "backtest_latest.md").read_text()
+    report = (tmp_path / "backtest_latest.md").read_text()
+    assert "Max drawdown" in report
+    assert "WF average" in report
+    assert "WF positive folds" in report
 
 
 
