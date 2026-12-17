@@ -42,10 +42,14 @@ function connectTicker(){
 connectTicker();
 async function load(){try{const r=await fetch("./data/latest.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("Report not published yet");const d=await r.json();const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
 const ageMinutes=Math.max(0,(Date.now()-scanTime.getTime())/60000);
-const freshness=ageMinutes<=10?"HEALTHY":ageMinutes<=30?"DELAYED":"STALE";
+const health=d.scan_health||{};
+const ageStatus=ageMinutes<=10?"FRESH":ageMinutes<=30?"DELAYED":"STALE";
+const dataStatus=health.status||(d.errors?.length?"PARTIAL":"HEALTHY");
+const freshness=ageStatus==="STALE"?"STALE":ageStatus==="DELAYED"?"DELAYED":dataStatus;
 document.getElementById("botStatus").textContent=freshness;
-document.getElementById("botStatus").style.color=freshness==="HEALTHY"?"var(--green)":freshness==="DELAYED"?"var(--gold)":"var(--red)";
-document.getElementById("botStatusDetail").textContent=(d.errors?.length||0)+" symbol scan errors · "+(d.mode||"PAPER / READ-ONLY");
+document.getElementById("botStatus").style.color=freshness==="HEALTHY"?"var(--green)":freshness==="PARTIAL"||freshness==="DELAYED"?"var(--gold)":"var(--red)";
+const expected=health.symbols_expected??5, scanned=health.symbols_scanned??(d.results||[]).length;
+document.getElementById("botStatusDetail").textContent=scanned+"/"+expected+" symbols scanned · "+(d.errors?.length||0)+" errors · "+(d.mode||"PAPER / READ-ONLY");
 document.getElementById("lastScanAge").textContent=ageMinutes<1?"Just now":fmt(ageMinutes,0)+" min ago";
 document.getElementById("lastScanTime").textContent=scanTime.toLocaleString()+" local time";
 const scanResults=Array.isArray(d.results)?d.results:[];
