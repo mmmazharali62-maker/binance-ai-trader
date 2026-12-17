@@ -5,6 +5,7 @@
 <div class="card"><div class="k">Bot status</div><div class="v" id="botStatus">Checking…</div><p class="status" id="botStatusDetail">Waiting for published scan data.</p></div>
 <div class="card"><div class="k">Last scan</div><div class="v" id="lastScanAge">—</div><p class="status" id="lastScanTime">No scan loaded.</p></div>
 <div class="card"><div class="k">Scan schedule</div><div class="v" style="font-size:20px">Every 5 min</div><p class="status">GitHub Actions · best-effort schedule</p></div>
+<div class="card"><div class="k">Backend API</div><div class="v" id="backendStatus" style="font-size:20px">Not deployed</div><p class="status" id="backendDetail">Waiting for cloud API URL configuration.</p></div>
 <div class="card"><div class="k">Latest signal mix</div><div class="v" id="latestSignalMix">—</div><p class="status" id="latestSignalDetail">Waiting for scan results.</p></div>
 </section>
 <div class="status" style="margin-top:8px"><span id="streamDot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:7px"></span><b id="streamStatus">Connecting to Binance live prices…</b><span id="streamTime"></span></div></section>
@@ -41,6 +42,27 @@ function connectTicker(){
  }catch(e){setStreamStatus("Live trade stream unavailable · retrying",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);}
 }
 connectTicker();
+// Optional cloud API. Configure window.TRADER_API_BASE_URL in api-config.js after deployment.
+const traderApiBase=(window.TRADER_API_BASE_URL||"").trim().replace(/\/$/,"");
+async function pollBackendLive(){
+ const status=document.getElementById("backendStatus"),detail=document.getElementById("backendDetail");
+ if(!traderApiBase){status.textContent="Not deployed";status.style.color="var(--gold)";detail.textContent="Configure api-config.js after hosting the API.";return;}
+ try{
+  const response=await fetch(traderApiBase+"/market/live?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw Error("HTTP "+response.status);
+  const data=await response.json();
+  status.textContent=data.connected?"CONNECTED":(data.status||"CONNECTING").toUpperCase();
+  status.style.color=data.connected?"var(--green)":"var(--gold)";
+  detail.textContent=(data.prices||[]).length+" pairs cached · "+(data.age_ms==null?"No trades received":"last event "+fmt(data.age_ms/1000,0)+"s ago");
+  (data.prices||[]).forEach(item=>{
+   livePrices[item.symbol]=Number(item.price);
+   const cell=document.querySelector('[data-live-price="'+item.symbol+'"]');if(cell)cell.textContent=fmt(item.price,8);
+   const timeCell=document.querySelector('[data-live-time="'+item.symbol+'"]');if(timeCell)timeCell.textContent=item.trade_time_ms?new Date(item.trade_time_ms).toLocaleTimeString():"—";
+  });
+ }catch(error){status.textContent="OFFLINE";status.style.color="var(--red)";detail.textContent="API unreachable: "+error.message;}
+}
+pollBackendLive();setInterval(pollBackendLive,3000);
+
 setInterval(()=>{if(streamLast&&Date.now()-streamLast>15000)setStreamStatus("Connected, but no trade update for 15s · checking feed",false);},3000);
 async function fetchJsonWithFallback(paths){let failures=[];for(const path of paths){try{const response=await fetch(path+(path.includes("?")?"&":"?")+"ts="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return await response.json();}catch(error){failures.push(path+": "+error.message);}}throw Error(failures.join(" | "));}
 async function load(){try{const embedded=document.getElementById("embeddedScanData");const rawEmbedded=embedded?.textContent?.trim()||"";const d=rawEmbedded.startsWith("{")?JSON.parse(rawEmbedded):await fetchJsonWithFallback(["./data/latest.json","/binance-ai-trader/data/latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/latest.json"]);const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
