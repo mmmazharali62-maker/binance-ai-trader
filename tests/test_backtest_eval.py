@@ -68,11 +68,29 @@ def test_multi_timeframe_evaluation_covers_selected_intervals_and_is_compact():
 
 
 def test_evaluation_includes_chronological_out_of_sample_metrics():
-    payload = evaluate_symbols(FakeClient(), symbols=("BTCUSDT",), interval="1h", limit=90)
+    class LargeFakeClient(FakeClient):
+        def klines(self, symbol, interval="1h", limit=500):
+            self.requested.append((symbol, interval, limit))
+            rows = []
+            for i in range(200):
+                price = 100 + i * 0.25
+                rows.append({
+                    "open_time": i,
+                    "open": price,
+                    "high": price + 1,
+                    "low": price - 1,
+                    "close": price,
+                    "volume": 1000,
+                    "close_time": 100 + i,
+                })
+            rows[-1]["close_time"] = 100000
+            return rows
+
+    payload = evaluate_symbols(LargeFakeClient(), symbols=("BTCUSDT",), interval="1h", limit=200)
     result = payload["results"][0]
     oos = result["out_of_sample"]
     assert oos["train_fraction_pct"] == 70
-    assert oos["test_candles"] > 0
+    assert oos["test_candles"] >= 40
     assert "return_pct" in oos
     assert "max_drawdown_pct" in oos
     assert result["orders_enabled"] is False
