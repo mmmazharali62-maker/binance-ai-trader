@@ -139,9 +139,46 @@ def evaluate_multiple_timeframes(
             result.pop("equity_curve", None)
             combined.append(result)
         errors.extend({**item, "interval": interval} for item in payload["errors"])
+    slippage_returns = [
+        float(item["slippage_sensitivity"]["0.05%"]["out_of_sample_return_pct"])
+        for item in combined
+        if "0.05%" in item.get("slippage_sensitivity", {})
+    ]
+    positive_results = sum(value > 0 for value in slippage_returns)
+    total_oos_trades = sum(
+        int(item.get("slippage_sensitivity", {}).get("0.05%", {}).get("out_of_sample_closed_trades", 0))
+        for item in combined
+    )
+    average_oos_return = (
+        sum(slippage_returns) / len(slippage_returns) if slippage_returns else None
+    )
+    gate_reasons = []
+    if errors:
+        gate_reasons.append("One or more symbol/timeframe evaluations had data errors.")
+    if len(combined) < 20:
+        gate_reasons.append("Fewer than 20 pair/timeframe evaluations completed.")
+    if average_oos_return is None or average_oos_return <= 0:
+        gate_reasons.append("Average out-of-sample return at 0.05% adverse slippage per side is not positive.")
+    if slippage_returns and positive_results / len(slippage_returns) < 0.60:
+        gate_reasons.append("Fewer than 60% of pair/timeframe results are positive after slippage.")
+    if total_oos_trades < 100:
+        gate_reasons.append("Fewer than 100 out-of-sample closed trades were observed.")
+    research_gate = {
+        "status": "RESEARCH GATE PASSED" if not gate_reasons else "NOT READY FOR REAL-MONEY TRADING",
+        "method": "Conservative research screen only; not a profitability guarantee.",
+        "slippage_assumption_per_side": 0.0005,
+        "evaluations": len(slippage_returns),
+        "positive_evaluations": positive_results,
+        "positive_rate_pct": round(positive_results / len(slippage_returns) * 100, 2) if slippage_returns else None,
+        "average_oos_return_pct": round(average_oos_return, 4) if average_oos_return is not None else None,
+        "total_oos_closed_trades": total_oos_trades,
+        "reasons": gate_reasons,
+    }
+
     return {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "mode": "MULTI-TIMEFRAME HISTORICAL BACKTEST ONLY",
+        "research_gate": research_gate,
         "orders_enabled": False,
         "timeframes": list(intervals),
         "candles_requested_per_pair": limit,
