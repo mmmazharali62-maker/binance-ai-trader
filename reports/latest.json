@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T12:45:42.013467+00:00",
+  "generated_at_utc": "2026-12-17T12:47:28.839509+00:00",
   "mode": "PAPER / READ-ONLY",
   "orders_enabled": false,
   "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
@@ -234,5 +234,7 @@
     "closed_trades": 0,
     "realized_pnl": 0,
     "events": []
-  }
+  },
+  "open_positions_detail": [],
+  "recent_trades": []
 }
