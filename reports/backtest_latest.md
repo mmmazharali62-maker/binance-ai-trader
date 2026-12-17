@@ -1,13 +1,13 @@
 # Historical Strategy Evaluation
 
-- Generated (UTC): 2026-12-17T14:16:13.672206+00:00
+- Generated (UTC): 2026-12-17T14:17:11.301836+00:00
 - Mode: **HISTORICAL BACKTEST ONLY**
 - Real orders: **DISABLED**
 - Timeframes: 15m, 1h, 4h, 1d; only fully closed candles.
 - Starting virtual cash: 1,000 USDT per pair.
 - Fee assumption: 0.1% per side.
 
-| Pair | Timeframe | Full return | OOS return (last 30%) | OOS max drawdown | Buy & hold | Full max drawdown | Trades | Fees |
+| Pair | Timeframe | Full return | OOS return (last 30%) | OOS Max drawdown | Buy & hold | Full Max drawdown | Trades | Fees |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | BTCUSDT | 15m | -5.20% | 1.20% | 2.57% | -4.43% | 8.22% | 24 | 46.8490 USDT |
 | ETHUSDT | 15m | -13.29% | -0.20% | 3.35% | -2.16% | 16.02% | 31 | 56.4269 USDT |
