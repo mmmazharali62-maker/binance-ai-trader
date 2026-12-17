@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from backend.app import app
+from backend.app import _live_prices, _stream_state, app
 
 client = TestClient(app)
 
@@ -34,3 +34,23 @@ def test_prices_endpoint_returns_binance_symbols(monkeypatch):
     assert response.json()["source"] == "Binance Spot public REST"
     assert {x["symbol"] for x in response.json()["prices"]} == {"BTCUSDT", "ETHUSDT"}
     assert response.json()["orders_enabled"] is False
+
+
+def test_live_endpoint_reports_cached_trades_without_orders():
+    _live_prices.clear()
+    _live_prices["BTCUSDT"] = {
+        "symbol": "BTCUSDT",
+        "price": 67000.5,
+        "trade_time_ms": 1797525875000,
+        "received_at_ms": 1797525875100,
+    }
+    _stream_state.update(status="connected", connected=True, last_message_ms=1797525875100, last_error=None)
+
+    response = client.get("/market/live")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["connected"] is True
+    assert data["prices"][0]["symbol"] == "BTCUSDT"
+    assert data["prices"][0]["price"] == 67000.5
+    assert data["orders_enabled"] is False
+    _live_prices.clear()
