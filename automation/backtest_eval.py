@@ -13,6 +13,7 @@ from strategy.indicators import add_indicators
 
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 TIMEFRAMES = ("15m", "1h", "4h", "1d")
+FEE_SENSITIVITY = (0.001, 0.0015, 0.002)
 
 
 def evaluate_symbols(
@@ -48,6 +49,19 @@ def evaluate_symbols(
             oos = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0, start_index=split_index)
             split_open_time = prepared.iloc[split_index].get("open_time")
             split_time_utc = datetime.fromtimestamp(int(split_open_time) / 1000, tz=timezone.utc).isoformat() if pd.notna(split_open_time) else None
+            fee_sensitivity = {}
+            for sensitivity_fee in FEE_SENSITIVITY:
+                fee_full = run_backtest(frame, fee_rate=sensitivity_fee, initial_cash=1000.0)
+                fee_oos = run_backtest(frame, fee_rate=sensitivity_fee, initial_cash=1000.0, start_index=split_index)
+                fee_label = f"{sensitivity_fee * 100:.2f}%"
+                fee_sensitivity[fee_label] = {
+                    "fee_rate_per_side": sensitivity_fee,
+                    "full_return_pct": fee_full["return_pct"],
+                    "out_of_sample_return_pct": fee_oos["return_pct"],
+                    "out_of_sample_max_drawdown_pct": fee_oos["max_drawdown_pct"],
+                    "out_of_sample_closed_trades": fee_oos["closed_trades"],
+                    "total_fees_quote": fee_full["total_fees_quote"],
+                }
             results.append({
                 "symbol": symbol,
                 "interval": interval,
@@ -58,6 +72,7 @@ def evaluate_symbols(
                 "end_time_utc": datetime.fromtimestamp(
                     int(frame.iloc[-1]["close_time"]) / 1000, tz=timezone.utc
                 ).isoformat(),
+                "fee_sensitivity": fee_sensitivity,
                 "out_of_sample": {
                     "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
                     "train_fraction_pct": 70,
@@ -146,15 +161,17 @@ def write_reports(payload: dict, output_dir: Path) -> None:
         "- Starting virtual cash: 1,000 USDT per pair.",
         "- Fee assumption: 0.1% per side.",
         "",
-        "| Pair | Timeframe | Full return | OOS return (last 30%) | OOS Max drawdown | Buy & hold | Full Max drawdown | Trades | Fees |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Pair | Timeframe | Full return | OOS @ 0.10% | OOS @ 0.15% | OOS @ 0.20% | OOS Max drawdown | Buy & hold | Full Max drawdown | Trades | Fees |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for item in payload["results"]:
         lines.append(
             f"| {item['symbol']} | {item.get('interval', payload.get('timeframe', '1h'))} | {item['return_pct']:.2f}% | "
-            f"{item['out_of_sample']['return_pct']:.2f}% | {item['out_of_sample']['max_drawdown_pct']:.2f}% | "
-            f"{item['buy_hold_return_pct']:.2f}% | {item['max_drawdown_pct']:.2f}% | "
-            f"{item['closed_trades']} | {item['total_fees_quote']:.4f} USDT |"
+            f"{item['fee_sensitivity']['0.10%']['out_of_sample_return_pct']:.2f}% | "
+            f"{item['fee_sensitivity']['0.15%']['out_of_sample_return_pct']:.2f}% | "
+            f"{item['fee_sensitivity']['0.20%']['out_of_sample_return_pct']:.2f}% | "
+            f"{item['out_of_sample']['max_drawdown_pct']:.2f}% | {item['buy_hold_return_pct']:.2f}% | "
+            f"{item['max_drawdown_pct']:.2f}% | {item['closed_trades']} | {item['total_fees_quote']:.4f} USDT |"
         )
     if not payload["results"]:
         lines.append("| No successful pair results | — | — | — | — | — | — | — |")
