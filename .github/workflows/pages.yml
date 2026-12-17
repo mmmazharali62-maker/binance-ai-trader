@@ -49,6 +49,24 @@ jobs:
           html = html.replace("__EMBEDDED_SCAN_DATA__", payload)
           page.write_text(html, encoding="utf-8")
           PY
+      - name: Validate dashboard JavaScript and embedded scan report
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+          html = Path("site/index.html").read_text(encoding="utf-8")
+          script = re.search(r"<script>([\\s\\S]*?)</script>", html)
+          embedded = re.search(r'<script id="embeddedScanData" type="application/json">([\\s\\S]*?)</script>', html)
+          if not script or not embedded:
+              raise SystemExit("Dashboard script or embedded report is missing")
+          report = json.loads(embedded.group(1))
+          if not report.get("results"):
+              raise SystemExit("Embedded report has no scan results")
+          Path("/tmp/dashboard.js").write_text(script.group(1), encoding="utf-8")
+          print(f"Embedded report valid: {len(report['results'])} symbols")
+          PY
+          node --check /tmp/dashboard.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
