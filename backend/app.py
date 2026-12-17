@@ -9,8 +9,16 @@ from typing import Any
 
 import requests
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Binance AI Trader API", version="0.1.0-readonly")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://mmmazharali62-maker.github.io"],
+    allow_credentials=False,
+    allow_methods=["GET"],
+    allow_headers=["Content-Type"],
+)
 BINANCE_BASE = "https://api.binance.com"
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 TIMEOUT_SECONDS = 8
