@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T15:01:07.977822+00:00",
+  "generated_at_utc": "2026-12-17T15:08:11.853899+00:00",
   "mode": "PAPER / READ-ONLY",
   "orders_enabled": false,
   "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
@@ -421,6 +421,14 @@
     },
     {
       "timestamp": "2026-12-17T15:01:07.977822+00:00",
+      "equity": 1000.0,
+      "quote_balance": 1000.0,
+      "realized_pnl": 0.0,
+      "unrealized_pnl": 0.0,
+      "open_positions": 0
+    },
+    {
+      "timestamp": "2026-12-17T15:08:11.853899+00:00",
       "equity": 1000.0,
       "quote_balance": 1000.0,
       "realized_pnl": 0.0,
