@@ -33,6 +33,47 @@ def keep_closed_candles(frame: pd.DataFrame, server_time_ms: int) -> pd.DataFram
     return closed
 
 
+
+def update_history(history_path: Path, timestamp: str, portfolio: dict, results: list[dict]) -> dict:
+    """Persist bounded equity snapshots and one signal record per closed hourly candle."""
+    history_path.parent.mkdir(parents=True, exist_ok=True)
+    if history_path.exists():
+        history = json.loads(history_path.read_text(encoding="utf-8"))
+    else:
+        history = {"equity": [], "signals": []}
+
+    equity_point = {
+        "timestamp": timestamp,
+        "equity": float(portfolio["equity"]),
+        "quote_balance": float(portfolio["quote_balance"]),
+        "realized_pnl": float(portfolio["realized_pnl"]),
+        "unrealized_pnl": float(portfolio.get("unrealized_pnl", 0.0)),
+        "open_positions": int(portfolio["open_positions"]),
+    }
+    equity = history.setdefault("equity", [])
+    if not equity or equity[-1].get("timestamp") != timestamp:
+        equity.append(equity_point)
+    history["equity"] = equity[-1000:]
+
+    signals = history.setdefault("signals", [])
+    seen = {(item.get("symbol"), str(item.get("candle_time"))) for item in signals}
+    for result in results:
+        key = (result["symbol"], str(result.get("candle_time", timestamp)))
+        if key in seen:
+            continue
+        signals.append({
+            "symbol": result["symbol"],
+            "candle_time": key[1],
+            "recorded_at": timestamp,
+            "signal": result["signal"],
+            "price": float(result["price"]),
+            "alignment_score": int(result.get("decision", {}).get("alignment_score", 0)),
+        })
+        seen.add(key)
+    history["signals"] = signals[-1000:]
+    history_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
+    return history
+
 def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
     # Use Binance server time, not the runner clock, to avoid timezone/clock drift.
     server_time_ms = client.server_time()
@@ -141,6 +182,17 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
         for symbol, position in paper_result["state"]["positions"].items()
     ]
     payload["recent_trades"] = paper_result["state"]["trades"][-10:]
+    history = update_history(
+        output_dir / "history.json",
+        generated_at,
+        {
+            **payload["paper_portfolio"],
+            "unrealized_pnl": paper_result["state"]["unrealized_pnl"],
+        },
+        results,
+    )
+    payload["equity_history"] = history["equity"][-200:]
+    payload["signal_history"] = history["signals"][-100:]
     (output_dir / "latest.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     lines = [
