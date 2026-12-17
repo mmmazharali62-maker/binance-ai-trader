@@ -17,6 +17,44 @@ FEE_SENSITIVITY = (0.001, 0.0015, 0.002)
 SLIPPAGE_SENSITIVITY = (0.0, 0.0005, 0.001)
 
 
+def walk_forward_evaluation(
+    frame: pd.DataFrame,
+    prepared_candles: int,
+    fee_rate: float = 0.001,
+    slippage_rate: float = 0.0005,
+) -> list[dict]:
+    """Evaluate three sequential, non-overlapping test windows with expanding history.
+
+    Each fold starts flat with virtual cash; earlier fold trades are not carried
+    into later folds. Indicators are calculated only from candles available up
+    to that fold's end. This is a conservative research diagnostic, not tuning.
+    """
+    folds = []
+    windows = ((0.50, 2 / 3), (2 / 3, 5 / 6), (5 / 6, 1.0))
+    for number, (start_fraction, end_fraction) in enumerate(windows, start=1):
+        raw_end = int(len(frame) * end_fraction)
+        start_index = int(prepared_candles * start_fraction)
+        if raw_end < 40 or start_index < 1:
+            continue
+        fold = run_backtest(
+            frame.iloc[:raw_end].copy(),
+            fee_rate=fee_rate,
+            slippage_rate=slippage_rate,
+            initial_cash=1000.0,
+            start_index=start_index,
+        )
+        folds.append({
+            "fold": number,
+            "history_fraction_at_test_start_pct": round(start_fraction * 100, 2),
+            "test_candles": max(0, int((raw_end - len(frame) + prepared_candles))),
+            "return_pct": fold["return_pct"],
+            "max_drawdown_pct": fold["max_drawdown_pct"],
+            "closed_trades": fold["closed_trades"],
+            "win_rate_pct": fold["win_rate_pct"],
+        })
+    return folds
+
+
 def evaluate_symbols(
     client: BinancePublicClient,
     symbols: tuple[str, ...] = SYMBOLS,
@@ -48,6 +86,7 @@ def evaluate_symbols(
             if split_index < 40 or len(prepared) - split_index < 20:
                 raise ValueError("Not enough candles for 70/30 chronological out-of-sample test")
             oos = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0, start_index=split_index)
+            walk_forward = walk_forward_evaluation(frame, len(prepared))
             split_open_time = prepared.iloc[split_index].get("open_time")
             split_time_utc = datetime.fromtimestamp(int(split_open_time) / 1000, tz=timezone.utc).isoformat() if pd.notna(split_open_time) else None
             fee_sensitivity = {}
@@ -85,6 +124,12 @@ def evaluate_symbols(
                 ).isoformat(),
                 "fee_sensitivity": fee_sensitivity,
                 "slippage_sensitivity": slippage_sensitivity,
+                "walk_forward": {
+                    "method": "three sequential expanding-history folds; each test window starts flat; no fold trades carried forward",
+                    "folds": walk_forward,
+                    "average_return_pct": round(sum(x["return_pct"] for x in walk_forward) / len(walk_forward), 6) if walk_forward else None,
+                    "positive_folds": sum(x["return_pct"] > 0 for x in walk_forward),
+                },
                 "out_of_sample": {
                     "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
                     "train_fraction_pct": 70,
@@ -152,6 +197,16 @@ def evaluate_multiple_timeframes(
     average_oos_return = (
         sum(slippage_returns) / len(slippage_returns) if slippage_returns else None
     )
+    walk_forward_returns = [
+        float(fold["return_pct"])
+        for item in combined
+        for fold in item.get("walk_forward", {}).get("folds", [])
+    ]
+    walk_forward_average = (
+        sum(walk_forward_returns) / len(walk_forward_returns)
+        if walk_forward_returns else None
+    )
+    walk_forward_positive = sum(value > 0 for value in walk_forward_returns)
     gate_reasons = []
     if errors:
         gate_reasons.append("One or more symbol/timeframe evaluations had data errors.")
@@ -163,6 +218,10 @@ def evaluate_multiple_timeframes(
         gate_reasons.append("Fewer than 60% of pair/timeframe results are positive after slippage.")
     if total_oos_trades < 100:
         gate_reasons.append("Fewer than 100 out-of-sample closed trades were observed.")
+    if walk_forward_average is None or walk_forward_average <= 0:
+        gate_reasons.append("Average three-fold walk-forward return after fees and slippage is not positive.")
+    if walk_forward_returns and walk_forward_positive / len(walk_forward_returns) < 0.60:
+        gate_reasons.append("Fewer than 60% of walk-forward folds are positive after fees and slippage.")
     research_gate = {
         "status": "RESEARCH GATE PASSED" if not gate_reasons else "NOT READY FOR REAL-MONEY TRADING",
         "method": "Conservative research screen only; not a profitability guarantee.",
@@ -172,6 +231,9 @@ def evaluate_multiple_timeframes(
         "positive_rate_pct": round(positive_results / len(slippage_returns) * 100, 2) if slippage_returns else None,
         "average_oos_return_pct": round(average_oos_return, 4) if average_oos_return is not None else None,
         "total_oos_closed_trades": total_oos_trades,
+        "walk_forward_folds": len(walk_forward_returns),
+        "walk_forward_positive_folds": walk_forward_positive,
+        "walk_forward_average_return_pct": round(walk_forward_average, 4) if walk_forward_average is not None else None,
         "reasons": gate_reasons,
     }
 
@@ -187,7 +249,9 @@ def evaluate_multiple_timeframes(
         "results": combined,
         "errors": errors,
         "disclaimer": (
-            "Historical research only. Each timeframe covers a different calendar span "
+            "Historical research only. Includes a three-fold expanding-history walk-forward diagnostic; "
+        "each fold starts with fresh virtual cash and trades are not carried between folds. "
+        "Each timeframe covers a different calendar span "
             "at the same candle count. Results are not directly comparable across unequal "
             "periods and do not predict future performance. Includes illustrative adverse "
             "slippage sensitivity; excludes spread, market impact, latency, partial fills "
