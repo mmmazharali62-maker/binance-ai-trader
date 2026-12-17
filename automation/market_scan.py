@@ -177,6 +177,25 @@ def summarize_paper_performance(trades: list[dict], equity_history: list[dict]) 
     }
 
 
+def summarize_scan_health(results: list[dict], errors: list[dict]) -> dict:
+    """Report completeness separately from workflow success and data freshness."""
+    scanned = sorted({item.get("symbol") for item in results if item.get("symbol")})
+    failed = sorted({item.get("symbol") for item in errors if item.get("symbol")})
+    if len(scanned) == len(SYMBOLS) and not failed:
+        status = "HEALTHY"
+    elif scanned:
+        status = "PARTIAL"
+    else:
+        status = "FAILED"
+    return {
+        "status": status,
+        "symbols_expected": len(SYMBOLS),
+        "symbols_scanned": len(scanned),
+        "scanned_symbols": scanned,
+        "failed_symbols": failed,
+    }
+
+
 def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
     # Use Binance server time, not the runner clock, to avoid timezone/clock drift.
     server_time_ms = client.server_time()
@@ -261,6 +280,7 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
         "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
         "results": results,
         "errors": errors,
+        "scan_health": summarize_scan_health(results, errors),
     }
     paper_state = load_state(paper_state_path)
     paper_result = process_scan(paper_state, results, generated_at)
