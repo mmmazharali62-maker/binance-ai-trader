@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add paper/state.json reports/latest.json reports/latest.md
+          git add paper/state.json reports/latest.json reports/latest.md reports/history.json
           git diff --cached --quiet || git commit -m "Update paper portfolio and market report"
           # Both scheduled workflows may publish reports at the same time.
           # Fetch/rebase/retry instead of failing on a concurrent main-branch update.
