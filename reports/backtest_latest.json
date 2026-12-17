@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T12:58:30.958864+00:00",
+  "generated_at_utc": "2026-12-17T12:59:10.871545+00:00",
   "mode": "HISTORICAL BACKTEST ONLY",
   "orders_enabled": false,
   "timeframe": "1h",
@@ -8,6 +8,10 @@
   "results": [
     {
       "symbol": "BTCUSDT",
+      "interval": "1h",
+      "candles": 499,
+      "start_time_utc": "2026-11-26T17:00:00+00:00",
+      "end_time_utc": "2026-12-17T11:59:59.999000+00:00",
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
@@ -2613,6 +2617,10 @@
     },
     {
       "symbol": "ETHUSDT",
+      "interval": "1h",
+      "candles": 499,
+      "start_time_utc": "2026-11-26T17:00:00+00:00",
+      "end_time_utc": "2026-12-17T11:59:59.999000+00:00",
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
@@ -5266,6 +5274,10 @@
     },
     {
       "symbol": "BNBUSDT",
+      "interval": "1h",
+      "candles": 499,
+      "start_time_utc": "2026-11-26T17:00:00+00:00",
+      "end_time_utc": "2026-12-17T11:59:59.999000+00:00",
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
@@ -7883,6 +7895,10 @@
     },
     {
       "symbol": "SOLUSDT",
+      "interval": "1h",
+      "candles": 499,
+      "start_time_utc": "2026-11-26T17:00:00+00:00",
+      "end_time_utc": "2026-12-17T11:59:59.999000+00:00",
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
@@ -10548,6 +10564,10 @@
     },
     {
       "symbol": "XRPUSDT",
+      "interval": "1h",
+      "candles": 499,
+      "start_time_utc": "2026-11-26T17:00:00+00:00",
+      "end_time_utc": "2026-12-17T11:59:59.999000+00:00",
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
