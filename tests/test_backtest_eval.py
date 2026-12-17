@@ -1,6 +1,6 @@
 import json
 
-from automation.backtest_eval import evaluate_symbols, write_reports
+from automation.backtest_eval import evaluate_multiple_timeframes, evaluate_symbols, write_reports
 
 
 class FakeClient:
@@ -46,3 +46,22 @@ def test_backtest_report_is_saved_as_json_and_markdown(tmp_path):
     assert saved["orders_enabled"] is False
     assert (tmp_path / "backtest_latest.md").exists()
     assert "Max drawdown" in (tmp_path / "backtest_latest.md").read_text()
+
+
+
+def test_multi_timeframe_evaluation_covers_selected_intervals_and_is_compact():
+    client = FakeClient()
+    payload = evaluate_multiple_timeframes(
+        client, symbols=("BTCUSDT",), intervals=("15m", "1h", "4h", "1d"), limit=90
+    )
+    assert payload["orders_enabled"] is False
+    assert payload["timeframes"] == ["15m", "1h", "4h", "1d"]
+    assert [item["interval"] for item in payload["results"]] == ["15m", "1h", "4h", "1d"]
+    assert all(item["candles"] == 89 for item in payload["results"])
+    assert all("trades" not in item and "equity_curve" not in item for item in payload["results"])
+    assert client.requested == [
+        ("BTCUSDT", "15m", 90),
+        ("BTCUSDT", "1h", 90),
+        ("BTCUSDT", "4h", 90),
+        ("BTCUSDT", "1d", 90),
+    ]
