@@ -93,4 +93,7 @@ def test_evaluation_includes_chronological_out_of_sample_metrics():
     assert oos["test_candles"] >= 40
     assert "return_pct" in oos
     assert "max_drawdown_pct" in oos
+    assert set(result["fee_sensitivity"]) == {"0.10%", "0.15%", "0.20%"}
+    assert all("out_of_sample_return_pct" in item for item in result["fee_sensitivity"].values())
+    assert all(item["fee_rate_per_side"] in (0.001, 0.0015, 0.002) for item in result["fee_sensitivity"].values())
     assert result["orders_enabled"] is False
