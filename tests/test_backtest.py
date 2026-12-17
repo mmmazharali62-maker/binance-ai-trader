@@ -49,3 +49,19 @@ def test_backtest_counts_fees_and_never_enables_orders():
     result = run_backtest(df)
     assert result["total_fees_quote"] >= 0
     assert result["orders_enabled"] is False
+
+
+def test_out_of_sample_mode_only_trades_after_chronological_split():
+    close = [100 + i * 0.5 for i in range(120)]
+    df = pd.DataFrame({"open": close, "close": close, "volume": [100] * len(close)})
+    split = 80
+    result = run_backtest(df, start_index=split)
+    assert all(t["entry_index"] >= split and t["exit_index"] >= split for t in result["trades"])
+    assert len(result["equity_curve"]) == len(df) - split
+    assert result["orders_enabled"] is False
+
+def test_out_of_sample_start_index_must_be_valid():
+    close = [100 + i * 0.5 for i in range(80)]
+    df = pd.DataFrame({"close": close, "volume": [100] * len(close)})
+    with pytest.raises(ValueError):
+        run_backtest(df, start_index=0)
