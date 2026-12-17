@@ -18,6 +18,7 @@ from strategy.indicators import add_indicators
 def run_backtest(
     candles: pd.DataFrame,
     fee_rate: float = 0.001,
+    slippage_rate: float = 0.0,
     initial_cash: float = 1000.0,
     start_index: int = 1,
 ) -> dict:
@@ -29,6 +30,8 @@ def run_backtest(
     """
     if not math.isfinite(float(fee_rate)) or not 0 <= fee_rate < 1:
         raise ValueError("fee_rate must be finite and between 0 (inclusive) and 1 (exclusive)")
+    if not math.isfinite(float(slippage_rate)) or not 0 <= slippage_rate < 1:
+        raise ValueError('slippage_rate must be finite and between 0 and 1')
     if not math.isfinite(float(initial_cash)) or initial_cash <= 0:
         raise ValueError("initial_cash must be finite and positive")
     if not {"close", "volume"}.issubset(candles.columns):
@@ -80,12 +83,14 @@ def run_backtest(
             entry_cost = cash
             entry_fee = entry_cost * float(fee_rate)
             total_fees += entry_fee
-            units = (entry_cost - entry_fee) / fill_price
+            buy_fill_price = fill_price * (1 + float(slippage_rate))
+            units = (entry_cost - entry_fee) / buy_fill_price
             cash = 0.0
-            entry_price = fill_price
+            entry_price = buy_fill_price
             entry_index = i
         elif units > 0 and sell_signal:
-            gross = units * fill_price
+            sell_fill_price = fill_price * (1 - float(slippage_rate))
+            gross = units * sell_fill_price
             exit_fee = gross * float(fee_rate)
             total_fees += exit_fee
             proceeds = gross - exit_fee
@@ -144,6 +149,7 @@ def run_backtest(
         "gross_profit_quote": round(gross_profit, 8),
         "gross_loss_quote": round(gross_loss, 8),
         "total_fees_quote": round(total_fees, 8),
+        "slippage_rate_per_side": float(slippage_rate),
         "average_trade_pnl_quote": round(sum(closed_pnls) / len(trades), 8) if trades else 0.0,
         "open_position_value": round(open_value, 8),
         "open_position": bool(units),
