@@ -1,16 +1,16 @@
 {
-  "generated_at_utc": "2026-12-17T12:28:39.178062+00:00",
+  "generated_at_utc": "2026-12-17T12:42:34.398179+00:00",
   "mode": "PAPER / READ-ONLY",
   "orders_enabled": false,
   "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
   "results": [
     {
       "symbol": "BTCUSDT",
-      "price": 45806.6,
-      "high": 45838.95,
+      "price": 45754.69,
+      "high": 45947.18,
       "low": 45692.81,
       "candle_time": "1797508800000.0",
-      "rsi_1h": 66.94,
+      "rsi_1h": 66.32,
       "trend_15m": "UP",
       "trend_4h": "DOWN",
       "decision": {
@@ -34,15 +34,15 @@
         "orders_enabled": false
       },
       "support": 45692.81,
-      "resistance": 45818.45,
+      "resistance": 45790.75,
       "trade_plan": {
-        "entry_reference": 45806.6,
-        "stop_reference": 45109.91467816,
-        "take_profit_reference": 47199.97064368,
-        "risk_reward": 2,
-        "risk_distance_pct": 1.521,
+        "entry_reference": 45754.69,
+        "stop_reference": 45046.40860673,
+        "take_profit_reference": 47171.25278654,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.548,
         "support": 45692.81,
-        "resistance": 45818.45,
+        "resistance": 45790.75,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
       },
@@ -51,11 +51,11 @@
     },
     {
       "symbol": "ETHUSDT",
-      "price": 1443.05,
-      "high": 1444.28,
+      "price": 1441.72,
+      "high": 1446.69,
       "low": 1433.03,
       "candle_time": "1797508800000.0",
-      "rsi_1h": 74.71,
+      "rsi_1h": 74.39,
       "trend_15m": "UP",
       "trend_4h": "DOWN",
       "decision": {
@@ -78,15 +78,15 @@
         "orders_enabled": false
       },
       "support": 1433.03,
-      "resistance": 1444.28,
+      "resistance": 1442.62,
       "trade_plan": {
-        "entry_reference": 1443.05,
-        "stop_reference": 1420.90952196,
-        "take_profit_reference": 1487.33095607,
-        "risk_reward": 2,
-        "risk_distance_pct": 1.534,
+        "entry_reference": 1441.72,
+        "stop_reference": 1419.32130768,
+        "take_profit_reference": 1486.51738464,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.554,
         "support": 1433.03,
-        "resistance": 1444.28,
+        "resistance": 1442.62,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
       },
@@ -95,11 +95,11 @@
     },
     {
       "symbol": "BNBUSDT",
-      "price": 436.7,
-      "high": 437.51,
+      "price": 437.3,
+      "high": 437.68,
       "low": 436.1,
       "candle_time": "1797508800000.0",
-      "rsi_1h": 62.12,
+      "rsi_1h": 63.31,
       "trend_15m": "UP",
       "trend_4h": "DOWN",
       "decision": {
@@ -113,7 +113,7 @@
         "summary": "The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist.",
         "reasons": [
           "15m EMA trend is upward (+25).",
-          "1h RSI is in the 50–65 momentum band (+40)."
+          "1h RSI is in the 50\u201365 momentum band (+40)."
         ],
         "warnings": [
           "4h trend is not upward."
@@ -122,15 +122,15 @@
         "orders_enabled": false
       },
       "support": 436.1,
-      "resistance": 436.97,
+      "resistance": 437.5,
       "trade_plan": {
-        "entry_reference": 436.7,
-        "stop_reference": 431.64653207,
-        "take_profit_reference": 446.80693585,
-        "risk_reward": 2,
-        "risk_distance_pct": 1.157,
+        "entry_reference": 437.3,
+        "stop_reference": 432.22831779,
+        "take_profit_reference": 447.44336443,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.16,
         "support": 436.1,
-        "resistance": 436.97,
+        "resistance": 437.5,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
       },
@@ -139,11 +139,11 @@
     },
     {
       "symbol": "SOLUSDT",
-      "price": 57.05,
+      "price": 57.04,
       "high": 57.27,
-      "low": 57,
+      "low": 56.98,
       "candle_time": "1797508800000.0",
-      "rsi_1h": 72.31,
+      "rsi_1h": 72.11,
       "trend_15m": "UP",
       "trend_4h": "DOWN",
       "decision": {
@@ -165,15 +165,15 @@
         "score_type": "rule-based alignment; not win probability",
         "orders_enabled": false
       },
-      "support": 57,
+      "support": 56.98,
       "resistance": 57.12,
       "trade_plan": {
-        "entry_reference": 57.05,
-        "stop_reference": 56.2397364,
-        "take_profit_reference": 58.6705272,
-        "risk_reward": 2,
-        "risk_distance_pct": 1.42,
-        "support": 57,
+        "entry_reference": 57.04,
+        "stop_reference": 56.22759354,
+        "take_profit_reference": 58.66481292,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.424,
+        "support": 56.98,
         "resistance": 57.12,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
@@ -183,11 +183,11 @@
     },
     {
       "symbol": "XRPUSDT",
-      "price": 0.7665,
+      "price": 0.7669,
       "high": 0.7692,
       "low": 0.7661,
       "candle_time": "1797508800000.0",
-      "rsi_1h": 72.33,
+      "rsi_1h": 72.96,
       "trend_15m": "UP",
       "trend_4h": "DOWN",
       "decision": {
@@ -212,11 +212,11 @@
       "support": 0.7661,
       "resistance": 0.7676,
       "trade_plan": {
-        "entry_reference": 0.7665,
-        "stop_reference": 0.75669054,
-        "take_profit_reference": 0.78611891,
-        "risk_reward": 2,
-        "risk_distance_pct": 1.28,
+        "entry_reference": 0.7669,
+        "stop_reference": 0.75709054,
+        "take_profit_reference": 0.78651891,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.279,
         "support": 0.7661,
         "resistance": 0.7676,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
@@ -228,12 +228,11 @@
   ],
   "errors": [],
   "paper_portfolio": {
-    "equity": 1000,
-    "quote_balance": 1000,
+    "equity": 1000.0,
+    "quote_balance": 1000.0,
     "open_positions": 0,
     "closed_trades": 0,
     "realized_pnl": 0,
     "events": []
-  },
-  "dashboard_publish_version": 1
+  }
 }
