@@ -19,6 +19,7 @@ def run_backtest(
     candles: pd.DataFrame,
     fee_rate: float = 0.001,
     initial_cash: float = 1000.0,
+    start_index: int = 1,
 ) -> dict:
     """Run a simple EMA/RSI Spot strategy with next-candle fills and fee accounting.
 
@@ -51,6 +52,8 @@ def run_backtest(
     data = add_indicators(data).dropna(subset=["ema_fast", "ema_slow", "rsi"]).copy()
     if len(data) < 2:
         raise ValueError("Not enough valid candles after indicator warm-up")
+    if isinstance(start_index, bool) or not isinstance(start_index, int) or not 1 <= start_index < len(data):
+        raise ValueError("start_index must be an integer from 1 to the final candle index")
 
     cash = float(initial_cash)
     units = 0.0
@@ -63,7 +66,7 @@ def run_backtest(
     peak_equity = float(initial_cash)
     max_drawdown_pct = 0.0
 
-    for i in range(1, len(data)):
+    for i in range(start_index, len(data)):
         previous = data.iloc[i - 1]
         current = data.iloc[i]
         fill_price = float(current["open"]) if "open" in data.columns and pd.notna(current["open"]) else float(current["close"])
@@ -125,7 +128,7 @@ def run_backtest(
     gross_profit = sum(winners)
     gross_loss = abs(sum(losers))
     profit_factor = (gross_profit / gross_loss) if gross_loss > 0 else (float("inf") if gross_profit > 0 else 0.0)
-    buy_hold_return = ((last_price / float(data.iloc[0]["close"])) - 1) * 100
+    buy_hold_return = ((last_price / float(data.iloc[start_index - 1]["close"])) - 1) * 100
 
     return {
         "mode": "HISTORICAL BACKTEST ONLY",
