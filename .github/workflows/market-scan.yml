@@ -95,7 +95,7 @@ jobs:
                   lines.extend(["", "### Data errors"])
                   lines.extend(f"- {item.get('symbol', 'Unknown')}: {item.get('error', 'Unknown error')}" for item in errors)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
-              stream.write("\\n".join(lines) + "\\n")
+              stream.write("\n".join(lines) + "\n")
           PY
       - name: Save scan report and diagnostics
         if: always()
