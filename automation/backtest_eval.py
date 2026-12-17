@@ -14,6 +14,7 @@ from strategy.indicators import add_indicators
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 TIMEFRAMES = ("15m", "1h", "4h", "1d")
 FEE_SENSITIVITY = (0.001, 0.0015, 0.002)
+SLIPPAGE_SENSITIVITY = (0.0, 0.0005, 0.001)
 
 
 def evaluate_symbols(
@@ -50,6 +51,7 @@ def evaluate_symbols(
             split_open_time = prepared.iloc[split_index].get("open_time")
             split_time_utc = datetime.fromtimestamp(int(split_open_time) / 1000, tz=timezone.utc).isoformat() if pd.notna(split_open_time) else None
             fee_sensitivity = {}
+            slippage_sensitivity = {}
             for sensitivity_fee in FEE_SENSITIVITY:
                 fee_full = run_backtest(frame, fee_rate=sensitivity_fee, initial_cash=1000.0)
                 fee_oos = run_backtest(frame, fee_rate=sensitivity_fee, initial_cash=1000.0, start_index=split_index)
@@ -62,6 +64,15 @@ def evaluate_symbols(
                     "out_of_sample_closed_trades": fee_oos["closed_trades"],
                     "total_fees_quote": fee_full["total_fees_quote"],
                 }
+            for slip in SLIPPAGE_SENSITIVITY:
+                slip_oos = run_backtest(frame, fee_rate=0.001, slippage_rate=slip, initial_cash=1000.0, start_index=split_index)
+                slip_label = f"{slip * 100:.2f}%"
+                slippage_sensitivity[slip_label] = {
+                    "slippage_rate_per_side": slip,
+                    "out_of_sample_return_pct": slip_oos["return_pct"],
+                    "out_of_sample_max_drawdown_pct": slip_oos["max_drawdown_pct"],
+                    "out_of_sample_closed_trades": slip_oos["closed_trades"],
+                }
             results.append({
                 "symbol": symbol,
                 "interval": interval,
@@ -73,6 +84,7 @@ def evaluate_symbols(
                     int(frame.iloc[-1]["close_time"]) / 1000, tz=timezone.utc
                 ).isoformat(),
                 "fee_sensitivity": fee_sensitivity,
+                "slippage_sensitivity": slippage_sensitivity,
                 "out_of_sample": {
                     "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
                     "train_fraction_pct": 70,
