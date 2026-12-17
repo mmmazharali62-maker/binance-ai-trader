@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "reports/latest.json"
+      - "reports/backtest_latest.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -32,6 +33,7 @@ jobs:
           mkdir -p site/data
           cp index.html site/index.html
           cp reports/latest.json site/data/latest.json
+          cp reports/backtest_latest.json site/data/backtest_latest.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
