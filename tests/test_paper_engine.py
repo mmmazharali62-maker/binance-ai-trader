@@ -42,3 +42,63 @@ def test_atr_and_support_resistance():
     levels = support_resistance(frame, lookback=5)
     assert levels["support"] == 13
     assert levels["resistance"] == 15
+
+
+from paper.engine import INITIAL_QUOTE, load_state, process_scan, save_state
+
+
+def scan_item(signal="WATCH BUY", candle="c1", price=100.0, high=101.0, low=99.0):
+    return {
+        "symbol": "BTCUSDT",
+        "price": price,
+        "high": high,
+        "low": low,
+        "candle_time": candle,
+        "signal": signal,
+        "trend_4h": "UP",
+        "trade_plan": {"stop_reference": 95.0, "take_profit_reference": 110.0},
+    }
+
+
+def test_persistent_engine_buys_once_per_candle_and_restores_state(tmp_path):
+    state_path = tmp_path / "state.json"
+    state = load_state(state_path)
+    first = process_scan(state, [scan_item()], "2026-12-17T12:00:00+00:00")
+    assert len(first["state"]["positions"]) == 1
+    assert first["state"]["quote_balance"] == 950.0
+    assert first["state"]["real_orders_enabled"] is False
+
+    repeated = process_scan(first["state"], [scan_item()], "2026-12-17T12:01:00+00:00")
+    assert len(repeated["state"]["trades"]) == 1
+    assert len(repeated["state"]["positions"]) == 1
+
+    save_state(state_path, repeated["state"])
+    restored = load_state(state_path)
+    assert restored["positions"]["BTCUSDT"]["entry_price"] == 100.0
+    assert restored["real_orders_enabled"] is False
+
+
+def test_persistent_engine_uses_stop_first_if_both_levels_hit():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-paper-test-state.json"))
+    opened = process_scan(state, [scan_item()], "2026-12-17T12:00:00+00:00")
+    closed = process_scan(
+        opened["state"],
+        [scan_item(signal="WAIT", candle="c2", price=100.0, high=111.0, low=94.0)],
+        "2026-12-17T13:00:00+00:00",
+    )
+    assert closed["state"]["positions"] == {}
+    assert closed["state"]["trades"][-1]["reason"] == "STOP_LOSS"
+    assert closed["state"]["trades"][-1]["side"] == "PAPER_SELL"
+
+
+def test_persistent_engine_never_buys_wait_signal():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-paper-wait-state.json"))
+    result = process_scan(state, [scan_item(signal="WAIT")], "2026-12-17T12:00:00+00:00")
+    assert result["state"]["positions"] == {}
+    assert result["state"]["trades"] == []
+    assert result["state"]["quote_balance"] == INITIAL_QUOTE
+    assert result["state"]["realized_pnl"] == 0.0
