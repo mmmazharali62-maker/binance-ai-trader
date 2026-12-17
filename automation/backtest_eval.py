@@ -113,7 +113,7 @@ def evaluate_symbols(
         "results": results,
         "errors": errors,
         "disclaimer": (
-            "Historical simulation only. Not a prediction. Excludes spread, slippage, "
+            "Historical simulation only. Not a prediction. Includes illustrative adverse slippage stress; excludes spread, "
             "market impact, latency, partial fills, and taxes. No orders are submitted."
         ),
     }
@@ -173,7 +173,7 @@ def write_reports(payload: dict, output_dir: Path) -> None:
         "- Starting virtual cash: 1,000 USDT per pair.",
         "- Fee assumption: 0.1% per side.",
         "",
-        "| Pair | Timeframe | Full return | OOS @ 0.10% | OOS @ 0.15% | OOS @ 0.20% | OOS Max drawdown | Buy & hold | Full Max drawdown | Trades | Fees |",
+        "| Pair | Timeframe | Full return | OOS @ 0.10% | OOS @ 0.15% | OOS @ 0.20% | OOS slip 0.00% | OOS slip 0.05% | OOS slip 0.10% | OOS Max drawdown | Buy & hold | Full Max drawdown | Trades | Fees |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for item in payload["results"]:
@@ -182,6 +182,9 @@ def write_reports(payload: dict, output_dir: Path) -> None:
             f"{item['fee_sensitivity']['0.10%']['out_of_sample_return_pct']:.2f}% | "
             f"{item['fee_sensitivity']['0.15%']['out_of_sample_return_pct']:.2f}% | "
             f"{item['fee_sensitivity']['0.20%']['out_of_sample_return_pct']:.2f}% | "
+            f"{item['slippage_sensitivity']['0.00%']['out_of_sample_return_pct']:.2f}% | "
+            f"{item['slippage_sensitivity']['0.05%']['out_of_sample_return_pct']:.2f}% | "
+            f"{item['slippage_sensitivity']['0.10%']['out_of_sample_return_pct']:.2f}% | "
             f"{item['out_of_sample']['max_drawdown_pct']:.2f}% | {item['buy_hold_return_pct']:.2f}% | "
             f"{item['max_drawdown_pct']:.2f}% | {item['closed_trades']} | {item['total_fees_quote']:.4f} USDT |"
         )
