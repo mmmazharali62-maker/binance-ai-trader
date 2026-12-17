@@ -85,9 +85,9 @@ if(equityHistory.length){
 }else{document.getElementById("equityChart").textContent="History will appear after scheduled scans.";document.getElementById("historySummary").textContent="No history loaded yet.";}
 const signalHistory=Array.isArray(d.signal_history)?d.signal_history.slice().reverse().slice(0,15):[];
 document.getElementById("signalHistoryRows").innerHTML=signalHistory.map(s=>'<tr><td><b>'+s.symbol+'</b></td><td>'+s.signal+'</td><td>'+fmt(s.price,8)+'</td><td>'+fmt(s.alignment_score,0)+'/100</td><td>'+new Date(Number(s.candle_time)).toLocaleString()+'</td></tr>').join("")||'<tr><td colspan="5">No signal history yet.</td></tr>';
-const performance=d.signal_performance||{};
+const signalPerformance=d.signal_performance||{};
 for(const horizon of ["1h","4h"]){
- const stats=performance[horizon]||{};
+ const stats=signalPerformance[horizon]||{};
  document.getElementById("eval"+horizon+"Rate").textContent=stats.positive_rate_pct==null?"Not enough data":fmt(stats.positive_rate_pct,2)+"% positive";
  document.getElementById("eval"+horizon+"Detail").textContent=fmt(stats.evaluated,0)+" evaluated · "+fmt(stats.up,0)+" up · "+fmt(stats.down,0)+" down · "+fmt(stats.flat,0)+" flat · Avg "+(stats.average_return_pct==null?"—":fmt(stats.average_return_pct,4)+"%");
 }
