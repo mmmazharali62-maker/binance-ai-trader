@@ -50,7 +50,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            python -m automation.backtest_eval
+            python -m automation.backtest_eval --all-timeframes --limit 1000
             git add reports/backtest_latest.json reports/backtest_latest.md
             if git diff --cached --quiet; then
               echo "Historical report unchanged."
