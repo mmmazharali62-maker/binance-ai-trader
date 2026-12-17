@@ -9,6 +9,7 @@ import pandas as pd
 
 from backtest.engine import run_backtest
 from exchange.public_client import BinancePublicClient
+from strategy.indicators import add_indicators
 
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 TIMEFRAMES = ("15m", "1h", "4h", "1d")
@@ -40,6 +41,13 @@ def evaluate_symbols(
             if len(frame) < 40:
                 raise ValueError("Fewer than 40 fully closed candles available")
             metrics = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0)
+            prepared = add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"])
+            split_index = int(len(prepared) * 0.70)
+            if split_index < 40 or len(prepared) - split_index < 40:
+                raise ValueError("Not enough candles for 70/30 chronological out-of-sample test")
+            oos = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0, start_index=split_index)
+            split_open_time = prepared.iloc[split_index].get("open_time")
+            split_time_utc = datetime.fromtimestamp(int(split_open_time) / 1000, tz=timezone.utc).isoformat() if pd.notna(split_open_time) else None
             results.append({
                 "symbol": symbol,
                 "interval": interval,
@@ -50,6 +58,19 @@ def evaluate_symbols(
                 "end_time_utc": datetime.fromtimestamp(
                     int(frame.iloc[-1]["close_time"]) / 1000, tz=timezone.utc
                 ).isoformat(),
+                "out_of_sample": {
+                    "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
+                    "train_fraction_pct": 70,
+                    "test_start_time_utc": split_time_utc,
+                    "test_candles": int(len(prepared) - split_index),
+                    "return_pct": oos["return_pct"],
+                    "buy_hold_return_pct": oos["buy_hold_return_pct"],
+                    "max_drawdown_pct": oos["max_drawdown_pct"],
+                    "closed_trades": oos["closed_trades"],
+                    "win_rate_pct": oos["win_rate_pct"],
+                    "profit_factor": oos["profit_factor"],
+                    "total_fees_quote": oos["total_fees_quote"],
+                },
                 **metrics,
             })
         except Exception as exc:
@@ -125,15 +146,15 @@ def write_reports(payload: dict, output_dir: Path) -> None:
         "- Starting virtual cash: 1,000 USDT per pair.",
         "- Fee assumption: 0.1% per side.",
         "",
-        "| Pair | Timeframe | Return | Buy & hold | Max drawdown | Closed trades | Win rate | Fees |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "| Pair | Timeframe | Full return | OOS return (last 30%) | OOS max DD | Buy & hold | Full max DD | Trades | Fees |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for item in payload["results"]:
         lines.append(
             f"| {item['symbol']} | {item.get('interval', payload.get('timeframe', '1h'))} | {item['return_pct']:.2f}% | "
+            f"{item['out_of_sample']['return_pct']:.2f}% | {item['out_of_sample']['max_drawdown_pct']:.2f}% | "
             f"{item['buy_hold_return_pct']:.2f}% | {item['max_drawdown_pct']:.2f}% | "
-            f"{item['closed_trades']} | {item['win_rate_pct']:.1f}% | "
-            f"{item['total_fees_quote']:.4f} USDT |"
+            f"{item['closed_trades']} | {item['total_fees_quote']:.4f} USDT |"
         )
     if not payload["results"]:
         lines.append("| No successful pair results | — | — | — | — | — | — | — |")
