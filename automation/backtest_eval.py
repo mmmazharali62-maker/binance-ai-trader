@@ -126,7 +126,7 @@ def write_reports(payload: dict, output_dir: Path) -> None:
         "- Fee assumption: 0.1% per side.",
         "",
         "| Pair | Timeframe | Return | Buy & hold | Max drawdown | Closed trades | Win rate | Fees |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for item in payload["results"]:
         lines.append(
@@ -154,7 +154,7 @@ def main() -> None:
     payload = evaluate_multiple_timeframes(client, limit=args.limit) if args.all_timeframes else evaluate_symbols(client, limit=min(args.limit, 1000))
     write_reports(payload, Path("reports"))
     print(
-        f"Historical evaluation complete: {len(payload['results'])} pair(s), "
+        f"Historical evaluation complete: {len(payload['results'])} pair/timeframe result(s), "
         f"{len(payload['errors'])} data error(s). No orders submitted."
     )
 
