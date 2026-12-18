@@ -3,8 +3,25 @@
   "mode": "PAPER ONLY",
   "real_orders_enabled": false,
   "initial_quote_balance": 1000.0,
-  "quote_balance": 998.139445147126,
-  "positions": {},
+  "quote_balance": 898.139445147126,
+  "positions": {
+    "ETHUSDT": {
+      "entry_price": 1496.33,
+      "quantity": 0.033381673828634065,
+      "cost_quote": 50.0,
+      "stop_price": 1464.34642768,
+      "target_price": 1560.29714464,
+      "opened_at": "2026-12-18T18:26:12.747050+00:00"
+    },
+    "XRPUSDT": {
+      "entry_price": 0.7653,
+      "quantity": 65.2685221481772,
+      "cost_quote": 50.0,
+      "stop_price": 0.75216666,
+      "target_price": 0.79156668,
+      "opened_at": "2026-12-18T18:26:12.747050+00:00"
+    }
+  },
   "trades": [
     {
       "symbol": "SOLUSDT",
@@ -43,17 +60,35 @@
       "fee_quote": 0.0491047,
       "pnl_quote": -0.94440555,
       "closed_at": "2026-12-18T01:38:05.824720+00:00"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "side": "PAPER_BUY",
+      "price": 1496.33,
+      "quantity": 0.033381673829,
+      "cost_quote": 50.0,
+      "fee_quote": 0.05,
+      "opened_at": "2026-12-18T18:26:12.747050+00:00"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "side": "PAPER_BUY",
+      "price": 0.7653,
+      "quantity": 65.268522148177,
+      "cost_quote": 50.0,
+      "fee_quote": 0.05,
+      "opened_at": "2026-12-18T18:26:12.747050+00:00"
     }
   ],
   "last_processed": {
-    "BTCUSDT": "1797595200000.0",
-    "ETHUSDT": "1797595200000.0",
-    "BNBUSDT": "1797595200000.0",
-    "SOLUSDT": "1797595200000.0",
-    "XRPUSDT": "1797595200000.0"
+    "BTCUSDT": "1797613200000.0",
+    "ETHUSDT": "1797613200000.0",
+    "BNBUSDT": "1797613200000.0",
+    "SOLUSDT": "1797613200000.0",
+    "XRPUSDT": "1797613200000.0"
   },
-  "updated_at": "2026-12-18T13:47:35.775459+00:00",
-  "equity": 998.13944515,
-  "unrealized_pnl": 1e-08,
+  "updated_at": "2026-12-18T18:26:12.747050+00:00",
+  "equity": 998.03944515,
+  "unrealized_pnl": -0.09999999,
   "realized_pnl": -1.86055486
 }
