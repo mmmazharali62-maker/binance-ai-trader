@@ -3,25 +3,8 @@
   "mode": "PAPER ONLY",
   "real_orders_enabled": false,
   "initial_quote_balance": 1000.0,
-  "quote_balance": 900.0,
-  "positions": {
-    "SOLUSDT": {
-      "entry_price": 57.91,
-      "quantity": 0.8625453289587292,
-      "cost_quote": 50.0,
-      "stop_price": 56.96278448,
-      "target_price": 59.80443104,
-      "opened_at": "2026-12-17T22:28:12.703023+00:00"
-    },
-    "XRPUSDT": {
-      "entry_price": 0.7803,
-      "quantity": 64.01384083044984,
-      "cost_quote": 50.0,
-      "stop_price": 0.76709503,
-      "target_price": 0.80670994,
-      "opened_at": "2026-12-17T22:28:12.703023+00:00"
-    }
-  },
+  "quote_balance": 998.139445147126,
+  "positions": {},
   "trades": [
     {
       "symbol": "SOLUSDT",
@@ -40,17 +23,37 @@
       "cost_quote": 50.0,
       "fee_quote": 0.05,
       "opened_at": "2026-12-17T22:28:12.703023+00:00"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "side": "PAPER_SELL",
+      "reason": "STOP_LOSS",
+      "price": 56.96278448,
+      "quantity": 0.8625453289587292,
+      "fee_quote": 0.04913298,
+      "pnl_quote": -0.91614931,
+      "closed_at": "2026-12-18T01:38:05.824720+00:00"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "side": "PAPER_SELL",
+      "reason": "STOP_LOSS",
+      "price": 0.76709503,
+      "quantity": 64.01384083044984,
+      "fee_quote": 0.0491047,
+      "pnl_quote": -0.94440555,
+      "closed_at": "2026-12-18T01:38:05.824720+00:00"
     }
   ],
   "last_processed": {
-    "BTCUSDT": "1797541200000.0",
-    "ETHUSDT": "1797541200000.0",
-    "BNBUSDT": "1797541200000.0",
-    "SOLUSDT": "1797541200000.0",
-    "XRPUSDT": "1797541200000.0"
+    "BTCUSDT": "1797552000000.0",
+    "ETHUSDT": "1797552000000.0",
+    "BNBUSDT": "1797552000000.0",
+    "SOLUSDT": "1797552000000.0",
+    "XRPUSDT": "1797552000000.0"
   },
-  "updated_at": "2026-12-17T22:28:12.703023+00:00",
-  "equity": 999.9,
-  "unrealized_pnl": -0.1,
-  "realized_pnl": 0
+  "updated_at": "2026-12-18T01:38:05.824720+00:00",
+  "equity": 998.13944515,
+  "unrealized_pnl": 1e-08,
+  "realized_pnl": -1.86055486
 }
