@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-18T13:25:25.383882+00:00",
+  "generated_at_utc": "2026-12-18T22:27:55.989962+00:00",
   "mode": "MULTI-TIMEFRAME HISTORICAL BACKTEST ONLY",
   "research_gate": {
     "status": "NOT READY FOR REAL-MONEY TRADING",
     "method": "Conservative research screen only; not a profitability guarantee.",
     "slippage_assumption_per_side": 0.0005,
     "evaluations": 20,
-    "positive_evaluations": 8,
-    "positive_rate_pct": 40.0,
-    "average_oos_return_pct": -6.4146,
-    "total_oos_closed_trades": 164,
+    "positive_evaluations": 9,
+    "positive_rate_pct": 45.0,
+    "average_oos_return_pct": -4.9991,
+    "total_oos_closed_trades": 162,
     "walk_forward_folds": 60,
-    "walk_forward_positive_folds": 15,
-    "walk_forward_average_return_pct": -3.8174,
+    "walk_forward_positive_folds": 17,
+    "walk_forward_average_return_pct": -3.3043,
     "reasons": [
       "Average out-of-sample return at 0.05% adverse slippage per side is not positive.",
       "Fewer than 60% of pair/timeframe results are positive after slippage.",
@@ -35,52 +35,52 @@
       "symbol": "BTCUSDT",
       "interval": "15m",
       "candles": 999,
-      "start_time_utc": "2026-12-08T03:30:00+00:00",
-      "end_time_utc": "2026-12-18T13:14:59.999000+00:00",
+      "start_time_utc": "2026-12-08T12:30:00+00:00",
+      "end_time_utc": "2026-12-18T22:14:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -2.138799,
-          "out_of_sample_return_pct": 2.212273,
-          "out_of_sample_max_drawdown_pct": 2.570586,
-          "out_of_sample_closed_trades": 5,
-          "total_fees_quote": 45.1044304
+          "full_return_pct": -0.194559,
+          "out_of_sample_return_pct": 3.390186,
+          "out_of_sample_max_drawdown_pct": 2.563207,
+          "out_of_sample_closed_trades": 4,
+          "total_fees_quote": 43.8478484
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -4.366672,
-          "out_of_sample_return_pct": 1.701851,
-          "out_of_sample_max_drawdown_pct": 2.814159,
-          "out_of_sample_closed_trades": 5,
-          "total_fees_quote": 66.90689872
+          "full_return_pct": -2.417855,
+          "out_of_sample_return_pct": 2.925396,
+          "out_of_sample_max_drawdown_pct": 2.709435,
+          "out_of_sample_closed_trades": 4,
+          "total_fees_quote": 65.05864256
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -6.544905,
-          "out_of_sample_return_pct": 1.193724,
-          "out_of_sample_max_drawdown_pct": 3.057245,
-          "out_of_sample_closed_trades": 5,
-          "total_fees_quote": 88.22403191
+          "full_return_pct": -4.5927,
+          "out_of_sample_return_pct": 2.462463,
+          "out_of_sample_max_drawdown_pct": 2.855517,
+          "out_of_sample_closed_trades": 4,
+          "total_fees_quote": 85.80750383
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": 2.212273,
-          "out_of_sample_max_drawdown_pct": 2.570586,
-          "out_of_sample_closed_trades": 5
+          "out_of_sample_return_pct": 3.390186,
+          "out_of_sample_max_drawdown_pct": 2.563207,
+          "out_of_sample_closed_trades": 4
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": 1.702488,
-          "out_of_sample_max_drawdown_pct": 2.813867,
-          "out_of_sample_closed_trades": 5
+          "out_of_sample_return_pct": 2.925988,
+          "out_of_sample_max_drawdown_pct": 2.709265,
+          "out_of_sample_closed_trades": 4
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": 1.195244,
-          "out_of_sample_max_drawdown_pct": 3.056566,
-          "out_of_sample_closed_trades": 5
+          "out_of_sample_return_pct": 2.4639,
+          "out_of_sample_max_drawdown_pct": 2.855128,
+          "out_of_sample_closed_trades": 4
         }
       },
       "walk_forward": {
@@ -90,115 +90,115 @@
             "fold": 1,
             "history_fraction_at_test_start_pct": 50.0,
             "test_candles": 166,
-            "return_pct": -2.811189,
-            "max_drawdown_pct": 2.811189,
-            "closed_trades": 3,
+            "return_pct": -1.069974,
+            "max_drawdown_pct": 1.863791,
+            "closed_trades": 2,
             "win_rate_pct": 0.0
           },
           {
             "fold": 2,
             "history_fraction_at_test_start_pct": 66.67,
             "test_candles": 166,
-            "return_pct": -0.939955,
+            "return_pct": 0.004591,
             "max_drawdown_pct": 2.813867,
-            "closed_trades": 3,
-            "win_rate_pct": 33.3333
+            "closed_trades": 4,
+            "win_rate_pct": 50.0
           },
           {
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": 2.912626,
+            "return_pct": 3.426004,
             "max_drawdown_pct": 1.934466,
-            "closed_trades": 2,
+            "closed_trades": 1,
             "win_rate_pct": 100.0
           }
         ],
-        "average_return_pct": -0.279506,
-        "positive_folds": 1
+        "average_return_pct": 0.786874,
+        "positive_folds": 2
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-15T10:15:00+00:00",
+        "test_start_time_utc": "2026-12-15T19:15:00+00:00",
         "test_candles": 300,
-        "return_pct": 2.212273,
-        "buy_hold_return_pct": -2.15359,
-        "max_drawdown_pct": 2.570586,
-        "closed_trades": 5,
-        "win_rate_pct": 60.0,
-        "profit_factor": 1.880163,
-        "total_fees_quote": 10.06813491
+        "return_pct": 3.390186,
+        "buy_hold_return_pct": 1.03104,
+        "max_drawdown_pct": 2.563207,
+        "closed_trades": 4,
+        "win_rate_pct": 50.0,
+        "profit_factor": 1.376792,
+        "total_fees_quote": 8.9479587
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 978.61201151,
-      "return_pct": -2.138799,
-      "buy_hold_return_pct": -6.358111,
+      "final_equity": 998.05441033,
+      "return_pct": -0.194559,
+      "buy_hold_return_pct": -3.531569,
       "max_drawdown_pct": 8.221861,
-      "closed_trades": 23,
-      "win_rate_pct": 34.7826,
-      "profit_factor": 0.849358,
-      "gross_profit_quote": 120.59089086,
-      "gross_loss_quote": 141.97887935,
-      "total_fees_quote": 45.1044304,
+      "closed_trades": 22,
+      "win_rate_pct": 31.8182,
+      "profit_factor": 0.815852,
+      "gross_profit_quote": 117.9174945,
+      "gross_loss_quote": 144.53296163,
+      "total_fees_quote": 43.8478484,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -0.92991254,
-      "open_position_value": 0.0,
-      "open_position": false,
+      "average_trade_pnl_quote": -1.20979396,
+      "open_position_value": 998.05441033,
+      "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "ETHUSDT",
       "interval": "15m",
       "candles": 999,
-      "start_time_utc": "2026-12-08T03:30:00+00:00",
-      "end_time_utc": "2026-12-18T13:14:59.999000+00:00",
+      "start_time_utc": "2026-12-08T12:30:00+00:00",
+      "end_time_utc": "2026-12-18T22:14:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -9.848759,
-          "out_of_sample_return_pct": 3.093455,
-          "out_of_sample_max_drawdown_pct": 3.057689,
-          "out_of_sample_closed_trades": 9,
-          "total_fees_quote": 59.96986748
+          "full_return_pct": -6.957564,
+          "out_of_sample_return_pct": 4.712481,
+          "out_of_sample_max_drawdown_pct": 2.810011,
+          "out_of_sample_closed_trades": 10,
+          "total_fees_quote": 59.34871486
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -12.735125,
-          "out_of_sample_return_pct": 2.117491,
-          "out_of_sample_max_drawdown_pct": 3.300044,
-          "out_of_sample_closed_trades": 9,
-          "total_fees_quote": 88.55923507
+          "full_return_pct": -9.891397,
+          "out_of_sample_return_pct": 3.669277,
+          "out_of_sample_max_drawdown_pct": 2.955869,
+          "out_of_sample_closed_trades": 10,
+          "total_fees_quote": 87.65859627
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -15.530455,
-          "out_of_sample_return_pct": 1.150283,
-          "out_of_sample_max_drawdown_pct": 3.541915,
-          "out_of_sample_closed_trades": 9,
-          "total_fees_quote": 116.25655705
+          "full_return_pct": -12.734121,
+          "out_of_sample_return_pct": 2.635951,
+          "out_of_sample_max_drawdown_pct": 3.101581,
+          "out_of_sample_closed_trades": 10,
+          "total_fees_quote": 115.09580802
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": 3.093455,
-          "out_of_sample_max_drawdown_pct": 3.057689,
-          "out_of_sample_closed_trades": 9
+          "out_of_sample_return_pct": 4.712481,
+          "out_of_sample_max_drawdown_pct": 2.810011,
+          "out_of_sample_closed_trades": 10
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": 2.118717,
-          "out_of_sample_max_drawdown_pct": 3.299754,
-          "out_of_sample_closed_trades": 9
+          "out_of_sample_return_pct": 3.670575,
+          "out_of_sample_max_drawdown_pct": 2.955699,
+          "out_of_sample_closed_trades": 10
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": 1.153221,
-          "out_of_sample_max_drawdown_pct": 3.541239,
-          "out_of_sample_closed_trades": 9
+          "out_of_sample_return_pct": 2.639035,
+          "out_of_sample_max_drawdown_pct": 3.101192,
+          "out_of_sample_closed_trades": 10
         }
       },
       "walk_forward": {
@@ -208,371 +208,17 @@
             "fold": 1,
             "history_fraction_at_test_start_pct": 50.0,
             "test_candles": 166,
-            "return_pct": -6.261004,
-            "max_drawdown_pct": 6.261004,
-            "closed_trades": 6,
+            "return_pct": -4.253453,
+            "max_drawdown_pct": 4.253453,
+            "closed_trades": 4,
             "win_rate_pct": 0.0
           },
           {
             "fold": 2,
             "history_fraction_at_test_start_pct": 66.67,
             "test_candles": 166,
-            "return_pct": -2.152969,
+            "return_pct": -0.70757,
             "max_drawdown_pct": 3.299754,
-            "closed_trades": 3,
-            "win_rate_pct": 0.0
-          },
-          {
-            "fold": 3,
-            "history_fraction_at_test_start_pct": 83.33,
-            "test_candles": 167,
-            "return_pct": 4.365678,
-            "max_drawdown_pct": 2.313814,
-            "closed_trades": 6,
-            "win_rate_pct": 83.3333
-          }
-        ],
-        "average_return_pct": -1.349432,
-        "positive_folds": 1
-      },
-      "out_of_sample": {
-        "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
-        "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-15T10:15:00+00:00",
-        "test_candles": 300,
-        "return_pct": 3.093455,
-        "buy_hold_return_pct": 3.786554,
-        "max_drawdown_pct": 3.057689,
-        "closed_trades": 9,
-        "win_rate_pct": 55.5556,
-        "profit_factor": 2.370226,
-        "total_fees_quote": 19.22376363
-      },
-      "mode": "HISTORICAL BACKTEST ONLY",
-      "orders_enabled": false,
-      "initial_cash": 1000.0,
-      "final_equity": 901.5124064,
-      "return_pct": -9.848759,
-      "buy_hold_return_pct": -0.610265,
-      "max_drawdown_pct": 14.442151,
-      "closed_trades": 32,
-      "win_rate_pct": 28.125,
-      "profit_factor": 0.539454,
-      "gross_profit_quote": 106.18855897,
-      "gross_loss_quote": 196.84441573,
-      "total_fees_quote": 59.96986748,
-      "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -2.83299552,
-      "open_position_value": 901.5124064,
-      "open_position": true,
-      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
-    },
-    {
-      "symbol": "BNBUSDT",
-      "interval": "15m",
-      "candles": 999,
-      "start_time_utc": "2026-12-08T03:30:00+00:00",
-      "end_time_utc": "2026-12-18T13:14:59.999000+00:00",
-      "fee_sensitivity": {
-        "0.10%": {
-          "fee_rate_per_side": 0.001,
-          "full_return_pct": -5.637496,
-          "out_of_sample_return_pct": 1.922854,
-          "out_of_sample_max_drawdown_pct": 2.552268,
-          "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 48.65071721
-        },
-        "0.15%": {
-          "fee_rate_per_side": 0.0015,
-          "full_return_pct": -8.016256,
-          "out_of_sample_return_pct": 1.059107,
-          "out_of_sample_max_drawdown_pct": 2.747212,
-          "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 72.07855028
-        },
-        "0.20%": {
-          "fee_rate_per_side": 0.002,
-          "full_return_pct": -10.336196,
-          "out_of_sample_return_pct": 0.202251,
-          "out_of_sample_max_drawdown_pct": 2.941864,
-          "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 94.92738586
-        }
-      },
-      "slippage_sensitivity": {
-        "0.00%": {
-          "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": 1.922854,
-          "out_of_sample_max_drawdown_pct": 2.552268,
-          "out_of_sample_closed_trades": 8
-        },
-        "0.05%": {
-          "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": 1.060194,
-          "out_of_sample_max_drawdown_pct": 2.746969,
-          "out_of_sample_closed_trades": 8
-        },
-        "0.10%": {
-          "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": 0.20486,
-          "out_of_sample_max_drawdown_pct": 2.94128,
-          "out_of_sample_closed_trades": 8
-        }
-      },
-      "walk_forward": {
-        "method": "three sequential expanding-history folds; each test window starts flat; no fold trades carried forward",
-        "folds": [
-          {
-            "fold": 1,
-            "history_fraction_at_test_start_pct": 50.0,
-            "test_candles": 166,
-            "return_pct": -3.053495,
-            "max_drawdown_pct": 3.053495,
-            "closed_trades": 4,
-            "win_rate_pct": 0.0
-          },
-          {
-            "fold": 2,
-            "history_fraction_at_test_start_pct": 66.67,
-            "test_candles": 166,
-            "return_pct": 0.198246,
-            "max_drawdown_pct": 2.662822,
-            "closed_trades": 3,
-            "win_rate_pct": 33.3333
-          },
-          {
-            "fold": 3,
-            "history_fraction_at_test_start_pct": 83.33,
-            "test_candles": 167,
-            "return_pct": 0.860243,
-            "max_drawdown_pct": 2.069024,
-            "closed_trades": 5,
-            "win_rate_pct": 60.0
-          }
-        ],
-        "average_return_pct": -0.665002,
-        "positive_folds": 2
-      },
-      "out_of_sample": {
-        "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
-        "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-15T10:15:00+00:00",
-        "test_candles": 300,
-        "return_pct": 1.922854,
-        "buy_hold_return_pct": 1.181545,
-        "max_drawdown_pct": 2.552268,
-        "closed_trades": 8,
-        "win_rate_pct": 50.0,
-        "profit_factor": 1.861443,
-        "total_fees_quote": 17.32345008
-      },
-      "mode": "HISTORICAL BACKTEST ONLY",
-      "orders_enabled": false,
-      "initial_cash": 1000.0,
-      "final_equity": 943.6250353,
-      "return_pct": -5.637496,
-      "buy_hold_return_pct": -3.828156,
-      "max_drawdown_pct": 8.779112,
-      "closed_trades": 25,
-      "win_rate_pct": 28.0,
-      "profit_factor": 0.643216,
-      "gross_profit_quote": 92.43414334,
-      "gross_loss_quote": 143.70633117,
-      "total_fees_quote": 48.65071721,
-      "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -2.05088751,
-      "open_position_value": 943.6250353,
-      "open_position": true,
-      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
-    },
-    {
-      "symbol": "SOLUSDT",
-      "interval": "15m",
-      "candles": 999,
-      "start_time_utc": "2026-12-08T03:30:00+00:00",
-      "end_time_utc": "2026-12-18T13:14:59.999000+00:00",
-      "fee_sensitivity": {
-        "0.10%": {
-          "fee_rate_per_side": 0.001,
-          "full_return_pct": -7.053627,
-          "out_of_sample_return_pct": -0.148369,
-          "out_of_sample_max_drawdown_pct": 6.005605,
-          "out_of_sample_closed_trades": 11,
-          "total_fees_quote": 55.19634817
-        },
-        "0.15%": {
-          "fee_rate_per_side": 0.0015,
-          "full_return_pct": -9.71364,
-          "out_of_sample_return_pct": -1.242078,
-          "out_of_sample_max_drawdown_pct": 6.33442,
-          "out_of_sample_closed_trades": 11,
-          "total_fees_quote": 81.64435493
-        },
-        "0.20%": {
-          "fee_rate_per_side": 0.002,
-          "full_return_pct": -12.298803,
-          "out_of_sample_return_pct": -2.324345,
-          "out_of_sample_max_drawdown_pct": 6.66225,
-          "out_of_sample_closed_trades": 11,
-          "total_fees_quote": 107.35368812
-        }
-      },
-      "slippage_sensitivity": {
-        "0.00%": {
-          "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": -0.148369,
-          "out_of_sample_max_drawdown_pct": 6.005605,
-          "out_of_sample_closed_trades": 11
-        },
-        "0.05%": {
-          "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": -1.240718,
-          "out_of_sample_max_drawdown_pct": 6.334022,
-          "out_of_sample_closed_trades": 11
-        },
-        "0.10%": {
-          "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": -2.321118,
-          "out_of_sample_max_drawdown_pct": 6.661315,
-          "out_of_sample_closed_trades": 11
-        }
-      },
-      "walk_forward": {
-        "method": "three sequential expanding-history folds; each test window starts flat; no fold trades carried forward",
-        "folds": [
-          {
-            "fold": 1,
-            "history_fraction_at_test_start_pct": 50.0,
-            "test_candles": 166,
-            "return_pct": -4.838925,
-            "max_drawdown_pct": 4.838925,
-            "closed_trades": 6,
-            "win_rate_pct": 0.0
-          },
-          {
-            "fold": 2,
-            "history_fraction_at_test_start_pct": 66.67,
-            "test_candles": 166,
-            "return_pct": -5.333895,
-            "max_drawdown_pct": 6.334022,
-            "closed_trades": 4,
-            "win_rate_pct": 0.0
-          },
-          {
-            "fold": 3,
-            "history_fraction_at_test_start_pct": 83.33,
-            "test_candles": 167,
-            "return_pct": 3.668974,
-            "max_drawdown_pct": 1.939331,
-            "closed_trades": 7,
-            "win_rate_pct": 85.7143
-          }
-        ],
-        "average_return_pct": -2.167949,
-        "positive_folds": 1
-      },
-      "out_of_sample": {
-        "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
-        "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-15T10:15:00+00:00",
-        "test_candles": 300,
-        "return_pct": -0.148369,
-        "buy_hold_return_pct": -0.721891,
-        "max_drawdown_pct": 6.005605,
-        "closed_trades": 11,
-        "win_rate_pct": 54.5455,
-        "profit_factor": 0.975575,
-        "total_fees_quote": 21.63668355
-      },
-      "mode": "HISTORICAL BACKTEST ONLY",
-      "orders_enabled": false,
-      "initial_cash": 1000.0,
-      "final_equity": 929.46372671,
-      "return_pct": -7.053627,
-      "buy_hold_return_pct": -7.296933,
-      "max_drawdown_pct": 11.885559,
-      "closed_trades": 29,
-      "win_rate_pct": 34.4828,
-      "profit_factor": 0.625011,
-      "gross_profit_quote": 117.56588092,
-      "gross_loss_quote": 188.10215421,
-      "total_fees_quote": 55.19634817,
-      "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -2.43228529,
-      "open_position_value": 0.0,
-      "open_position": false,
-      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
-    },
-    {
-      "symbol": "XRPUSDT",
-      "interval": "15m",
-      "candles": 999,
-      "start_time_utc": "2026-12-08T03:30:00+00:00",
-      "end_time_utc": "2026-12-18T13:14:59.999000+00:00",
-      "fee_sensitivity": {
-        "0.10%": {
-          "fee_rate_per_side": 0.001,
-          "full_return_pct": -6.392233,
-          "out_of_sample_return_pct": 2.042322,
-          "out_of_sample_max_drawdown_pct": 4.03402,
-          "out_of_sample_closed_trades": 12,
-          "total_fees_quote": 56.91340115
-        },
-        "0.15%": {
-          "fee_rate_per_side": 0.0015,
-          "full_return_pct": -9.162172,
-          "out_of_sample_return_pct": 0.823618,
-          "out_of_sample_max_drawdown_pct": 4.417596,
-          "out_of_sample_closed_trades": 12,
-          "total_fees_quote": 84.13711941
-        },
-        "0.20%": {
-          "fee_rate_per_side": 0.002,
-          "full_return_pct": -11.851471,
-          "out_of_sample_return_pct": -0.381131,
-          "out_of_sample_max_drawdown_pct": 4.79983,
-          "out_of_sample_closed_trades": 12,
-          "total_fees_quote": 110.57019824
-        }
-      },
-      "slippage_sensitivity": {
-        "0.00%": {
-          "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": 2.042322,
-          "out_of_sample_max_drawdown_pct": 4.03402,
-          "out_of_sample_closed_trades": 12
-        },
-        "0.05%": {
-          "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": 0.825132,
-          "out_of_sample_max_drawdown_pct": 4.417117,
-          "out_of_sample_closed_trades": 12
-        },
-        "0.10%": {
-          "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": -0.37754,
-          "out_of_sample_max_drawdown_pct": 4.798686,
-          "out_of_sample_closed_trades": 12
-        }
-      },
-      "walk_forward": {
-        "method": "three sequential expanding-history folds; each test window starts flat; no fold trades carried forward",
-        "folds": [
-          {
-            "fold": 1,
-            "history_fraction_at_test_start_pct": 50.0,
-            "test_candles": 166,
-            "return_pct": -4.240955,
-            "max_drawdown_pct": 4.240955,
-            "closed_trades": 5,
-            "win_rate_pct": 0.0
-          },
-          {
-            "fold": 2,
-            "history_fraction_at_test_start_pct": 66.67,
-            "test_candles": 166,
-            "return_pct": -2.258804,
-            "max_drawdown_pct": 3.984078,
             "closed_trades": 4,
             "win_rate_pct": 25.0
           },
@@ -580,96 +226,450 @@
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": 3.155205,
-            "max_drawdown_pct": 3.130376,
-            "closed_trades": 8,
-            "win_rate_pct": 75.0
+            "return_pct": 4.757692,
+            "max_drawdown_pct": 2.903144,
+            "closed_trades": 7,
+            "win_rate_pct": 71.4286
           }
         ],
-        "average_return_pct": -1.114851,
+        "average_return_pct": -0.067777,
         "positive_folds": 1
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-15T10:15:00+00:00",
+        "test_start_time_utc": "2026-12-15T19:15:00+00:00",
         "test_candles": 300,
-        "return_pct": 2.042322,
-        "buy_hold_return_pct": 1.47929,
-        "max_drawdown_pct": 4.03402,
-        "closed_trades": 12,
-        "win_rate_pct": 58.3333,
-        "profit_factor": 1.312809,
-        "total_fees_quote": 24.28185433
+        "return_pct": 4.712481,
+        "buy_hold_return_pct": 8.487074,
+        "max_drawdown_pct": 2.810011,
+        "closed_trades": 10,
+        "win_rate_pct": 60.0,
+        "profit_factor": 2.050498,
+        "total_fees_quote": 20.23756102
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 936.07766713,
-      "return_pct": -6.392233,
-      "buy_hold_return_pct": -4.238579,
-      "max_drawdown_pct": 11.310314,
-      "closed_trades": 30,
-      "win_rate_pct": 36.6667,
-      "profit_factor": 0.681385,
-      "gross_profit_quote": 136.7034213,
-      "gross_loss_quote": 200.62575418,
-      "total_fees_quote": 56.91340115,
+      "final_equity": 930.42436308,
+      "return_pct": -6.957564,
+      "buy_hold_return_pct": 5.294584,
+      "max_drawdown_pct": 14.184782,
+      "closed_trades": 32,
+      "win_rate_pct": 31.25,
+      "profit_factor": 0.648057,
+      "gross_profit_quote": 128.11423103,
+      "gross_loss_quote": 197.68986796,
+      "total_fees_quote": 59.34871486,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -2.13074443,
+      "average_trade_pnl_quote": -2.17423865,
       "open_position_value": 0.0,
       "open_position": false,
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
+    },
+    {
+      "symbol": "BNBUSDT",
+      "interval": "15m",
+      "candles": 999,
+      "start_time_utc": "2026-12-08T12:30:00+00:00",
+      "end_time_utc": "2026-12-18T22:14:59.999000+00:00",
+      "fee_sensitivity": {
+        "0.10%": {
+          "fee_rate_per_side": 0.001,
+          "full_return_pct": -5.236164,
+          "out_of_sample_return_pct": 0.74126,
+          "out_of_sample_max_drawdown_pct": 2.613628,
+          "out_of_sample_closed_trades": 8,
+          "total_fees_quote": 52.06292406
+        },
+        "0.15%": {
+          "fee_rate_per_side": 0.0015,
+          "full_return_pct": -7.809836,
+          "out_of_sample_return_pct": -0.112474,
+          "out_of_sample_max_drawdown_pct": 2.808449,
+          "out_of_sample_closed_trades": 8,
+          "total_fees_quote": 77.05895308
+        },
+        "0.20%": {
+          "fee_rate_per_side": 0.002,
+          "full_return_pct": -10.314847,
+          "out_of_sample_return_pct": -0.959396,
+          "out_of_sample_max_drawdown_pct": 3.345188,
+          "out_of_sample_closed_trades": 8,
+          "total_fees_quote": 101.38881014
+        }
+      },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 0.74126,
+          "out_of_sample_max_drawdown_pct": 2.613628,
+          "out_of_sample_closed_trades": 8
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": -0.111399,
+          "out_of_sample_max_drawdown_pct": 2.808206,
+          "out_of_sample_closed_trades": 8
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": -0.956817,
+          "out_of_sample_max_drawdown_pct": 3.342865,
+          "out_of_sample_closed_trades": 8
+        }
+      },
+      "walk_forward": {
+        "method": "three sequential expanding-history folds; each test window starts flat; no fold trades carried forward",
+        "folds": [
+          {
+            "fold": 1,
+            "history_fraction_at_test_start_pct": 50.0,
+            "test_candles": 166,
+            "return_pct": -2.334091,
+            "max_drawdown_pct": 2.334091,
+            "closed_trades": 3,
+            "win_rate_pct": 0.0
+          },
+          {
+            "fold": 2,
+            "history_fraction_at_test_start_pct": 66.67,
+            "test_candles": 166,
+            "return_pct": 1.545527,
+            "max_drawdown_pct": 2.746969,
+            "closed_trades": 4,
+            "win_rate_pct": 50.0
+          },
+          {
+            "fold": 3,
+            "history_fraction_at_test_start_pct": 83.33,
+            "test_candles": 167,
+            "return_pct": 0.525232,
+            "max_drawdown_pct": 2.808206,
+            "closed_trades": 5,
+            "win_rate_pct": 40.0
+          }
+        ],
+        "average_return_pct": -0.087777,
+        "positive_folds": 2
+      },
+      "out_of_sample": {
+        "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
+        "train_fraction_pct": 70,
+        "test_start_time_utc": "2026-12-15T19:15:00+00:00",
+        "test_candles": 300,
+        "return_pct": 0.74126,
+        "buy_hold_return_pct": 1.849309,
+        "max_drawdown_pct": 2.613628,
+        "closed_trades": 8,
+        "win_rate_pct": 37.5,
+        "profit_factor": 0.837141,
+        "total_fees_quote": 16.92129507
+      },
+      "mode": "HISTORICAL BACKTEST ONLY",
+      "orders_enabled": false,
+      "initial_cash": 1000.0,
+      "final_equity": 947.63836126,
+      "return_pct": -5.236164,
+      "buy_hold_return_pct": -0.454108,
+      "max_drawdown_pct": 8.779112,
+      "closed_trades": 27,
+      "win_rate_pct": 25.9259,
+      "profit_factor": 0.580693,
+      "gross_profit_quote": 91.57098057,
+      "gross_loss_quote": 157.69245919,
+      "total_fees_quote": 52.06292406,
+      "slippage_rate_per_side": 0.0,
+      "average_trade_pnl_quote": -2.44894365,
+      "open_position_value": 947.63836126,
+      "open_position": true,
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "15m",
+      "candles": 999,
+      "start_time_utc": "2026-12-08T12:30:00+00:00",
+      "end_time_utc": "2026-12-18T22:14:59.999000+00:00",
+      "fee_sensitivity": {
+        "0.10%": {
+          "fee_rate_per_side": 0.001,
+          "full_return_pct": -2.39731,
+          "out_of_sample_return_pct": 6.969335,
+          "out_of_sample_max_drawdown_pct": 3.294721,
+          "out_of_sample_closed_trades": 12,
+          "total_fees_quote": 55.89873963
+        },
+        "0.15%": {
+          "fee_rate_per_side": 0.0015,
+          "full_return_pct": -5.238034,
+          "out_of_sample_return_pct": 5.638888,
+          "out_of_sample_max_drawdown_pct": 3.536484,
+          "out_of_sample_closed_trades": 12,
+          "total_fees_quote": 82.65854391
+        },
+        "0.20%": {
+          "fee_rate_per_side": 0.002,
+          "full_return_pct": -7.997439,
+          "out_of_sample_return_pct": 4.324334,
+          "out_of_sample_max_drawdown_pct": 3.777763,
+          "out_of_sample_closed_trades": 12,
+          "total_fees_quote": 108.65501778
+        }
+      },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 6.969335,
+          "out_of_sample_max_drawdown_pct": 3.294721,
+          "out_of_sample_closed_trades": 12
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 5.640553,
+          "out_of_sample_max_drawdown_pct": 3.536194,
+          "out_of_sample_closed_trades": 12
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": 4.328304,
+          "out_of_sample_max_drawdown_pct": 3.777089,
+          "out_of_sample_closed_trades": 12
+        }
+      },
+      "walk_forward": {
+        "method": "three sequential expanding-history folds; each test window starts flat; no fold trades carried forward",
+        "folds": [
+          {
+            "fold": 1,
+            "history_fraction_at_test_start_pct": 50.0,
+            "test_candles": 166,
+            "return_pct": -3.560781,
+            "max_drawdown_pct": 4.188365,
+            "closed_trades": 4,
+            "win_rate_pct": 0.0
+          },
+          {
+            "fold": 2,
+            "history_fraction_at_test_start_pct": 66.67,
+            "test_candles": 166,
+            "return_pct": -3.136093,
+            "max_drawdown_pct": 6.334022,
+            "closed_trades": 6,
+            "win_rate_pct": 33.3333
+          },
+          {
+            "fold": 3,
+            "history_fraction_at_test_start_pct": 83.33,
+            "test_candles": 167,
+            "return_pct": 6.28871,
+            "max_drawdown_pct": 2.051108,
+            "closed_trades": 7,
+            "win_rate_pct": 85.7143
+          }
+        ],
+        "average_return_pct": -0.136055,
+        "positive_folds": 1
+      },
+      "out_of_sample": {
+        "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
+        "train_fraction_pct": 70,
+        "test_start_time_utc": "2026-12-15T19:15:00+00:00",
+        "test_candles": 300,
+        "return_pct": 6.969335,
+        "buy_hold_return_pct": 3.91351,
+        "max_drawdown_pct": 3.294721,
+        "closed_trades": 12,
+        "win_rate_pct": 66.6667,
+        "profit_factor": 2.401895,
+        "total_fees_quote": 25.22036092
+      },
+      "mode": "HISTORICAL BACKTEST ONLY",
+      "orders_enabled": false,
+      "initial_cash": 1000.0,
+      "final_equity": 976.02689702,
+      "return_pct": -2.39731,
+      "buy_hold_return_pct": -2.953939,
+      "max_drawdown_pct": 11.885559,
+      "closed_trades": 29,
+      "win_rate_pct": 41.3793,
+      "profit_factor": 0.836622,
+      "gross_profit_quote": 159.05532408,
+      "gross_loss_quote": 190.11611574,
+      "total_fees_quote": 55.89873963,
+      "slippage_rate_per_side": 0.0,
+      "average_trade_pnl_quote": -1.07106178,
+      "open_position_value": 976.02689702,
+      "open_position": true,
+      "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
+    },
+    {
+      "symbol": "XRPUSDT",
+      "interval": "15m",
+      "candles": 999,
+      "start_time_utc": "2026-12-08T12:30:00+00:00",
+      "end_time_utc": "2026-12-18T22:14:59.999000+00:00",
+      "fee_sensitivity": {
+        "0.10%": {
+          "fee_rate_per_side": 0.001,
+          "full_return_pct": -2.089703,
+          "out_of_sample_return_pct": 4.093645,
+          "out_of_sample_max_drawdown_pct": 3.455514,
+          "out_of_sample_closed_trades": 10,
+          "total_fees_quote": 55.4820223
+        },
+        "0.15%": {
+          "fee_rate_per_side": 0.0015,
+          "full_return_pct": -4.844152,
+          "out_of_sample_return_pct": 3.005026,
+          "out_of_sample_max_drawdown_pct": 3.745075,
+          "out_of_sample_closed_trades": 10,
+          "total_fees_quote": 82.07985727
+        },
+        "0.20%": {
+          "fee_rate_per_side": 0.002,
+          "full_return_pct": -7.522433,
+          "out_of_sample_return_pct": 1.927255,
+          "out_of_sample_max_drawdown_pct": 4.033911,
+          "out_of_sample_closed_trades": 10,
+          "total_fees_quote": 107.94318712
+        }
+      },
+      "slippage_sensitivity": {
+        "0.00%": {
+          "slippage_rate_per_side": 0.0,
+          "out_of_sample_return_pct": 4.093645,
+          "out_of_sample_max_drawdown_pct": 3.455514,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.05%": {
+          "slippage_rate_per_side": 0.0005,
+          "out_of_sample_return_pct": 3.006392,
+          "out_of_sample_max_drawdown_pct": 3.744713,
+          "out_of_sample_closed_trades": 10
+        },
+        "0.10%": {
+          "slippage_rate_per_side": 0.001,
+          "out_of_sample_return_pct": 1.930521,
+          "out_of_sample_max_drawdown_pct": 4.033046,
+          "out_of_sample_closed_trades": 10
+        }
+      },
+      "walk_forward": {
+        "method": "three sequential expanding-history folds; each test window starts flat; no fold trades carried forward",
+        "folds": [
+          {
+            "fold": 1,
+            "history_fraction_at_test_start_pct": 50.0,
+            "test_candles": 166,
+            "return_pct": -3.084391,
+            "max_drawdown_pct": 3.990815,
+            "closed_trades": 4,
+            "win_rate_pct": 0.0
+          },
+          {
+            "fold": 2,
+            "history_fraction_at_test_start_pct": 66.67,
+            "test_candles": 166,
+            "return_pct": -0.722379,
+            "max_drawdown_pct": 4.417117,
+            "closed_trades": 5,
+            "win_rate_pct": 40.0
+          },
+          {
+            "fold": 3,
+            "history_fraction_at_test_start_pct": 83.33,
+            "test_candles": 167,
+            "return_pct": 2.593184,
+            "max_drawdown_pct": 3.744713,
+            "closed_trades": 7,
+            "win_rate_pct": 71.4286
+          }
+        ],
+        "average_return_pct": -0.404529,
+        "positive_folds": 1
+      },
+      "out_of_sample": {
+        "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
+        "train_fraction_pct": 70,
+        "test_start_time_utc": "2026-12-15T19:15:00+00:00",
+        "test_candles": 300,
+        "return_pct": 4.093645,
+        "buy_hold_return_pct": 3.054449,
+        "max_drawdown_pct": 3.455514,
+        "closed_trades": 10,
+        "win_rate_pct": 60.0,
+        "profit_factor": 1.550957,
+        "total_fees_quote": 21.34442532
+      },
+      "mode": "HISTORICAL BACKTEST ONLY",
+      "orders_enabled": false,
+      "initial_cash": 1000.0,
+      "final_equity": 979.10297313,
+      "return_pct": -2.089703,
+      "buy_hold_return_pct": -2.951476,
+      "max_drawdown_pct": 11.310314,
+      "closed_trades": 28,
+      "win_rate_pct": 39.2857,
+      "profit_factor": 0.794204,
+      "gross_profit_quote": 140.71366496,
+      "gross_loss_quote": 177.17582529,
+      "total_fees_quote": 55.4820223,
+      "slippage_rate_per_side": 0.0,
+      "average_trade_pnl_quote": -1.30222001,
+      "open_position_value": 979.10297313,
+      "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BTCUSDT",
       "interval": "1h",
       "candles": 999,
-      "start_time_utc": "2026-11-06T22:00:00+00:00",
-      "end_time_utc": "2026-12-18T12:59:59.999000+00:00",
+      "start_time_utc": "2026-11-07T07:00:00+00:00",
+      "end_time_utc": "2026-12-18T21:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -11.188257,
-          "out_of_sample_return_pct": 4.199744,
-          "out_of_sample_max_drawdown_pct": 5.675221,
+          "full_return_pct": -10.106977,
+          "out_of_sample_return_pct": 4.923055,
+          "out_of_sample_max_drawdown_pct": 5.675733,
           "out_of_sample_closed_trades": 6,
-          "total_fees_quote": 42.37166791
+          "total_fees_quote": 41.47789855
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -13.210114,
-          "out_of_sample_return_pct": 3.57564,
-          "out_of_sample_max_drawdown_pct": 5.943787,
+          "full_return_pct": -12.109461,
+          "out_of_sample_return_pct": 4.242419,
+          "out_of_sample_max_drawdown_pct": 6.052746,
           "out_of_sample_closed_trades": 6,
-          "total_fees_quote": 62.86153068
+          "total_fees_quote": 61.54912138
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -15.18692,
-          "out_of_sample_return_pct": 2.954964,
-          "out_of_sample_max_drawdown_pct": 6.272983,
+          "full_return_pct": -14.068306,
+          "out_of_sample_return_pct": 3.565861,
+          "out_of_sample_max_drawdown_pct": 6.428441,
           "out_of_sample_closed_trades": 6,
-          "total_fees_quote": 82.90084542
+          "total_fees_quote": 81.18780415
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": 4.199744,
-          "out_of_sample_max_drawdown_pct": 5.675221,
+          "out_of_sample_return_pct": 4.923055,
+          "out_of_sample_max_drawdown_pct": 5.675733,
           "out_of_sample_closed_trades": 6
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": 3.576418,
-          "out_of_sample_max_drawdown_pct": 5.943387,
+          "out_of_sample_return_pct": 4.24328,
+          "out_of_sample_max_drawdown_pct": 6.052276,
           "out_of_sample_closed_trades": 6
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": 2.95682,
-          "out_of_sample_max_drawdown_pct": 6.272045,
+          "out_of_sample_return_pct": 3.567935,
+          "out_of_sample_max_drawdown_pct": 6.427317,
           "out_of_sample_closed_trades": 6
         }
       },
@@ -698,95 +698,95 @@
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": -2.374615,
-            "max_drawdown_pct": 4.605332,
+            "return_pct": -1.746067,
+            "max_drawdown_pct": 4.715771,
             "closed_trades": 3,
             "win_rate_pct": 33.3333
           }
         ],
-        "average_return_pct": 0.35748,
+        "average_return_pct": 0.566996,
         "positive_folds": 1
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-06T01:00:00+00:00",
+        "test_start_time_utc": "2026-12-06T10:00:00+00:00",
         "test_candles": 300,
-        "return_pct": 4.199744,
-        "buy_hold_return_pct": 2.782798,
-        "max_drawdown_pct": 5.675221,
+        "return_pct": 4.923055,
+        "buy_hold_return_pct": 3.14615,
+        "max_drawdown_pct": 5.675733,
         "closed_trades": 6,
         "win_rate_pct": 50.0,
         "profit_factor": 1.779193,
-        "total_fees_quote": 12.66690421
+        "total_fees_quote": 13.70890166
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 888.11743082,
-      "return_pct": -11.188257,
-      "buy_hold_return_pct": -41.56106,
-      "max_drawdown_pct": 14.826693,
-      "closed_trades": 23,
-      "win_rate_pct": 21.7391,
-      "profit_factor": 0.554876,
-      "gross_profit_quote": 139.46866845,
-      "gross_loss_quote": 251.35123764,
-      "total_fees_quote": 42.37166791,
+      "final_equity": 898.93023128,
+      "return_pct": -10.106977,
+      "buy_hold_return_pct": -39.59269,
+      "max_drawdown_pct": 14.431565,
+      "closed_trades": 22,
+      "win_rate_pct": 22.7273,
+      "profit_factor": 0.566529,
+      "gross_profit_quote": 140.19353035,
+      "gross_loss_quote": 247.46027801,
+      "total_fees_quote": 41.47789855,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -4.86445953,
-      "open_position_value": 0.0,
-      "open_position": false,
+      "average_trade_pnl_quote": -4.87576126,
+      "open_position_value": 898.93023128,
+      "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "ETHUSDT",
       "interval": "1h",
       "candles": 999,
-      "start_time_utc": "2026-11-06T22:00:00+00:00",
-      "end_time_utc": "2026-12-18T12:59:59.999000+00:00",
+      "start_time_utc": "2026-11-07T07:00:00+00:00",
+      "end_time_utc": "2026-12-18T21:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -16.700743,
-          "out_of_sample_return_pct": 2.256561,
+          "full_return_pct": -12.132353,
+          "out_of_sample_return_pct": 5.494794,
           "out_of_sample_max_drawdown_pct": 7.313651,
           "out_of_sample_closed_trades": 10,
-          "total_fees_quote": 53.48148906
+          "total_fees_quote": 50.85078729
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -19.165643,
-          "out_of_sample_return_pct": 1.237825,
+          "full_return_pct": -14.604278,
+          "out_of_sample_return_pct": 4.391522,
           "out_of_sample_max_drawdown_pct": 7.776503,
           "out_of_sample_closed_trades": 10,
-          "total_fees_quote": 79.08187806
+          "total_fees_quote": 75.24189078
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -21.558785,
-          "out_of_sample_return_pct": 0.228734,
+          "full_return_pct": -17.007849,
+          "out_of_sample_return_pct": 3.299244,
           "out_of_sample_max_drawdown_pct": 8.281518,
           "out_of_sample_closed_trades": 10,
-          "total_fees_quote": 103.95085688
+          "total_fees_quote": 98.96831837
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": 2.256561,
+          "out_of_sample_return_pct": 5.494794,
           "out_of_sample_max_drawdown_pct": 7.313651,
           "out_of_sample_closed_trades": 10
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": 1.239092,
+          "out_of_sample_return_pct": 4.392907,
           "out_of_sample_max_drawdown_pct": 7.775926,
           "out_of_sample_closed_trades": 10
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": 0.231745,
+          "out_of_sample_return_pct": 3.302554,
           "out_of_sample_max_drawdown_pct": 8.279864,
           "out_of_sample_closed_trades": 10
         }
@@ -816,96 +816,96 @@
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": -3.581453,
+            "return_pct": 0.630597,
             "max_drawdown_pct": 6.086387,
             "closed_trades": 5,
             "win_rate_pct": 20.0
           }
         ],
-        "average_return_pct": -1.351567,
-        "positive_folds": 1
+        "average_return_pct": 0.05245,
+        "positive_folds": 2
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-06T01:00:00+00:00",
+        "test_start_time_utc": "2026-12-06T10:00:00+00:00",
         "test_candles": 300,
-        "return_pct": 2.256561,
-        "buy_hold_return_pct": 7.323052,
+        "return_pct": 5.494794,
+        "buy_hold_return_pct": 8.520807,
         "max_drawdown_pct": 7.313651,
         "closed_trades": 10,
         "win_rate_pct": 30.0,
-        "profit_factor": 1.163735,
-        "total_fees_quote": 21.04631868
+        "profit_factor": 1.075544,
+        "total_fees_quote": 21.81588233
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 832.99257226,
-      "return_pct": -16.700743,
-      "buy_hold_return_pct": -36.05355,
-      "max_drawdown_pct": 18.538961,
-      "closed_trades": 30,
-      "win_rate_pct": 16.6667,
-      "profit_factor": 0.566889,
-      "gross_profit_quote": 218.5918389,
-      "gross_loss_quote": 385.59926664,
-      "total_fees_quote": 53.48148906,
+      "final_equity": 878.67647197,
+      "return_pct": -12.132353,
+      "buy_hold_return_pct": -32.095534,
+      "max_drawdown_pct": 17.709205,
+      "closed_trades": 28,
+      "win_rate_pct": 17.8571,
+      "profit_factor": 0.582111,
+      "gross_profit_quote": 220.81839801,
+      "gross_loss_quote": 379.34102961,
+      "total_fees_quote": 50.85078729,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -5.56691426,
-      "open_position_value": 0.0,
-      "open_position": false,
+      "average_trade_pnl_quote": -5.66152256,
+      "open_position_value": 878.67647197,
+      "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BNBUSDT",
       "interval": "1h",
       "candles": 999,
-      "start_time_utc": "2026-11-06T22:00:00+00:00",
-      "end_time_utc": "2026-12-18T12:59:59.999000+00:00",
+      "start_time_utc": "2026-11-07T07:00:00+00:00",
+      "end_time_utc": "2026-12-18T21:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -10.208624,
-          "out_of_sample_return_pct": 0.573049,
+          "full_return_pct": -9.514446,
+          "out_of_sample_return_pct": 0.771761,
           "out_of_sample_max_drawdown_pct": 5.617156,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 44.33762604
+          "total_fees_quote": 47.15899922
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -12.340596,
-          "out_of_sample_return_pct": -0.129379,
+          "full_return_pct": -11.795472,
+          "out_of_sample_return_pct": 0.017861,
           "out_of_sample_max_drawdown_pct": 6.135483,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 65.74064695
+          "total_fees_quote": 69.87448929
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -14.422977,
-          "out_of_sample_return_pct": -0.82725,
-          "out_of_sample_max_drawdown_pct": 6.673809,
+          "full_return_pct": -14.020096,
+          "out_of_sample_return_pct": -0.730772,
+          "out_of_sample_max_drawdown_pct": 6.681502,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 86.64862032
+          "total_fees_quote": 92.0325506
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": 0.573049,
+          "out_of_sample_return_pct": 0.771761,
           "out_of_sample_max_drawdown_pct": 5.617156,
           "out_of_sample_closed_trades": 7
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": -0.128504,
+          "out_of_sample_return_pct": 0.018812,
           "out_of_sample_max_drawdown_pct": 6.134849,
           "out_of_sample_closed_trades": 7
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": -0.825164,
-          "out_of_sample_max_drawdown_pct": 6.672127,
+          "out_of_sample_return_pct": -0.728486,
+          "out_of_sample_max_drawdown_pct": 6.679539,
           "out_of_sample_closed_trades": 7
         }
       },
@@ -925,7 +925,7 @@
             "fold": 2,
             "history_fraction_at_test_start_pct": 66.67,
             "test_candles": 166,
-            "return_pct": 1.867672,
+            "return_pct": 1.880117,
             "max_drawdown_pct": 4.775557,
             "closed_trades": 3,
             "win_rate_pct": 66.6667
@@ -934,96 +934,96 @@
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": -1.959578,
+            "return_pct": -1.227294,
             "max_drawdown_pct": 4.901347,
             "closed_trades": 4,
             "win_rate_pct": 50.0
           }
         ],
-        "average_return_pct": -0.063558,
+        "average_return_pct": 0.184685,
         "positive_folds": 1
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-06T01:00:00+00:00",
+        "test_start_time_utc": "2026-12-06T10:00:00+00:00",
         "test_candles": 300,
-        "return_pct": 0.573049,
-        "buy_hold_return_pct": 1.296634,
+        "return_pct": 0.771761,
+        "buy_hold_return_pct": 0.731278,
         "max_drawdown_pct": 5.617156,
         "closed_trades": 7,
         "win_rate_pct": 57.1429,
-        "profit_factor": 1.099101,
-        "total_fees_quote": 14.28878609
+        "profit_factor": 0.96695,
+        "total_fees_quote": 15.18611235
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 897.91375703,
-      "return_pct": -10.208624,
-      "buy_hold_return_pct": -37.60722,
-      "max_drawdown_pct": 11.964984,
-      "closed_trades": 24,
-      "win_rate_pct": 29.1667,
-      "profit_factor": 0.55279,
-      "gross_profit_quote": 126.18740621,
-      "gross_loss_quote": 228.27364917,
-      "total_fees_quote": 44.33762604,
+      "final_equity": 904.85553893,
+      "return_pct": -9.514446,
+      "buy_hold_return_pct": -35.872751,
+      "max_drawdown_pct": 11.928427,
+      "closed_trades": 25,
+      "win_rate_pct": 32.0,
+      "profit_factor": 0.553856,
+      "gross_profit_quote": 128.8323596,
+      "gross_loss_quote": 232.60966145,
+      "total_fees_quote": 47.15899922,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -4.25359346,
-      "open_position_value": 0.0,
-      "open_position": false,
+      "average_trade_pnl_quote": -4.15109207,
+      "open_position_value": 904.85553893,
+      "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "SOLUSDT",
       "interval": "1h",
       "candles": 999,
-      "start_time_utc": "2026-11-06T22:00:00+00:00",
-      "end_time_utc": "2026-12-18T12:59:59.999000+00:00",
+      "start_time_utc": "2026-11-07T07:00:00+00:00",
+      "end_time_utc": "2026-12-18T21:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -10.945426,
-          "out_of_sample_return_pct": -3.537172,
-          "out_of_sample_max_drawdown_pct": 9.114246,
+          "full_return_pct": -8.58652,
+          "out_of_sample_return_pct": -2.749139,
+          "out_of_sample_max_drawdown_pct": 9.268436,
           "out_of_sample_closed_trades": 12,
-          "total_fees_quote": 50.71191975
+          "total_fees_quote": 48.22342749
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -13.320659,
-          "out_of_sample_return_pct": -4.68924,
-          "out_of_sample_max_drawdown_pct": 10.154738,
+          "full_return_pct": -10.890938,
+          "out_of_sample_return_pct": -3.958711,
+          "out_of_sample_max_drawdown_pct": 10.352055,
           "out_of_sample_closed_trades": 12,
-          "total_fees_quote": 75.0806642
+          "total_fees_quote": 71.44677595
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -15.633682,
-          "out_of_sample_return_pct": -5.828115,
-          "out_of_sample_max_drawdown_pct": 11.183831,
+          "full_return_pct": -13.138375,
+          "out_of_sample_return_pct": -5.153834,
+          "out_of_sample_max_drawdown_pct": 11.423265,
           "out_of_sample_closed_trades": 12,
-          "total_fees_quote": 98.81373796
+          "total_fees_quote": 94.09694948
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": -3.537172,
-          "out_of_sample_max_drawdown_pct": 9.114246,
+          "out_of_sample_return_pct": -2.749139,
+          "out_of_sample_max_drawdown_pct": 9.268436,
           "out_of_sample_closed_trades": 12
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": -4.687809,
-          "out_of_sample_max_drawdown_pct": 10.153456,
+          "out_of_sample_return_pct": -3.957197,
+          "out_of_sample_max_drawdown_pct": 10.350708,
           "out_of_sample_closed_trades": 12
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": -5.82472,
-          "out_of_sample_max_drawdown_pct": 11.180807,
+          "out_of_sample_return_pct": -5.150225,
+          "out_of_sample_max_drawdown_pct": 11.420072,
           "out_of_sample_closed_trades": 12
         }
       },
@@ -1052,95 +1052,95 @@
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": -4.686562,
-            "max_drawdown_pct": 4.797625,
+            "return_pct": -3.435992,
+            "max_drawdown_pct": 5.006636,
             "closed_trades": 7,
             "win_rate_pct": 28.5714
           }
         ],
-        "average_return_pct": -2.765799,
+        "average_return_pct": -2.348942,
         "positive_folds": 0
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-06T01:00:00+00:00",
+        "test_start_time_utc": "2026-12-06T10:00:00+00:00",
         "test_candles": 300,
-        "return_pct": -3.537172,
-        "buy_hold_return_pct": -3.732775,
-        "max_drawdown_pct": 9.114246,
+        "return_pct": -2.749139,
+        "buy_hold_return_pct": -2.052835,
+        "max_drawdown_pct": 9.268436,
         "closed_trades": 12,
         "win_rate_pct": 33.3333,
-        "profit_factor": 0.726303,
-        "total_fees_quote": 23.91020901
+        "profit_factor": 0.684414,
+        "total_fees_quote": 24.74628356
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 890.54573542,
-      "return_pct": -10.945426,
-      "buy_hold_return_pct": -38.766227,
-      "max_drawdown_pct": 10.945426,
-      "closed_trades": 27,
-      "win_rate_pct": 25.9259,
-      "profit_factor": 0.646927,
-      "gross_profit_quote": 200.55006276,
-      "gross_loss_quote": 310.00432736,
-      "total_fees_quote": 50.71191975,
+      "final_equity": 914.13480098,
+      "return_pct": -8.58652,
+      "buy_hold_return_pct": -35.529959,
+      "max_drawdown_pct": 10.680847,
+      "closed_trades": 25,
+      "win_rate_pct": 28.0,
+      "profit_factor": 0.674174,
+      "gross_profit_quote": 203.09469486,
+      "gross_loss_quote": 301.24948028,
+      "total_fees_quote": 48.22342749,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -4.05386165,
-      "open_position_value": 0.0,
-      "open_position": false,
+      "average_trade_pnl_quote": -3.92619142,
+      "open_position_value": 914.13480098,
+      "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "XRPUSDT",
       "interval": "1h",
       "candles": 999,
-      "start_time_utc": "2026-11-06T22:00:00+00:00",
-      "end_time_utc": "2026-12-18T12:59:59.999000+00:00",
+      "start_time_utc": "2026-11-07T07:00:00+00:00",
+      "end_time_utc": "2026-12-18T21:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -5.865836,
-          "out_of_sample_return_pct": 5.884976,
+          "full_return_pct": -4.522463,
+          "out_of_sample_return_pct": 7.396043,
           "out_of_sample_max_drawdown_pct": 4.956263,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 48.72860459
+          "total_fees_quote": 49.66994623
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -8.284766,
-          "out_of_sample_return_pct": 5.040224,
+          "full_return_pct": -7.022471,
+          "out_of_sample_return_pct": 6.485913,
           "out_of_sample_max_drawdown_pct": 5.173975,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 72.17418078
+          "total_fees_quote": 73.54990929
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -10.642702,
-          "out_of_sample_return_pct": 4.201793,
+          "full_return_pct": -9.458222,
+          "out_of_sample_return_pct": 5.583045,
           "out_of_sample_max_drawdown_pct": 5.458524,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 95.0275371
+          "total_fees_quote": 96.81468306
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": 5.884976,
+          "out_of_sample_return_pct": 7.396043,
           "out_of_sample_max_drawdown_pct": 4.956263,
           "out_of_sample_closed_trades": 8
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": 5.041275,
+          "out_of_sample_return_pct": 6.487059,
           "out_of_sample_max_drawdown_pct": 5.173619,
           "out_of_sample_closed_trades": 8
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": 4.204297,
+          "out_of_sample_return_pct": 5.585794,
           "out_of_sample_max_drawdown_pct": 5.457672,
           "out_of_sample_closed_trades": 8
         }
@@ -1170,96 +1170,96 @@
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": 1.885509,
+            "return_pct": 3.287857,
             "max_drawdown_pct": 3.205213,
             "closed_trades": 5,
             "win_rate_pct": 80.0
           }
         ],
-        "average_return_pct": 1.134832,
+        "average_return_pct": 1.602282,
         "positive_folds": 2
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-12-06T01:00:00+00:00",
+        "test_start_time_utc": "2026-12-06T10:00:00+00:00",
         "test_candles": 300,
-        "return_pct": 5.884976,
-        "buy_hold_return_pct": 2.852486,
+        "return_pct": 7.396043,
+        "buy_hold_return_pct": 4.001606,
         "max_drawdown_pct": 4.956263,
         "closed_trades": 8,
         "win_rate_pct": 62.5,
         "profit_factor": 2.291734,
-        "total_fees_quote": 16.85778045
+        "total_fees_quote": 17.91663021
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 941.34163554,
-      "return_pct": -5.865836,
-      "buy_hold_return_pct": -35.776081,
+      "final_equity": 954.77537026,
+      "return_pct": -4.522463,
+      "buy_hold_return_pct": -33.942537,
       "max_drawdown_pct": 11.475958,
       "closed_trades": 26,
       "win_rate_pct": 34.6154,
       "profit_factor": 0.784251,
       "gross_profit_quote": 213.22458051,
       "gross_loss_quote": 271.88294494,
-      "total_fees_quote": 48.72860459,
+      "total_fees_quote": 49.66994623,
       "slippage_rate_per_side": 0.0,
       "average_trade_pnl_quote": -2.25609094,
-      "open_position_value": 0.0,
-      "open_position": false,
+      "open_position_value": 954.77537026,
+      "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
     {
       "symbol": "BTCUSDT",
       "interval": "4h",
       "candles": 999,
-      "start_time_utc": "2026-07-05T00:00:00+00:00",
-      "end_time_utc": "2026-12-18T11:59:59.999000+00:00",
+      "start_time_utc": "2026-07-05T08:00:00+00:00",
+      "end_time_utc": "2026-12-18T19:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -29.580439,
-          "out_of_sample_return_pct": -22.633189,
-          "out_of_sample_max_drawdown_pct": 22.633189,
+          "full_return_pct": -28.310004,
+          "out_of_sample_return_pct": -21.743844,
+          "out_of_sample_max_drawdown_pct": 21.743844,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 59.59574611
+          "total_fees_quote": 62.6899689
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -31.800923,
-          "out_of_sample_return_pct": -23.173539,
-          "out_of_sample_max_drawdown_pct": 23.173539,
+          "full_return_pct": -30.64003,
+          "out_of_sample_return_pct": -22.290405,
+          "out_of_sample_max_drawdown_pct": 22.290405,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 88.04806724
+          "total_fees_quote": 92.57465754
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -33.95245,
-          "out_of_sample_return_pct": -23.710383,
-          "out_of_sample_max_drawdown_pct": 23.710383,
+          "full_return_pct": -32.895436,
+          "out_of_sample_return_pct": -22.83342,
+          "out_of_sample_max_drawdown_pct": 22.83342,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 115.63884038
+          "total_fees_quote": 121.52558477
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": -22.633189,
-          "out_of_sample_max_drawdown_pct": 22.633189,
+          "out_of_sample_return_pct": -21.743844,
+          "out_of_sample_max_drawdown_pct": 21.743844,
           "out_of_sample_closed_trades": 7
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": -23.172866,
-          "out_of_sample_max_drawdown_pct": 23.172866,
+          "out_of_sample_return_pct": -22.289724,
+          "out_of_sample_max_drawdown_pct": 22.289724,
           "out_of_sample_closed_trades": 7
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": -23.708778,
-          "out_of_sample_max_drawdown_pct": 23.708778,
+          "out_of_sample_return_pct": -22.831797,
+          "out_of_sample_max_drawdown_pct": 22.831797,
           "out_of_sample_closed_trades": 7
         }
       },
@@ -1270,7 +1270,7 @@
             "fold": 1,
             "history_fraction_at_test_start_pct": 50.0,
             "test_candles": 166,
-            "return_pct": -8.260841,
+            "return_pct": -8.303584,
             "max_drawdown_pct": 9.531181,
             "closed_trades": 6,
             "win_rate_pct": 0.0
@@ -1294,37 +1294,37 @@
             "win_rate_pct": 0.0
           }
         ],
-        "average_return_pct": -11.503858,
+        "average_return_pct": -11.518106,
         "positive_folds": 0
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-10-29T12:00:00+00:00",
+        "test_start_time_utc": "2026-10-29T20:00:00+00:00",
         "test_candles": 300,
-        "return_pct": -22.633189,
-        "buy_hold_return_pct": -44.449658,
-        "max_drawdown_pct": 22.633189,
+        "return_pct": -21.743844,
+        "buy_hold_return_pct": -43.372851,
+        "max_drawdown_pct": 21.743844,
         "closed_trades": 7,
         "win_rate_pct": 0.0,
         "profit_factor": 0.0,
-        "total_fees_quote": 12.16918627
+        "total_fees_quote": 12.29757812
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 704.19561294,
-      "return_pct": -29.580439,
-      "buy_hold_return_pct": -29.332638,
+      "final_equity": 716.89995799,
+      "return_pct": -28.310004,
+      "buy_hold_return_pct": -27.028574,
       "max_drawdown_pct": 33.254181,
-      "closed_trades": 32,
-      "win_rate_pct": 25.0,
-      "profit_factor": 0.420326,
-      "gross_profit_quote": 214.48986804,
-      "gross_loss_quote": 510.29425513,
-      "total_fees_quote": 59.59574611,
+      "closed_trades": 33,
+      "win_rate_pct": 27.2727,
+      "profit_factor": 0.455053,
+      "gross_profit_quote": 236.40039697,
+      "gross_loss_quote": 519.50043898,
+      "total_fees_quote": 62.6899689,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -9.2438871,
+      "average_trade_pnl_quote": -8.57878915,
       "open_position_value": 0.0,
       "open_position": false,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
@@ -1333,50 +1333,50 @@
       "symbol": "ETHUSDT",
       "interval": "4h",
       "candles": 999,
-      "start_time_utc": "2026-07-05T00:00:00+00:00",
-      "end_time_utc": "2026-12-18T11:59:59.999000+00:00",
+      "start_time_utc": "2026-07-05T08:00:00+00:00",
+      "end_time_utc": "2026-12-18T19:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -30.215825,
-          "out_of_sample_return_pct": -17.109566,
+          "full_return_pct": -27.41789,
+          "out_of_sample_return_pct": -13.690472,
           "out_of_sample_max_drawdown_pct": 19.763631,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 72.87548983
+          "total_fees_quote": 72.79812279
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -32.921886,
-          "out_of_sample_return_pct": -17.812023,
+          "full_return_pct": -30.232448,
+          "out_of_sample_return_pct": -14.421904,
           "out_of_sample_max_drawdown_pct": 20.244207,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 107.29297195
+          "total_fees_quote": 107.17915826
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -35.524289,
-          "out_of_sample_return_pct": -18.508874,
+          "full_return_pct": -32.939192,
+          "out_of_sample_return_pct": -15.1475,
           "out_of_sample_max_drawdown_pct": 20.722143,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 140.42966052
+          "total_fees_quote": 140.2808182
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": -17.109566,
+          "out_of_sample_return_pct": -13.690472,
           "out_of_sample_max_drawdown_pct": 19.763631,
           "out_of_sample_closed_trades": 8
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": -17.811138,
+          "out_of_sample_return_pct": -14.420983,
           "out_of_sample_max_drawdown_pct": 20.243608,
           "out_of_sample_closed_trades": 8
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": -18.506753,
+          "out_of_sample_return_pct": -15.145291,
           "out_of_sample_max_drawdown_pct": 20.720714,
           "out_of_sample_closed_trades": 8
         }
@@ -1388,7 +1388,7 @@
             "fold": 1,
             "history_fraction_at_test_start_pct": 50.0,
             "test_candles": 166,
-            "return_pct": -11.284523,
+            "return_pct": -11.34448,
             "max_drawdown_pct": 12.037754,
             "closed_trades": 7,
             "win_rate_pct": 0.0
@@ -1406,22 +1406,22 @@
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": -19.466611,
+            "return_pct": -16.144741,
             "max_drawdown_pct": 20.124163,
             "closed_trades": 5,
             "win_rate_pct": 0.0
           }
         ],
-        "average_return_pct": -11.033247,
+        "average_return_pct": -9.945942,
         "positive_folds": 0
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-10-29T12:00:00+00:00",
+        "test_start_time_utc": "2026-10-29T20:00:00+00:00",
         "test_candles": 300,
-        "return_pct": -17.109566,
-        "buy_hold_return_pct": -38.059072,
+        "return_pct": -13.690472,
+        "buy_hold_return_pct": -35.824536,
         "max_drawdown_pct": 19.763631,
         "closed_trades": 8,
         "win_rate_pct": 12.5,
@@ -1431,19 +1431,19 @@
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 697.84174531,
-      "return_pct": -30.215825,
-      "buy_hold_return_pct": -18.631716,
+      "final_equity": 725.82110143,
+      "return_pct": -27.41789,
+      "buy_hold_return_pct": -15.493585,
       "max_drawdown_pct": 35.22755,
       "closed_trades": 39,
       "win_rate_pct": 23.0769,
-      "profit_factor": 0.546216,
-      "gross_profit_quote": 347.37607525,
-      "gross_loss_quote": 635.96883569,
-      "total_fees_quote": 72.87548983,
+      "profit_factor": 0.545264,
+      "gross_profit_quote": 346.99100905,
+      "gross_loss_quote": 636.37236404,
+      "total_fees_quote": 72.79812279,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -7.39981437,
-      "open_position_value": 697.84174531,
+      "average_trade_pnl_quote": -7.42003474,
+      "open_position_value": 725.82110143,
       "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
@@ -1451,52 +1451,52 @@
       "symbol": "BNBUSDT",
       "interval": "4h",
       "candles": 999,
-      "start_time_utc": "2026-07-05T00:00:00+00:00",
-      "end_time_utc": "2026-12-18T11:59:59.999000+00:00",
+      "start_time_utc": "2026-07-05T08:00:00+00:00",
+      "end_time_utc": "2026-12-18T19:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -24.825696,
-          "out_of_sample_return_pct": -20.415067,
-          "out_of_sample_max_drawdown_pct": 20.415067,
-          "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 59.69819793
+          "full_return_pct": -23.281449,
+          "out_of_sample_return_pct": -14.358776,
+          "out_of_sample_max_drawdown_pct": 15.008883,
+          "out_of_sample_closed_trades": 6,
+          "total_fees_quote": 58.88586702
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -27.196107,
-          "out_of_sample_return_pct": -20.970909,
-          "out_of_sample_max_drawdown_pct": 20.970909,
-          "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 88.1806559
+          "full_return_pct": -25.626125,
+          "out_of_sample_return_pct": -14.871725,
+          "out_of_sample_max_drawdown_pct": 15.475632,
+          "out_of_sample_closed_trades": 6,
+          "total_fees_quote": 87.02195508
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -29.492906,
-          "out_of_sample_return_pct": -21.523144,
-          "out_of_sample_max_drawdown_pct": 21.523144,
-          "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 115.78846365
+          "full_return_pct": -27.900263,
+          "out_of_sample_return_pct": -15.381855,
+          "out_of_sample_max_drawdown_pct": 15.940051,
+          "out_of_sample_closed_trades": 6,
+          "total_fees_quote": 114.32052787
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": -20.415067,
-          "out_of_sample_max_drawdown_pct": 20.415067,
-          "out_of_sample_closed_trades": 7
+          "out_of_sample_return_pct": -14.358776,
+          "out_of_sample_max_drawdown_pct": 15.008883,
+          "out_of_sample_closed_trades": 6
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": -20.970217,
-          "out_of_sample_max_drawdown_pct": 20.970217,
-          "out_of_sample_closed_trades": 7
+          "out_of_sample_return_pct": -14.871085,
+          "out_of_sample_max_drawdown_pct": 15.475061,
+          "out_of_sample_closed_trades": 6
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": -21.521494,
-          "out_of_sample_max_drawdown_pct": 21.521494,
-          "out_of_sample_closed_trades": 7
+          "out_of_sample_return_pct": -15.38033,
+          "out_of_sample_max_drawdown_pct": 15.938704,
+          "out_of_sample_closed_trades": 6
         }
       },
       "walk_forward": {
@@ -1506,7 +1506,7 @@
             "fold": 1,
             "history_fraction_at_test_start_pct": 50.0,
             "test_candles": 166,
-            "return_pct": -2.66285,
+            "return_pct": -3.184024,
             "max_drawdown_pct": 4.301881,
             "closed_trades": 2,
             "win_rate_pct": 0.0
@@ -1515,9 +1515,9 @@
             "fold": 2,
             "history_fraction_at_test_start_pct": 66.67,
             "test_candles": 166,
-            "return_pct": -12.552166,
-            "max_drawdown_pct": 12.552166,
-            "closed_trades": 3,
+            "return_pct": -10.107635,
+            "max_drawdown_pct": 11.792471,
+            "closed_trades": 2,
             "win_rate_pct": 0.0
           },
           {
@@ -1530,37 +1530,37 @@
             "win_rate_pct": 0.0
           }
         ],
-        "average_return_pct": -8.917266,
+        "average_return_pct": -8.276147,
         "positive_folds": 0
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-10-29T12:00:00+00:00",
+        "test_start_time_utc": "2026-10-29T20:00:00+00:00",
         "test_candles": 300,
-        "return_pct": -20.415067,
-        "buy_hold_return_pct": -41.392734,
-        "max_drawdown_pct": 20.415067,
-        "closed_trades": 7,
+        "return_pct": -14.358776,
+        "buy_hold_return_pct": -40.340184,
+        "max_drawdown_pct": 15.008883,
+        "closed_trades": 6,
         "win_rate_pct": 0.0,
         "profit_factor": 0.0,
-        "total_fees_quote": 12.26374153
+        "total_fees_quote": 11.11989395
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 751.74304234,
-      "return_pct": -24.825696,
-      "buy_hold_return_pct": -24.675144,
+      "final_equity": 767.18550599,
+      "return_pct": -23.281449,
+      "buy_hold_return_pct": -24.336841,
       "max_drawdown_pct": 28.23956,
-      "closed_trades": 32,
-      "win_rate_pct": 21.875,
-      "profit_factor": 0.462616,
-      "gross_profit_quote": 213.71655276,
-      "gross_loss_quote": 461.97351043,
-      "total_fees_quote": 59.69819793,
+      "closed_trades": 31,
+      "win_rate_pct": 22.5806,
+      "profit_factor": 0.483691,
+      "gross_profit_quote": 218.10676313,
+      "gross_loss_quote": 450.92125712,
+      "total_fees_quote": 58.88586702,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -7.75802993,
+      "average_trade_pnl_quote": -7.51014497,
       "open_position_value": 0.0,
       "open_position": false,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
@@ -1569,32 +1569,32 @@
       "symbol": "SOLUSDT",
       "interval": "4h",
       "candles": 999,
-      "start_time_utc": "2026-07-05T00:00:00+00:00",
-      "end_time_utc": "2026-12-18T11:59:59.999000+00:00",
+      "start_time_utc": "2026-07-05T08:00:00+00:00",
+      "end_time_utc": "2026-12-18T19:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -14.064531,
+          "full_return_pct": -15.173429,
           "out_of_sample_return_pct": -23.760424,
           "out_of_sample_max_drawdown_pct": 24.411529,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 70.24423394
+          "total_fees_quote": 67.33804487
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -16.857554,
+          "full_return_pct": -17.848198,
           "out_of_sample_return_pct": -24.368665,
           "out_of_sample_max_drawdown_pct": 24.977026,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 103.65912228
+          "total_fees_quote": 99.42212987
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -19.561131,
+          "full_return_pct": -20.439902,
           "out_of_sample_return_pct": -24.972354,
           "out_of_sample_max_drawdown_pct": 25.538572,
           "out_of_sample_closed_trades": 8,
-          "total_fees_quote": 135.98311742
+          "total_fees_quote": 130.4920292
         }
       },
       "slippage_sensitivity": {
@@ -1624,7 +1624,7 @@
             "fold": 1,
             "history_fraction_at_test_start_pct": 50.0,
             "test_candles": 166,
-            "return_pct": -7.503043,
+            "return_pct": -8.36055,
             "max_drawdown_pct": 9.891814,
             "closed_trades": 4,
             "win_rate_pct": 0.0
@@ -1648,16 +1648,16 @@
             "win_rate_pct": 0.0
           }
         ],
-        "average_return_pct": -12.756482,
+        "average_return_pct": -13.042318,
         "positive_folds": 0
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-10-29T12:00:00+00:00",
+        "test_start_time_utc": "2026-10-29T20:00:00+00:00",
         "test_candles": 300,
         "return_pct": -23.760424,
-        "buy_hold_return_pct": -44.88942,
+        "buy_hold_return_pct": -42.236025,
         "max_drawdown_pct": 24.411529,
         "closed_trades": 8,
         "win_rate_pct": 0.0,
@@ -1667,18 +1667,18 @@
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 859.35469113,
-      "return_pct": -14.064531,
-      "buy_hold_return_pct": -31.466799,
+      "final_equity": 848.26571209,
+      "return_pct": -15.173429,
+      "buy_hold_return_pct": -29.129794,
       "max_drawdown_pct": 34.646895,
-      "closed_trades": 33,
-      "win_rate_pct": 27.2727,
-      "profit_factor": 0.773931,
-      "gross_profit_quote": 481.48886637,
-      "gross_loss_quote": 622.13417525,
-      "total_fees_quote": 70.24423394,
+      "closed_trades": 32,
+      "win_rate_pct": 25.0,
+      "profit_factor": 0.750549,
+      "gross_profit_quote": 456.53925203,
+      "gross_loss_quote": 608.27353994,
+      "total_fees_quote": 67.33804487,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -4.26197906,
+      "average_trade_pnl_quote": -4.7416965,
       "open_position_value": 0.0,
       "open_position": false,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
@@ -1687,50 +1687,50 @@
       "symbol": "XRPUSDT",
       "interval": "4h",
       "candles": 999,
-      "start_time_utc": "2026-07-05T00:00:00+00:00",
-      "end_time_utc": "2026-12-18T11:59:59.999000+00:00",
+      "start_time_utc": "2026-07-05T08:00:00+00:00",
+      "end_time_utc": "2026-12-18T19:59:59.999000+00:00",
       "fee_sensitivity": {
         "0.10%": {
           "fee_rate_per_side": 0.001,
-          "full_return_pct": -48.860541,
-          "out_of_sample_return_pct": -27.551344,
+          "full_return_pct": -47.8629,
+          "out_of_sample_return_pct": -26.417398,
           "out_of_sample_max_drawdown_pct": 29.568929,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 44.97534849
+          "total_fees_quote": 45.14232757
         },
         "0.15%": {
           "fee_rate_per_side": 0.0015,
-          "full_return_pct": -50.299216,
-          "out_of_sample_return_pct": -28.093352,
+          "full_return_pct": -49.32964,
+          "out_of_sample_return_pct": -26.967889,
           "out_of_sample_max_drawdown_pct": 30.060838,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 66.6233619
+          "total_fees_quote": 66.87064224
         },
         "0.20%": {
           "fee_rate_per_side": 0.002,
-          "full_return_pct": -51.698107,
-          "out_of_sample_return_pct": -28.631573,
+          "full_return_pct": -50.755821,
+          "out_of_sample_return_pct": -27.514534,
           "out_of_sample_max_drawdown_pct": 30.549555,
           "out_of_sample_closed_trades": 7,
-          "total_fees_quote": 87.7307002
+          "total_fees_quote": 88.0562288
         }
       },
       "slippage_sensitivity": {
         "0.00%": {
           "slippage_rate_per_side": 0.0,
-          "out_of_sample_return_pct": -27.551344,
+          "out_of_sample_return_pct": -26.417398,
           "out_of_sample_max_drawdown_pct": 29.568929,
           "out_of_sample_closed_trades": 7
         },
         "0.05%": {
           "slippage_rate_per_side": 0.0005,
-          "out_of_sample_return_pct": -28.092668,
+          "out_of_sample_return_pct": -26.967195,
           "out_of_sample_max_drawdown_pct": 30.060225,
           "out_of_sample_closed_trades": 7
         },
         "0.10%": {
           "slippage_rate_per_side": 0.001,
-          "out_of_sample_return_pct": -28.629929,
+          "out_of_sample_return_pct": -27.512865,
           "out_of_sample_max_drawdown_pct": 30.548094,
           "out_of_sample_closed_trades": 7
         }
@@ -1742,8 +1742,8 @@
             "fold": 1,
             "history_fraction_at_test_start_pct": 50.0,
             "test_candles": 166,
-            "return_pct": -8.06057,
-            "max_drawdown_pct": 8.175672,
+            "return_pct": -8.054648,
+            "max_drawdown_pct": 8.169758,
             "closed_trades": 5,
             "win_rate_pct": 20.0
           },
@@ -1760,22 +1760,22 @@
             "fold": 3,
             "history_fraction_at_test_start_pct": 83.33,
             "test_candles": 167,
-            "return_pct": -19.774324,
+            "return_pct": -18.518654,
             "max_drawdown_pct": 19.774324,
             "closed_trades": 4,
             "win_rate_pct": 0.0
           }
         ],
-        "average_return_pct": -13.550193,
+        "average_return_pct": -13.129662,
         "positive_folds": 0
       },
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
-        "test_start_time_utc": "2026-10-29T12:00:00+00:00",
+        "test_start_time_utc": "2026-10-29T20:00:00+00:00",
         "test_candles": 300,
-        "return_pct": -27.551344,
-        "buy_hold_return_pct": -41.130468,
+        "return_pct": -26.417398,
+        "buy_hold_return_pct": -39.780083,
         "max_drawdown_pct": 29.568929,
         "closed_trades": 7,
         "win_rate_pct": 0.0,
@@ -1785,19 +1785,19 @@
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
       "initial_cash": 1000.0,
-      "final_equity": 511.39458663,
-      "return_pct": -48.860541,
-      "buy_hold_return_pct": -33.33041,
-      "max_drawdown_pct": 49.424173,
+      "final_equity": 521.37100223,
+      "return_pct": -47.8629,
+      "buy_hold_return_pct": -32.084433,
+      "max_drawdown_pct": 49.272758,
       "closed_trades": 28,
       "win_rate_pct": 14.2857,
-      "profit_factor": 0.25897,
-      "gross_profit_quote": 165.77557497,
-      "gross_loss_quote": 640.13385568,
-      "total_fees_quote": 44.97534849,
+      "profit_factor": 0.26051,
+      "gross_profit_quote": 166.4050425,
+      "gross_loss_quote": 638.76740557,
+      "total_fees_quote": 45.14232757,
       "slippage_rate_per_side": 0.0,
-      "average_trade_pnl_quote": -16.94136717,
-      "open_position_value": 511.39458663,
+      "average_trade_pnl_quote": -16.8700844,
+      "open_position_value": 521.37100223,
       "open_position": true,
       "note": "Research model only. Uses next-candle open fills, fees, and optional adverse slippage; excludes spread, market impact, partial fills, latency, and tax. No future performance is implied."
     },
