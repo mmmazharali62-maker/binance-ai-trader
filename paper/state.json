@@ -3,7 +3,7 @@
   "mode": "PAPER ONLY",
   "real_orders_enabled": false,
   "initial_quote_balance": 1000.0,
-  "quote_balance": 901.7854131728432,
+  "quote_balance": 903.6021435613063,
   "positions": {
     "BNBUSDT": {
       "entry_price": 446.3,
@@ -13,13 +13,13 @@
       "target_price": 459.3519025,
       "opened_at": "2026-12-18T22:15:21.428989+00:00"
     },
-    "SOLUSDT": {
-      "entry_price": 58.21,
-      "quantity": 0.8580999828208212,
+    "ETHUSDT": {
+      "entry_price": 1563.39,
+      "quantity": 0.031949801393126476,
       "cost_quote": 50.0,
-      "stop_price": 57.09206559,
-      "target_price": 60.44586881,
-      "opened_at": "2026-12-18T22:15:21.428989+00:00"
+      "stop_price": 1534.56265604,
+      "target_price": 1621.04468791,
+      "opened_at": "2026-12-19T12:18:42.078954+00:00"
     }
   },
   "trades": [
@@ -116,17 +116,36 @@
       "fee_quote": 0.05166439,
       "pnl_quote": 1.612723,
       "closed_at": "2026-12-19T06:17:47.510918+00:00"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "side": "PAPER_BUY",
+      "price": 1563.39,
+      "quantity": 0.031949801393,
+      "cost_quote": 50.0,
+      "fee_quote": 0.05,
+      "opened_at": "2026-12-19T12:18:42.078954+00:00"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "side": "PAPER_SELL",
+      "reason": "TAKE_PROFIT",
+      "price": 60.44586881,
+      "quantity": 0.8580999828208212,
+      "fee_quote": 0.0518686,
+      "pnl_quote": 1.81673039,
+      "closed_at": "2026-12-19T12:18:42.078954+00:00"
     }
   ],
   "last_processed": {
-    "BTCUSDT": "1797656400000.0",
-    "ETHUSDT": "1797656400000.0",
-    "BNBUSDT": "1797656400000.0",
-    "SOLUSDT": "1797656400000.0",
-    "XRPUSDT": "1797656400000.0"
+    "BTCUSDT": "1797678000000.0",
+    "ETHUSDT": "1797678000000.0",
+    "BNBUSDT": "1797678000000.0",
+    "SOLUSDT": "1797678000000.0",
+    "XRPUSDT": "1797678000000.0"
   },
-  "updated_at": "2026-12-19T06:17:47.510918+00:00",
-  "equity": 1004.18766579,
-  "unrealized_pnl": 2.40225262,
-  "realized_pnl": 1.78541317
+  "updated_at": "2026-12-19T12:18:42.078954+00:00",
+  "equity": 1004.52061768,
+  "unrealized_pnl": 0.91847412,
+  "realized_pnl": 3.60214356
 }
