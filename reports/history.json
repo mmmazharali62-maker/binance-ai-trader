@@ -303,6 +303,14 @@
       "realized_pnl": 3.60214356,
       "unrealized_pnl": -0.03250171,
       "open_positions": 5
+    },
+    {
+      "timestamp": "2026-12-20T07:06:01.576037+00:00",
+      "equity": 1001.29489473,
+      "quote_balance": 901.3548069251447,
+      "realized_pnl": 1.35480692,
+      "unrealized_pnl": -0.05991219,
+      "open_positions": 2
     }
   ],
   "signals": [
@@ -1262,6 +1270,16 @@
         "method": "first observed scan at or after target horizon",
         "return_pct": -0.394521,
         "outcome": "DOWN"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 46532.54,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 480.0,
+        "evaluation_lag_minutes": 240.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -1.343044,
+        "outcome": "DOWN"
       }
     },
     {
@@ -1280,6 +1298,16 @@
         "method": "first observed scan at or after target horizon",
         "return_pct": 0.075523,
         "outcome": "UP"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 1547.48,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 480.0,
+        "evaluation_lag_minutes": 240.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -0.957477,
+        "outcome": "DOWN"
       }
     },
     {
@@ -1297,6 +1325,16 @@
         "evaluation_lag_minutes": 60.0,
         "method": "first observed scan at or after target horizon",
         "return_pct": -0.154049,
+        "outcome": "DOWN"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 451.2,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 480.0,
+        "evaluation_lag_minutes": 240.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -0.704225,
         "outcome": "DOWN"
       }
     },
@@ -1316,6 +1354,16 @@
         "method": "first observed scan at or after target horizon",
         "return_pct": 0.016614,
         "outcome": "UP"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 59.51,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 480.0,
+        "evaluation_lag_minutes": 240.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -1.129756,
+        "outcome": "DOWN"
       }
     },
     {
@@ -1334,6 +1382,16 @@
         "method": "first observed scan at or after target horizon",
         "return_pct": -0.427834,
         "outcome": "DOWN"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 0.7823,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 480.0,
+        "evaluation_lag_minutes": 240.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -1.560337,
+        "outcome": "DOWN"
       }
     },
     {
@@ -1350,7 +1408,27 @@
       "recorded_at": "2026-12-20T01:42:55.231936+00:00",
       "signal": "WATCH BUY",
       "price": 1563.62,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 1547.48,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 360.0,
+        "evaluation_lag_minutes": 300.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -1.03222,
+        "outcome": "DOWN"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 1547.48,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 360.0,
+        "evaluation_lag_minutes": 120.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -1.03222,
+        "outcome": "DOWN"
+      }
     },
     {
       "symbol": "BNBUSDT",
@@ -1366,7 +1444,27 @@
       "recorded_at": "2026-12-20T01:42:55.231936+00:00",
       "signal": "WATCH BUY",
       "price": 60.2,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 59.51,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 360.0,
+        "evaluation_lag_minutes": 300.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -1.146179,
+        "outcome": "DOWN"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 59.51,
+        "mark_candle_time": "1797746400000.0",
+        "elapsed_minutes": 360.0,
+        "evaluation_lag_minutes": 120.0,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -1.146179,
+        "outcome": "DOWN"
+      }
     },
     {
       "symbol": "XRPUSDT",
@@ -1375,6 +1473,46 @@
       "signal": "WAIT",
       "price": 0.7913,
       "alignment_score": 75
+    },
+    {
+      "symbol": "BTCUSDT",
+      "candle_time": "1797746400000.0",
+      "recorded_at": "2026-12-20T07:06:01.576037+00:00",
+      "signal": "WAIT",
+      "price": 46532.54,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "ETHUSDT",
+      "candle_time": "1797746400000.0",
+      "recorded_at": "2026-12-20T07:06:01.576037+00:00",
+      "signal": "WAIT",
+      "price": 1547.48,
+      "alignment_score": 75
+    },
+    {
+      "symbol": "BNBUSDT",
+      "candle_time": "1797746400000.0",
+      "recorded_at": "2026-12-20T07:06:01.576037+00:00",
+      "signal": "WAIT",
+      "price": 451.2,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "SOLUSDT",
+      "candle_time": "1797746400000.0",
+      "recorded_at": "2026-12-20T07:06:01.576037+00:00",
+      "signal": "WAIT",
+      "price": 59.51,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "XRPUSDT",
+      "candle_time": "1797746400000.0",
+      "recorded_at": "2026-12-20T07:06:01.576037+00:00",
+      "signal": "WAIT",
+      "price": 0.7823,
+      "alignment_score": 35
     }
   ]
 }
