@@ -1,6 +1,6 @@
 # Binance Spot Market Scan
 
-- Generated (UTC): 2026-12-20T13:11:21.348826+00:00
+- Generated (UTC): 2026-12-20T17:44:32.338895+00:00
 - Mode: **PAPER / READ-ONLY**
 - Real orders: **DISABLED**
 - Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.
@@ -8,46 +8,44 @@
 
 | Pair | Price (USDT) | RSI 1h | 15m | 4h | Alignment | Result |
 |---|---:|---:|---|---|---:|---|
-| BTCUSDT | 46511.36 | 45.46 | DOWN | UP | 35/100 | WAIT |
-| ETHUSDT | 1555.34 | 56.38 | UP | UP | 100/100 | WATCH BUY |
-| BNBUSDT | 450.5 | 46.64 | DOWN | UP | 35/100 | WAIT |
-| SOLUSDT | 60.04 | 57.91 | UP | UP | 100/100 | WATCH BUY |
-| XRPUSDT | 0.7844 | 47.26 | UP | UP | 60/100 | WAIT |
+| BTCUSDT | 46756.63 | 52.43 | UP | UP | 100/100 | WAIT |
+| ETHUSDT | 1543.55 | 48.37 | DOWN | UP | 35/100 | WAIT |
+| BNBUSDT | 451.7 | 50.93 | UP | UP | 100/100 | WAIT |
+| SOLUSDT | 60.1 | 53.67 | UP | UP | 100/100 | WATCH BUY |
+| XRPUSDT | 0.784 | 48.22 | UP | UP | 60/100 | WAIT |
 
 ## Paper portfolio (virtual funds only)
 
-- Virtual equity: 1001.4177 USDT
-- Available USDT: 851.3548
-- Open positions: 3
-- Realized P/L: 1.3548 USDT
+- Virtual equity: 1000.8890 USDT
+- Available USDT: 900.3348
+- Open positions: 2
+- Realized P/L: 0.3348 USDT
 - Real Binance orders: **DISABLED**
-- SOLUSDT: simulated buy at 60.04 USDT; no real order sent
+- ETHUSDT: simulated exit (STOP_LOSS), P/L -1.0201 USDT
 
 ## Explainable decision notes
 
-- **BTCUSDT** — The configured checks are mixed; wait for clearer alignment. Score 35/100 (WEAK ALIGNMENT).
+- **BTCUSDT** — All configured trend and momentum checks align; monitor only, no order is implied. Score 100/100 (STRONG ALIGNMENT).
+- **ETHUSDT** — The configured checks are mixed; wait for clearer alignment. Score 35/100 (WEAK ALIGNMENT).
   - Risk flag: 15m trend is not upward.
   - Risk flag: 1h RSI is below the preferred momentum band.
-- **ETHUSDT** — All configured trend and momentum checks align; monitor only, no order is implied. Score 100/100 (STRONG ALIGNMENT).
-- **BNBUSDT** — The configured checks are mixed; wait for clearer alignment. Score 35/100 (WEAK ALIGNMENT).
-  - Risk flag: 15m trend is not upward.
-  - Risk flag: 1h RSI is below the preferred momentum band.
+- **BNBUSDT** — All configured trend and momentum checks align; monitor only, no order is implied. Score 100/100 (STRONG ALIGNMENT).
 - **SOLUSDT** — All configured trend and momentum checks align; monitor only, no order is implied. Score 100/100 (STRONG ALIGNMENT).
 - **XRPUSDT** — The configured checks are mixed; wait for clearer alignment. Score 60/100 (PARTIAL ALIGNMENT).
   - Risk flag: 1h RSI is below the preferred momentum band.
 
 ## Signal notes
 
-- **BTCUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
-- **ETHUSDT** — 1h momentum is positive and both 15m and 4h EMA trends confirm.
-- **BNBUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
+- **BTCUSDT** — The multi-timeframe conditions are not aligned.
+- **ETHUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
+- **BNBUSDT** — The multi-timeframe conditions are not aligned.
 - **SOLUSDT** — 1h momentum is positive and both 15m and 4h EMA trends confirm.
 - **XRPUSDT** — Trend conditions are not suitable for a Spot buy watchlist.
 
 ## Illustrative risk plans (not orders)
 
-- **BTCUSDT**: entry ref 46511.36, stop ref 46085.97355582, target ref 47362.13288836; support 46491.49, resistance 46530.0.
-- **ETHUSDT**: entry ref 1555.34, stop ref 1537.47884427, target ref 1591.06231146; support 1554.71, resistance 1557.59.
-- **BNBUSDT**: entry ref 450.5, stop ref 446.72313, target ref 458.05373999; support 450.3, resistance 450.7.
-- **SOLUSDT**: entry ref 60.04, stop ref 59.35653684, target ref 61.40692632; support 60.03, resistance 60.05.
-- **XRPUSDT**: entry ref 0.7844, stop ref 0.77703295, target ref 0.7991341; support 0.7839, resistance 0.7845.
+- **BTCUSDT**: entry ref 46756.63, stop ref 46162.36151411, target ref 47945.16697179; support 46729.09, resistance 46848.77.
+- **ETHUSDT**: entry ref 1543.55, stop ref 1519.96741957, target ref 1590.71516085; support 1543.23, resistance 1547.9.
+- **BNBUSDT**: entry ref 451.7, stop ref 446.68236739, target ref 461.73526523; support 451.5, resistance 451.8.
+- **SOLUSDT**: entry ref 60.1, stop ref 59.20298961, target ref 61.89402078; support 60.09, resistance 60.14.
+- **XRPUSDT**: entry ref 0.784, stop ref 0.77390584, target ref 0.80418832; support 0.7839, resistance 0.7842.
