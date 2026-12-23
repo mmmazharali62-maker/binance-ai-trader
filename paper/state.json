@@ -3,23 +3,15 @@
   "mode": "PAPER ONLY",
   "real_orders_enabled": false,
   "initial_quote_balance": 1000.0,
-  "quote_balance": 896.6483627871711,
+  "quote_balance": 944.535238290125,
   "positions": {
-    "BNBUSDT": {
-      "entry_price": 461.2,
-      "quantity": 0.10830442324371206,
+    "ETHUSDT": {
+      "entry_price": 1521.91,
+      "quantity": 0.03282060042972318,
       "cost_quote": 50.0,
-      "stop_price": 453.80078886,
-      "target_price": 475.99842228,
-      "opened_at": "2026-12-23T00:50:40.541892+00:00"
-    },
-    "SOLUSDT": {
-      "entry_price": 60.41,
-      "quantity": 0.8268498592948188,
-      "cost_quote": 50.0,
-      "stop_price": 59.06299325,
-      "target_price": 63.10401351,
-      "opened_at": "2026-12-23T00:50:40.541892+00:00"
+      "stop_price": 1492.68046787,
+      "target_price": 1580.36906426,
+      "opened_at": "2026-12-23T06:38:20.275821+00:00"
     }
   },
   "trades": [
@@ -306,17 +298,46 @@
       "cost_quote": 50.0,
       "fee_quote": 0.05,
       "opened_at": "2026-12-23T00:50:40.541892+00:00"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "side": "PAPER_BUY",
+      "price": 1521.91,
+      "quantity": 0.03282060043,
+      "cost_quote": 50.0,
+      "fee_quote": 0.05,
+      "opened_at": "2026-12-23T06:38:20.275821+00:00"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "side": "PAPER_SELL",
+      "reason": "STOP_LOSS",
+      "price": 453.80078886,
+      "quantity": 0.10830442324371206,
+      "fee_quote": 0.04914863,
+      "pnl_quote": -0.90051593,
+      "closed_at": "2026-12-23T06:38:20.275821+00:00"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "side": "PAPER_SELL",
+      "reason": "STOP_LOSS",
+      "price": 59.06299325,
+      "quantity": 0.8268498592948188,
+      "fee_quote": 0.04883623,
+      "pnl_quote": -1.21260857,
+      "closed_at": "2026-12-23T06:38:20.275821+00:00"
     }
   ],
   "last_processed": {
-    "BTCUSDT": "1797980400000.0",
-    "ETHUSDT": "1797980400000.0",
-    "BNBUSDT": "1797980400000.0",
-    "SOLUSDT": "1797980400000.0",
-    "XRPUSDT": "1797980400000.0"
+    "BTCUSDT": "1798002000000.0",
+    "ETHUSDT": "1798002000000.0",
+    "BNBUSDT": "1798002000000.0",
+    "SOLUSDT": "1798002000000.0",
+    "XRPUSDT": "1798002000000.0"
   },
-  "updated_at": "2026-12-23T00:50:40.541892+00:00",
-  "equity": 996.54836279,
-  "unrealized_pnl": -0.09999999,
-  "realized_pnl": -3.35163722
+  "updated_at": "2026-12-23T06:38:20.275821+00:00",
+  "equity": 994.48523829,
+  "unrealized_pnl": -0.04999999,
+  "realized_pnl": -5.46476172
 }
