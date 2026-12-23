@@ -133,3 +133,43 @@ def test_paper_engine_caps_open_positions_at_three():
     result = process_scan(state, [candidate], "2026-12-17T12:00:00+00:00")
     assert "BTCUSDT" not in result["state"]["positions"]
     assert "maximum open positions reached" in result["events"][0]
+
+
+def test_paper_engine_pauses_after_three_consecutive_losses():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-loss-streak-state.json"))
+    state["trades"] = [
+        {"side": "PAPER_SELL", "pnl_quote": -1.0, "closed_at": "2026-12-23T08:00:00+00:00"},
+        {"side": "PAPER_SELL", "pnl_quote": -1.0, "closed_at": "2026-12-23T09:00:00+00:00"},
+        {"side": "PAPER_SELL", "pnl_quote": -1.0, "closed_at": "2026-12-23T10:00:00+00:00"},
+    ]
+    result = process_scan(state, [scan_item()], "2026-12-23T11:00:00+00:00")
+    assert result["state"]["positions"] == {}
+    assert result["state"]["risk_status"]["entries_paused"] is True
+    assert "three consecutive losing paper trades" in result["state"]["risk_status"]["pause_reasons"]
+
+
+def test_paper_engine_pauses_after_daily_realized_loss_limit():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-daily-loss-state.json"))
+    state["trades"] = [
+        {"side": "PAPER_SELL", "pnl_quote": -20.0, "closed_at": "2026-12-23T08:00:00+00:00"},
+    ]
+    result = process_scan(state, [scan_item()], "2026-12-23T11:00:00+00:00")
+    assert result["state"]["positions"] == {}
+    assert result["state"]["risk_status"]["entries_paused"] is True
+    assert "daily realized loss limit reached" in result["state"]["risk_status"]["pause_reasons"]
+
+
+def test_paper_engine_resets_daily_loss_reference_on_new_utc_day():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-daily-reset-state.json"))
+    state["trades"] = [
+        {"side": "PAPER_SELL", "pnl_quote": -20.0, "closed_at": "2026-12-22T08:00:00+00:00"},
+    ]
+    result = process_scan(state, [scan_item()], "2026-12-23T11:00:00+00:00")
+    assert result["state"]["risk_status"]["entries_paused"] is False
+    assert len(result["state"]["positions"]) == 1
