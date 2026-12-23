@@ -14,6 +14,8 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for Streamlit Community Cloud and Windows set
 
 Main app: `dashboard/app.py`
 
+- The Streamlit dashboard also opens a public Binance Spot WebSocket trade stream for BTCUSDT, ETHUSDT, BNBUSDT, SOLUSDT, and XRPUSDT. Live price cards refresh with the dashboard rerun (3-second interval) and change on actual trade events; there is no guarantee of one update per second. This feed is read-only and independent of the five-minute candle scanner.
+
 ## GitHub-hosted dashboard and automation
 
 - Public dashboard: https://mmmazharali62-maker.github.io/binance-ai-trader/
