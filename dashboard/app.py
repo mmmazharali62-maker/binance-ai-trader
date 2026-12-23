@@ -110,8 +110,8 @@ st.warning(
 )
 
 # Refresh the dashboard view periodically; source reports update on GitHub's schedule.
-st_autorefresh(interval=60_000, key="zavora_binance_dashboard_refresh")
-st.caption("Dashboard auto-refreshes every 60 seconds. Market data itself updates when the GitHub scan workflow completes (normally every 5 minutes; GitHub may delay scheduled runs).")
+st_autorefresh(interval=3_000, key="zavora_binance_dashboard_refresh")
+st.caption("Dashboard view refreshes every 3 seconds. Live trade cards update when Binance sends trades; the scanner report still updates only when the GitHub scan workflow completes (normally every 5 minutes, subject to delays).")
 st.caption("This dashboard displays the latest report committed by GitHub Actions.")
 
 st.divider()
