@@ -102,6 +102,10 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
     """Process each hourly candle once; conservative stop-first if SL and TP both touched."""
     timestamp = timestamp or datetime.now(timezone.utc).isoformat()
     events = []
+    # Establish a new UTC day's opening equity using current marks, not the
+    # previous scan's potentially stale mark-to-market value.
+    opening_prices = {item["symbol"]: float(item["price"]) for item in results}
+    state["equity"] = mark_to_market(state, opening_prices)
     _risk_status(state, timestamp)
     for item in results:
         symbol = item["symbol"]
