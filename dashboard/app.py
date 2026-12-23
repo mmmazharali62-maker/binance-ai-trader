@@ -284,6 +284,41 @@ st.subheader("Paper positions and trade history")
 if STATE_PATH.exists():
     try:
         state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+        risk_status = state.get("risk_status", {})
+        st.subheader("Paper risk guard")
+        if risk_status:
+            risk_cols = st.columns(4)
+            risk_cols[0].metric(
+                "Daily realized P/L",
+                f"{float(risk_status.get('daily_realized_pnl', 0)):+,.2f} USDT",
+            )
+            risk_cols[1].metric(
+                "Daily loss limit",
+                f"{float(risk_status.get('daily_loss_limit_quote', 0)):,.2f} USDT",
+            )
+            risk_cols[2].metric(
+                "Consecutive losses",
+                str(risk_status.get("consecutive_losses", 0)),
+            )
+            risk_cols[3].metric(
+                "Entry status",
+                "PAUSED" if risk_status.get("entries_paused") else "ACTIVE",
+            )
+            if risk_status.get("entries_paused"):
+                st.error(
+                    "New paper entries are paused: "
+                    + "; ".join(risk_status.get("pause_reasons", []))
+                )
+            else:
+                st.success("Risk guard active — no entry-pause threshold reached.")
+            st.caption(
+                f"Risk day: {risk_status.get('utc_day', 'unknown')} UTC · "
+                "Daily loss threshold: 2% of starting equity · "
+                "Consecutive-loss threshold: 3 trades."
+            )
+        else:
+            st.info("Risk guard status will appear after the next successful paper scan.")
+
         positions = state.get("positions", {})
         if positions:
             st.write("Open virtual positions")
