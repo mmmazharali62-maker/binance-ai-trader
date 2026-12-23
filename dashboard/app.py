@@ -220,6 +220,59 @@ if report:
     else:
         st.info("The latest scan did not return usable market data.")
 
+    st.divider()
+    st.subheader("Signal outcome tracking")
+    st.caption(
+        "Tracks historical WATCH BUY observations at the first later scan at/after 1h and 4h. "
+        "Raw price changes only; not fee-adjusted trades, win probabilities, or forecasts."
+    )
+    signal_stats = report.get("signal_performance", {})
+    perf_cols = st.columns(2)
+    for col, horizon in zip(perf_cols, ("1h", "4h")):
+        stats = signal_stats.get(horizon, {})
+        evaluated = int(stats.get("evaluated", 0))
+        rate = stats.get("positive_rate_pct")
+        average = stats.get("average_return_pct")
+        col.metric(
+            f"{horizon} positive outcomes",
+            f"{rate:.1f}%" if rate is not None else "Not enough data",
+            help=f"{evaluated} evaluated WATCH BUY observations; excludes fees and slippage.",
+        )
+        col.caption(
+            f"Evaluated: {evaluated} · UP: {stats.get('up', 0)} · "
+            f"DOWN: {stats.get('down', 0)} · FLAT: {stats.get('flat', 0)}"
+        )
+        if average is not None:
+            col.caption(f"Average raw return: {average:+.3f}%")
+
+    signal_rows = []
+    for observation in reversed(report.get("signal_history", [])):
+        if observation.get("signal") != "WATCH BUY":
+            continue
+        one = observation.get("evaluation_1h", {})
+        four = observation.get("evaluation_4h", {})
+        signal_rows.append({
+            "Pair": observation.get("symbol"),
+            "Recorded (UTC)": observation.get("recorded_at"),
+            "Signal candle": observation.get("candle_time"),
+            "Entry reference": observation.get("price"),
+            "Alignment": observation.get("alignment_score"),
+            "1h outcome": (
+                f"{one.get('outcome')} ({one.get('return_pct', 0):+.2f}%)"
+                if one.get("status") == "EVALUATED" else "Pending"
+            ),
+            "4h outcome": (
+                f"{four.get('outcome')} ({four.get('return_pct', 0):+.2f}%)"
+                if four.get("status") == "EVALUATED" else "Pending"
+            ),
+        })
+        if len(signal_rows) >= 20:
+            break
+    if signal_rows:
+        st.dataframe(signal_rows, use_container_width=True, hide_index=True)
+    else:
+        st.info("No WATCH BUY observations have been recorded in the available signal history yet.")
+
     events = portfolio.get("events", [])
     if events:
         st.subheader("Latest paper events")
