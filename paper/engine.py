@@ -10,6 +10,8 @@ INITIAL_QUOTE = 1000.0
 TRADE_ALLOCATION = 0.05  # Hard cap: 5% of initial virtual balance per position
 MAX_RISK_PER_TRADE = 0.005  # Planned stop risk capped at 0.5% of current equity
 MAX_OPEN_POSITIONS = 3
+MAX_DAILY_REALIZED_LOSS = 0.02  # Pause entries after 2% of UTC-day starting equity
+MAX_CONSECUTIVE_LOSSES = 3
 STATE_VERSION = 1
 
 
@@ -29,6 +31,8 @@ def load_state(path: Path) -> dict:
         state.setdefault("realized_pnl", 0.0)
         state.setdefault("unrealized_pnl", 0.0)
         state.setdefault("equity", state["quote_balance"])
+        state.setdefault("risk_day_utc", None)
+        state.setdefault("risk_day_start_equity", state["equity"])
         return state
     return {
         "version": STATE_VERSION,
@@ -42,6 +46,44 @@ def load_state(path: Path) -> dict:
         "equity": INITIAL_QUOTE,
         "realized_pnl": 0.0,
         "unrealized_pnl": 0.0,
+        "risk_day_utc": None,
+        "risk_day_start_equity": INITIAL_QUOTE,
+    }
+
+
+def _risk_status(state: dict, timestamp: str) -> dict:
+    """Calculate entry pauses from closed paper trades in the current UTC day."""
+    now = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    day = now.astimezone(timezone.utc).date().isoformat()
+    if state.get("risk_day_utc") != day:
+        state["risk_day_utc"] = day
+        state["risk_day_start_equity"] = float(state.get("equity", state["quote_balance"]))
+    todays_exits = [
+        trade for trade in state.get("trades", [])
+        if trade.get("side") == "PAPER_SELL"
+        and str(trade.get("closed_at", "")).startswith(day)
+    ]
+    daily_realized = sum(float(trade.get("pnl_quote", 0.0)) for trade in todays_exits)
+    consecutive_losses = 0
+    exits = [t for t in state.get("trades", []) if t.get("side") == "PAPER_SELL"]
+    for trade in reversed(exits):
+        if float(trade.get("pnl_quote", 0.0)) < 0:
+            consecutive_losses += 1
+        else:
+            break
+    daily_limit = float(state["risk_day_start_equity"]) * MAX_DAILY_REALIZED_LOSS
+    reasons = []
+    if daily_realized <= -daily_limit:
+        reasons.append("daily realized loss limit reached")
+    if consecutive_losses >= MAX_CONSECUTIVE_LOSSES:
+        reasons.append("three consecutive losing paper trades")
+    return {
+        "utc_day": day,
+        "daily_realized_pnl": round(daily_realized, 8),
+        "daily_loss_limit_quote": round(daily_limit, 8),
+        "consecutive_losses": consecutive_losses,
+        "entries_paused": bool(reasons),
+        "pause_reasons": reasons,
     }
 
 
@@ -56,6 +98,7 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
     """Process each hourly candle once; conservative stop-first if SL and TP both touched."""
     timestamp = timestamp or datetime.now(timezone.utc).isoformat()
     events = []
+    _risk_status(state, timestamp)
     for item in results:
         symbol = item["symbol"]
         price = float(item["price"])
@@ -94,6 +137,10 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
             continue
 
         if item.get("signal") != "WATCH BUY" or not item.get("trade_plan"):
+            continue
+        risk_status = _risk_status(state, timestamp)
+        if risk_status["entries_paused"]:
+            events.append("{}: paper entry paused; {}".format(symbol, ", ".join(risk_status["pause_reasons"])))
             continue
         if len(state["positions"]) >= MAX_OPEN_POSITIONS:
             events.append(f"{symbol}: paper entry skipped; maximum open positions reached")
@@ -154,6 +201,7 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
     )
     state["mode"] = "PAPER ONLY"
     state["real_orders_enabled"] = False
+    state["risk_status"] = _risk_status(state, timestamp)
     return {"state": state, "events": events}
 
 
