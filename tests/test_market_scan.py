@@ -258,4 +258,26 @@ def test_update_history_invalidates_legacy_signal_evaluations_once(tmp_path):
     assert saved["signal_evaluation_version"] == 2
     assert "evaluation_1h" not in saved["signals"][0]
     assert "evaluation_4h" not in saved["signals"][0]
+    assert saved["signals"][0]["evaluation_excluded"] is True
 
+
+
+
+def test_signal_evaluation_skips_legacy_records_excluded_during_migration():
+    from automation.market_scan import evaluate_signal_history, summarize_signal_performance
+
+    signals = [{
+        "symbol": "BTCUSDT",
+        "recorded_at": "2026-12-17T12:00:00+00:00",
+        "signal": "WATCH BUY",
+        "price": 100.0,
+        "evaluation_excluded": True,
+    }]
+    evaluate_signal_history(
+        signals,
+        [{"symbol": "BTCUSDT", "price": 80.0}],
+        "2026-12-23T18:30:00+00:00",
+    )
+    assert "evaluation_1h" not in signals[0]
+    assert "evaluation_4h" not in signals[0]
+    assert summarize_signal_performance(signals)["1h"]["evaluated"] == 0
