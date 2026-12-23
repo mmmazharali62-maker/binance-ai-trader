@@ -102,3 +102,34 @@ def test_persistent_engine_never_buys_wait_signal():
     assert result["state"]["trades"] == []
     assert result["state"]["quote_balance"] == INITIAL_QUOTE
     assert result["state"]["realized_pnl"] == 0.0
+
+
+def test_risk_sizing_records_stop_risk_within_half_percent_equity():
+    from pathlib import Path
+    from paper.engine import MAX_RISK_PER_TRADE
+
+    state = load_state(Path("nonexistent-risk-sizing-state.json"))
+    result = process_scan(state, [scan_item()], "2026-12-17T12:00:00+00:00")
+    position = result["state"]["positions"]["BTCUSDT"]
+    assert position["planned_stop_risk_quote"] <= position["risk_budget_quote"]
+    assert position["risk_budget_quote"] == pytest.approx(1000.0 * MAX_RISK_PER_TRADE)
+    assert position["planned_stop_risk_quote"] <= 5.0
+
+
+def test_paper_engine_caps_open_positions_at_three():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-position-cap-state.json"))
+    state["positions"] = {
+        "ETHUSDT": {"entry_price": 100.0, "quantity": 0.1, "cost_quote": 10.0,
+                    "stop_price": 90.0, "target_price": 120.0},
+        "BNBUSDT": {"entry_price": 100.0, "quantity": 0.1, "cost_quote": 10.0,
+                    "stop_price": 90.0, "target_price": 120.0},
+        "SOLUSDT": {"entry_price": 100.0, "quantity": 0.1, "cost_quote": 10.0,
+                    "stop_price": 90.0, "target_price": 120.0},
+    }
+    candidate = scan_item()
+    candidate["symbol"] = "BTCUSDT"
+    result = process_scan(state, [candidate], "2026-12-17T12:00:00+00:00")
+    assert "BTCUSDT" not in result["state"]["positions"]
+    assert "maximum open positions reached" in result["events"][0]
