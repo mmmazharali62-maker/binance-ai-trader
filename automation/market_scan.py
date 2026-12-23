@@ -122,14 +122,14 @@ def update_history(history_path: Path, timestamp: str, portfolio: dict, results:
     else:
         history = {"equity": [], "signals": []}
 
-    # Version 1 measured horizons from candle open_time, which could evaluate
-    # a new signal too early. Invalidate those legacy outcomes exactly once.
-    if history.get("signal_evaluation_version") != 2:
+    # Versions 1 and 2 may contain outcomes from the old timing rule or pre-exclusion
+    # migration. Exclude those legacy records from new statistics exactly once.
+    if history.get("signal_evaluation_version") != 3:
         for signal in history.setdefault("signals", []):
             signal.pop("evaluation_1h", None)
             signal.pop("evaluation_4h", None)
             signal["evaluation_excluded"] = True
-        history["signal_evaluation_version"] = 2
+        history["signal_evaluation_version"] = 3
 
     equity_point = {
         "timestamp": timestamp,
