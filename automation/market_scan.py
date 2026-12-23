@@ -76,6 +76,7 @@ def evaluate_signal_history(
                 "status": "EVALUATED",
                 "mark_price": mark,
                 "mark_candle_time": str(item["candle_time"]),
+                "mark_observed_at": observed_at,
                 "elapsed_minutes": round(elapsed / 60_000.0, 2),
                 "evaluation_lag_minutes": round((elapsed - horizon_ms) / 60_000.0, 2),
                 "method": "first observed scan at or after target horizon",
