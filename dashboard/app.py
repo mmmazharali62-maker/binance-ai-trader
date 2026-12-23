@@ -27,7 +27,7 @@ st.set_page_config(
 )
 
 LIVE_SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
-LIVE_STREAM_URL = "wss://stream.binance.com:443/stream?streams=" + "/".join(
+LIVE_STREAM_URL = "wss://data-stream.binance.vision/stream?streams=" + "/".join(
     f"{symbol.lower()}@trade" for symbol in LIVE_SYMBOLS
 )
 
