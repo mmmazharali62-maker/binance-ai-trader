@@ -84,18 +84,19 @@ def test_signal_evaluation_uses_only_watch_buy_and_records_horizons():
     from automation.market_scan import evaluate_signal_history, summarize_signal_performance
 
     signals = [
-        {"symbol": "BTCUSDT", "candle_time": "1000", "signal": "WATCH BUY", "price": 100.0},
-        {"symbol": "ETHUSDT", "candle_time": "1000", "signal": "WAIT", "price": 100.0},
+        {"symbol": "BTCUSDT", "candle_time": "2026-12-17T11:00:00+00:00", "recorded_at": "2026-12-17T12:00:00+00:00", "signal": "WATCH BUY", "price": 100.0},
+        {"symbol": "ETHUSDT", "candle_time": "2026-12-17T11:00:00+00:00", "recorded_at": "2026-12-17T12:00:00+00:00", "signal": "WAIT", "price": 100.0},
     ]
     current = [
-        {"symbol": "BTCUSDT", "candle_time": str(3_601_000), "price": 102.0},
-        {"symbol": "ETHUSDT", "candle_time": str(3_601_000), "price": 110.0},
+        {"symbol": "BTCUSDT", "candle_time": "2026-12-17T12:00:00+00:00", "price": 102.0},
+        {"symbol": "ETHUSDT", "candle_time": "2026-12-17T12:00:00+00:00", "price": 110.0},
     ]
-    evaluate_signal_history(signals, current)
+    evaluate_signal_history(signals, current, "2026-12-17T13:00:00+00:00")
 
     assert signals[0]["evaluation_1h"]["outcome"] == "UP"
     assert signals[0]["evaluation_1h"]["return_pct"] == 2.0
     assert signals[0]["evaluation_1h"]["evaluation_lag_minutes"] == 0.0
+    assert signals[0]["evaluation_1h"]["mark_observed_at"] == "2026-12-17T13:00:00+00:00"
     assert signals[0]["evaluation_1h"]["method"] == "first observed scan at or after target horizon"
     assert "evaluation_1h" not in signals[1]
     stats = summarize_signal_performance(signals)
@@ -109,13 +110,15 @@ def test_signal_evaluation_reports_lag_when_scan_misses_target_horizon():
 
     signals = [{
         "symbol": "BTCUSDT",
-        "candle_time": "1000",
+        "candle_time": "2026-12-17T11:00:00+00:00",
+        "recorded_at": "2026-12-17T12:00:00+00:00",
         "signal": "WATCH BUY",
         "price": 100.0,
     }]
     evaluate_signal_history(
         signals,
-        [{"symbol": "BTCUSDT", "candle_time": str(3_901_000), "price": 103.0}],
+        [{"symbol": "BTCUSDT", "candle_time": "2026-12-17T13:05:00+00:00", "price": 103.0}],
+        "2026-12-17T13:05:00+00:00",
     )
 
     result = signals[0]["evaluation_1h"]
@@ -125,19 +128,42 @@ def test_signal_evaluation_reports_lag_when_scan_misses_target_horizon():
     assert result["method"] == "first observed scan at or after target horizon"
 
 
+def test_signal_evaluation_does_not_use_candle_open_time_as_signal_time():
+    from automation.market_scan import evaluate_signal_history
+
+    signals = [{
+        "symbol": "BTCUSDT",
+        "candle_time": "2026-12-17T11:00:00+00:00",
+        "recorded_at": "2026-12-17T12:55:00+00:00",
+        "signal": "WATCH BUY",
+        "price": 100.0,
+    }]
+    # The candle opened almost two hours ago, but the signal was observed
+    # only five minutes ago; neither horizon should be evaluated yet.
+    evaluate_signal_history(
+        signals,
+        [{"symbol": "BTCUSDT", "candle_time": "2026-12-17T13:00:00+00:00", "price": 102.0}],
+        "2026-12-17T13:00:00+00:00",
+    )
+    assert "evaluation_1h" not in signals[0]
+    assert "evaluation_4h" not in signals[0]
+
+
 def test_signal_evaluation_does_not_rewrite_existing_evaluation():
     from automation.market_scan import evaluate_signal_history
 
     signals = [{
         "symbol": "BTCUSDT",
-        "candle_time": "1000",
+        "candle_time": "2026-12-17T11:00:00+00:00",
+        "recorded_at": "2026-12-17T12:00:00+00:00",
         "signal": "WATCH BUY",
         "price": 100.0,
         "evaluation_1h": {"status": "EVALUATED", "return_pct": 1.0, "outcome": "UP"},
     }]
     evaluate_signal_history(
         signals,
-        [{"symbol": "BTCUSDT", "candle_time": str(14_401_000), "price": 80.0}],
+        [{"symbol": "BTCUSDT", "candle_time": "2026-12-17T16:00:00+00:00", "price": 80.0}],
+        "2026-12-17T16:00:00+00:00",
     )
     assert signals[0]["evaluation_1h"]["return_pct"] == 1.0
     assert signals[0]["evaluation_4h"]["outcome"] == "DOWN"
