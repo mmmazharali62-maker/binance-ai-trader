@@ -1,6 +1,6 @@
 # Binance Spot Market Scan
 
-- Generated (UTC): 2026-12-23T18:11:13.167556+00:00
+- Generated (UTC): 2026-12-23T18:18:21.890518+00:00
 - Mode: **PAPER / READ-ONLY**
 - Real orders: **DISABLED**
 - Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.
@@ -21,8 +21,6 @@
 - Open positions: 3
 - Realized P/L: -5.4648 USDT
 - Real Binance orders: **DISABLED**
-- BNBUSDT: simulated buy at 451.1 USDT; no real order sent
-- SOLUSDT: simulated buy at 59.08 USDT; no real order sent
 
 ## Explainable decision notes
 
