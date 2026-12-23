@@ -7,7 +7,9 @@ from pathlib import Path
 
 FEE_RATE = 0.001
 INITIAL_QUOTE = 1000.0
-TRADE_ALLOCATION = 0.05  # 5% of initial virtual balance per position
+TRADE_ALLOCATION = 0.05  # Hard cap: 5% of initial virtual balance per position
+MAX_RISK_PER_TRADE = 0.005  # Planned stop risk capped at 0.5% of current equity
+MAX_OPEN_POSITIONS = 3
 STATE_VERSION = 1
 
 
@@ -93,24 +95,43 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
 
         if item.get("signal") != "WATCH BUY" or not item.get("trade_plan"):
             continue
-        allocation = min(
-            float(state["initial_quote_balance"]) * TRADE_ALLOCATION,
-            float(state["quote_balance"]),
-        )
+        if len(state["positions"]) >= MAX_OPEN_POSITIONS:
+            events.append(f"{symbol}: paper entry skipped; maximum open positions reached")
+            continue
+        plan = item["trade_plan"]
+        stop_price = float(plan["stop_reference"])
+        target_price = float(plan["take_profit_reference"])
+        if stop_price <= 0 or stop_price >= price or target_price <= price:
+            events.append(f"{symbol}: paper entry skipped; invalid stop/target references")
+            continue
+
+        equity_before_entry = mark_to_market(state, {
+            x["symbol"]: float(x["price"]) for x in results
+        })
+        risk_budget = equity_before_entry * MAX_RISK_PER_TRADE
+        stop_distance_pct = (price - stop_price) / price
+        if stop_distance_pct <= 0:
+            continue
+        risk_limited_notional = risk_budget / stop_distance_pct
+        allocation_cap = float(state["initial_quote_balance"]) * TRADE_ALLOCATION
+        allocation = min(allocation_cap, float(state["quote_balance"]), risk_limited_notional)
         if allocation <= 0:
             continue
         fee = allocation * FEE_RATE
         quantity = (allocation - fee) / price
-        plan = item["trade_plan"]
-        if float(plan["stop_reference"]) >= price or float(plan["take_profit_reference"]) <= price:
+        planned_stop_risk = quantity * (price - stop_price) + fee
+        if planned_stop_risk > risk_budget + 1e-8:
+            events.append(f"{symbol}: paper entry skipped; planned risk exceeds risk budget")
             continue
         state["quote_balance"] -= allocation
         state["positions"][symbol] = {
             "entry_price": price,
             "quantity": quantity,
             "cost_quote": allocation,
-            "stop_price": float(plan["stop_reference"]),
-            "target_price": float(plan["take_profit_reference"]),
+            "stop_price": stop_price,
+            "target_price": target_price,
+            "risk_budget_quote": round(risk_budget, 8),
+            "planned_stop_risk_quote": round(planned_stop_risk, 8),
             "opened_at": timestamp,
         }
         state["trades"].append({
