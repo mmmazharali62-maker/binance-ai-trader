@@ -231,3 +231,31 @@ def test_scan_health_distinguishes_healthy_partial_and_failed():
     failed = summarize_scan_health([], [{"symbol": symbol, "error": "timeout"} for symbol in SYMBOLS])
     assert failed["status"] == "FAILED"
     assert failed["symbols_scanned"] == 0
+
+
+
+def test_update_history_invalidates_legacy_signal_evaluations_once(tmp_path):
+    import json
+    from automation.market_scan import update_history
+
+    history_path = tmp_path / "history.json"
+    history_path.write_text(json.dumps({
+        "equity": [],
+        "signals": [{
+            "symbol": "BTCUSDT",
+            "candle_time": "1797505200000",
+            "recorded_at": "2026-12-17T12:00:00+00:00",
+            "signal": "WATCH BUY",
+            "price": 100.0,
+            "evaluation_1h": {"status": "EVALUATED", "outcome": "UP", "return_pct": 3.0},
+            "evaluation_4h": {"status": "EVALUATED", "outcome": "UP", "return_pct": 5.0},
+        }],
+    }), encoding="utf-8")
+
+    portfolio = {"equity": 1000, "quote_balance": 1000, "realized_pnl": 0, "open_positions": 0}
+    saved = update_history(history_path, "2026-12-17T12:05:00+00:00", portfolio, [])
+
+    assert saved["signal_evaluation_version"] == 2
+    assert "evaluation_1h" not in saved["signals"][0]
+    assert "evaluation_4h" not in saved["signals"][0]
+
