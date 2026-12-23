@@ -298,6 +298,7 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
         "realized_pnl": paper_result["state"]["realized_pnl"],
         "events": paper_result["events"],
     }
+    payload["paper_risk_status"] = paper_result["state"].get("risk_status", {})
     payload["open_positions_detail"] = [
         {
             "symbol": symbol,
