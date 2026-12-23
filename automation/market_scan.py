@@ -118,6 +118,14 @@ def update_history(history_path: Path, timestamp: str, portfolio: dict, results:
     else:
         history = {"equity": [], "signals": []}
 
+    # Version 1 measured horizons from candle open_time, which could evaluate
+    # a new signal too early. Invalidate those legacy outcomes exactly once.
+    if history.get("signal_evaluation_version") != 2:
+        for signal in history.setdefault("signals", []):
+            signal.pop("evaluation_1h", None)
+            signal.pop("evaluation_4h", None)
+        history["signal_evaluation_version"] = 2
+
     equity_point = {
         "timestamp": timestamp,
         "equity": float(portfolio["equity"]),
