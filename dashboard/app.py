@@ -24,18 +24,12 @@ LIVE_SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 LIVE_STREAM_URL = "wss://stream.binance.com:443/stream?streams=" + "/".join(
     f"{symbol.lower()}@trade" for symbol in LIVE_SYMBOLS
 )
-_LIVE_LOCK = threading.Lock()
-_LIVE_CACHE = {}
-_LIVE_STATE = {"status": "STARTING", "last_message": None, "error": None}
-_LIVE_THREAD_STARTED = False
-
-
-def _start_live_trade_stream():
-    """Start one process-wide, reconnecting, public Binance trade stream."""
-    global _LIVE_THREAD_STARTED
-    if _LIVE_THREAD_STARTED:
-        return
-    _LIVE_THREAD_STARTED = True
+@st.cache_resource
+def get_live_manager():
+    """Keep one WebSocket worker and its state across Streamlit script reruns."""
+    lock = threading.Lock()
+    cache = {}
+    state = {"status": "STARTING", "last_message": None, "error": None}
 
     def worker():
         delay = 2
@@ -43,8 +37,8 @@ def _start_live_trade_stream():
             def on_open(_ws):
                 nonlocal delay
                 delay = 2
-                with _LIVE_LOCK:
-                    _LIVE_STATE.update(status="CONNECTED", error=None)
+                with lock:
+                    state.update(status="CONNECTED", error=None)
 
             def on_message(_ws, message):
                 try:
@@ -54,23 +48,23 @@ def _start_live_trade_stream():
                         return
                     price = float(payload["p"])
                     event_ms = int(payload["T"])
-                    with _LIVE_LOCK:
-                        _LIVE_CACHE[symbol] = {
+                    with lock:
+                        cache[symbol] = {
                             "price": price,
                             "event_ms": event_ms,
                             "received_ms": int(time.time() * 1000),
                         }
-                        _LIVE_STATE.update(status="CONNECTED", last_message=event_ms, error=None)
+                        state.update(status="CONNECTED", last_message=event_ms, error=None)
                 except (KeyError, TypeError, ValueError, json.JSONDecodeError):
                     return
 
             def on_error(_ws, error):
-                with _LIVE_LOCK:
-                    _LIVE_STATE.update(status="RECONNECTING", error=str(error)[:240])
+                with lock:
+                    state.update(status="RECONNECTING", error=str(error)[:240])
 
             def on_close(_ws, _code, _message):
-                with _LIVE_LOCK:
-                    _LIVE_STATE["status"] = "RECONNECTING"
+                with lock:
+                    state["status"] = "RECONNECTING"
 
             try:
                 client = websocket.WebSocketApp(
@@ -80,19 +74,21 @@ def _start_live_trade_stream():
                     on_error=on_error,
                     on_close=on_close,
                 )
-                client.run_forever(ping_interval=20, ping_timeout=10)
+                client.run_forever(ping_interval=20, ping_timeout=10, skip_utf8_validation=True)
             except Exception as exc:
-                with _LIVE_LOCK:
-                    _LIVE_STATE.update(status="RECONNECTING", error=str(exc)[:240])
+                with lock:
+                    state.update(status="RECONNECTING", error=str(exc)[:240])
             time.sleep(delay)
             delay = min(delay * 2, 30)
 
-    threading.Thread(target=worker, name="binance-public-trade-stream", daemon=True).start()
+    thread = threading.Thread(target=worker, name="binance-public-trade-stream", daemon=True)
+    thread.start()
 
+    def snapshot():
+        with lock:
+            return dict(state), {key: dict(value) for key, value in cache.items()}
 
-def get_live_snapshot():
-    with _LIVE_LOCK:
-        return dict(_LIVE_STATE), {key: dict(value) for key, value in _LIVE_CACHE.items()}
+    return snapshot
 
 
 
@@ -117,8 +113,8 @@ st.caption("This dashboard displays the latest report committed by GitHub Action
 st.divider()
 st.subheader("Live Binance Spot prices")
 st.caption("Public trade stream; prices update when Binance reports an actual trade. No account connection or orders.")
-_start_live_trade_stream()
-_live_state, _live_prices = get_live_snapshot()
+_live_snapshot = get_live_manager()
+_live_state, _live_prices = _live_snapshot()
 _live_cols = st.columns(5)
 for _index, _symbol in enumerate(LIVE_SYMBOLS):
     _tick = _live_prices.get(_symbol)
@@ -136,6 +132,8 @@ elif _live_state.get("status") == "RECONNECTING":
     st.warning("Binance stream reconnecting. " + (_live_state.get("error") or ""))
 else:
     st.info("Connecting to Binance public trade stream…")
+if _live_state.get("error"):
+    st.caption("Connection diagnostic: " + _live_state["error"])
 st.caption("Feed is event-driven: a symbol updates when a trade occurs, not on a guaranteed one-second timer. Streamlit may sleep when inactive.")
 if REPORT_PATH.exists():
     try:
