@@ -34,28 +34,37 @@ def keep_closed_candles(frame: pd.DataFrame, server_time_ms: int) -> pd.DataFram
 
 
 
-def evaluate_signal_history(signals: list[dict], results: list[dict]) -> None:
+def evaluate_signal_history(
+    signals: list[dict], results: list[dict], observed_at: str
+) -> None:
     """Evaluate WATCH BUY observations at the first scan observed at/after 1h/4h.
 
-    If a scheduled scan is delayed, the mark can be later than the exact
-    horizon. evaluation_lag_minutes makes that sampling delay explicit.
-    Returns are raw close-to-close changes, not fee-adjusted trade P/L and
-    not a probability of future profit.
+    Horizons are measured from recorded_at (the actual scan observation time),
+    never from candle_time (the candle's opening timestamp). This prevents a
+    newly generated signal from being evaluated prematurely just because its
+    source hourly candle opened an hour earlier.
+    If a scheduled scan is delayed, evaluation_lag_minutes records the delay.
+    Returns are raw price changes, not fee-adjusted trade P/L or a probability
+    of future profit.
     """
     current = {item["symbol"]: item for item in results}
+    try:
+        observed_ms = int(datetime.fromisoformat(observed_at.replace("Z", "+00:00")).timestamp() * 1000)
+    except (TypeError, ValueError, OverflowError):
+        return
     for signal in signals:
         item = current.get(signal.get("symbol"))
         if not item or signal.get("signal") != "WATCH BUY":
             continue
         try:
-            origin_ms = int(float(signal["candle_time"]))
-            current_ms = int(float(item["candle_time"]))
+            origin_ms = int(datetime.fromisoformat(signal["recorded_at"].replace("Z", "+00:00")).timestamp() * 1000)
             entry = float(signal["price"])
             mark = float(item["price"])
         except (KeyError, TypeError, ValueError, OverflowError):
             continue
-        if entry <= 0 or current_ms < origin_ms or mark <= 0:
+        if entry <= 0 or observed_ms < origin_ms or mark <= 0:
             continue
+        current_ms = observed_ms
         elapsed = current_ms - origin_ms
         for label, horizon_ms in (("1h", 3_600_000), ("4h", 14_400_000)):
             key = f"evaluation_{label}"
@@ -122,7 +131,7 @@ def update_history(history_path: Path, timestamp: str, portfolio: dict, results:
     history["equity"] = equity[-1000:]
 
     signals = history.setdefault("signals", [])
-    evaluate_signal_history(signals, results)
+    evaluate_signal_history(signals, results, timestamp)
     seen = {(item.get("symbol"), str(item.get("candle_time"))) for item in signals}
     for result in results:
         key = (result["symbol"], str(result.get("candle_time", timestamp)))
