@@ -53,6 +53,10 @@ def evaluate_signal_history(
     except (TypeError, ValueError, OverflowError):
         return
     for signal in signals:
+        # Historical records present during the v2 migration are excluded:
+        # their original target-horizon observation was not captured reliably.
+        if signal.get("evaluation_excluded"):
+            continue
         item = current.get(signal.get("symbol"))
         if not item or signal.get("signal") != "WATCH BUY":
             continue
@@ -124,6 +128,7 @@ def update_history(history_path: Path, timestamp: str, portfolio: dict, results:
         for signal in history.setdefault("signals", []):
             signal.pop("evaluation_1h", None)
             signal.pop("evaluation_4h", None)
+            signal["evaluation_excluded"] = True
         history["signal_evaluation_version"] = 2
 
     equity_point = {
