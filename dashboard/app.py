@@ -20,13 +20,21 @@ REPORT_PATH = ROOT / "reports" / "latest.json"
 STATE_PATH = ROOT / "paper" / "state.json"
 BACKTEST_PATH = ROOT / "reports" / "backtest_latest.json"
 
+st.set_page_config(
+    page_title="Binance Spot Trading Lab",
+    page_icon="📈",
+    layout="wide",
+)
+
 LIVE_SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 LIVE_STREAM_URL = "wss://stream.binance.com:443/stream?streams=" + "/".join(
     f"{symbol.lower()}@trade" for symbol in LIVE_SYMBOLS
 )
+
+
 @st.cache_resource
 def get_live_manager():
-    """Keep one WebSocket worker and its state across Streamlit script reruns."""
+    """Keep one read-only Binance WebSocket worker across Streamlit reruns."""
     lock = threading.Lock()
     cache = {}
     state = {"status": "STARTING", "last_message": None, "error": None}
@@ -46,15 +54,18 @@ def get_live_manager():
                     symbol = payload["s"]
                     if symbol not in LIVE_SYMBOLS:
                         return
-                    price = float(payload["p"])
-                    event_ms = int(payload["T"])
+                    tick = {
+                        "price": float(payload["p"]),
+                        "event_ms": int(payload["T"]),
+                        "received_ms": int(time.time() * 1000),
+                    }
                     with lock:
-                        cache[symbol] = {
-                            "price": price,
-                            "event_ms": event_ms,
-                            "received_ms": int(time.time() * 1000),
-                        }
-                        state.update(status="CONNECTED", last_message=event_ms, error=None)
+                        cache[symbol] = tick
+                        state.update(
+                            status="CONNECTED",
+                            last_message=tick["event_ms"],
+                            error=None,
+                        )
                 except (KeyError, TypeError, ValueError, json.JSONDecodeError):
                     return
 
@@ -74,29 +85,32 @@ def get_live_manager():
                     on_error=on_error,
                     on_close=on_close,
                 )
-                client.run_forever(ping_interval=20, ping_timeout=10, skip_utf8_validation=True)
+                client.run_forever(
+                    ping_interval=20,
+                    ping_timeout=10,
+                    skip_utf8_validation=True,
+                )
             except Exception as exc:
                 with lock:
                     state.update(status="RECONNECTING", error=str(exc)[:240])
+
             time.sleep(delay)
             delay = min(delay * 2, 30)
 
-    thread = threading.Thread(target=worker, name="binance-public-trade-stream", daemon=True)
+    thread = threading.Thread(
+        target=worker,
+        name="binance-public-trade-stream",
+        daemon=True,
+    )
     thread.start()
 
     def snapshot():
         with lock:
-            return dict(state), {key: dict(value) for key, value in cache.items()}
+            return dict(state), {symbol: dict(tick) for symbol, tick in cache.items()}
 
     return snapshot
 
 
-
-st.set_page_config(
-    page_title="Binance Spot Trading Lab",
-    page_icon="📈",
-    layout="wide",
-)
 
 st.title("📈 Binance Spot Trading Lab")
 st.success("Dashboard is running.")
