@@ -255,7 +255,7 @@ def test_update_history_invalidates_legacy_signal_evaluations_once(tmp_path):
     portfolio = {"equity": 1000, "quote_balance": 1000, "realized_pnl": 0, "open_positions": 0}
     saved = update_history(history_path, "2026-12-17T12:05:00+00:00", portfolio, [])
 
-    assert saved["signal_evaluation_version"] == 2
+    assert saved["signal_evaluation_version"] == 3
     assert "evaluation_1h" not in saved["signals"][0]
     assert "evaluation_4h" not in saved["signals"][0]
     assert saved["signals"][0]["evaluation_excluded"] is True
