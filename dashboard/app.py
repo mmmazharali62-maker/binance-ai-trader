@@ -5,7 +5,12 @@ Displays repository reports only. It has no exchange credentials or order functi
 from __future__ import annotations
 
 import json
+import threading
+import time
+from datetime import datetime, timezone
 from pathlib import Path
+
+import websocket
 
 import streamlit as st
 from streamlit_autorefresh import st_autorefresh
@@ -14,6 +19,82 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "reports" / "latest.json"
 STATE_PATH = ROOT / "paper" / "state.json"
 BACKTEST_PATH = ROOT / "reports" / "backtest_latest.json"
+
+LIVE_SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
+LIVE_STREAM_URL = "wss://stream.binance.com:443/stream?streams=" + "/".join(
+    f"{symbol.lower()}@trade" for symbol in LIVE_SYMBOLS
+)
+_LIVE_LOCK = threading.Lock()
+_LIVE_CACHE = {}
+_LIVE_STATE = {"status": "STARTING", "last_message": None, "error": None}
+_LIVE_THREAD_STARTED = False
+
+
+def _start_live_trade_stream():
+    """Start one process-wide, reconnecting, public Binance trade stream."""
+    global _LIVE_THREAD_STARTED
+    if _LIVE_THREAD_STARTED:
+        return
+    _LIVE_THREAD_STARTED = True
+
+    def worker():
+        delay = 2
+        while True:
+            def on_open(_ws):
+                nonlocal delay
+                delay = 2
+                with _LIVE_LOCK:
+                    _LIVE_STATE.update(status="CONNECTED", error=None)
+
+            def on_message(_ws, message):
+                try:
+                    payload = json.loads(message).get("data", {})
+                    symbol = payload["s"]
+                    if symbol not in LIVE_SYMBOLS:
+                        return
+                    price = float(payload["p"])
+                    event_ms = int(payload["T"])
+                    with _LIVE_LOCK:
+                        _LIVE_CACHE[symbol] = {
+                            "price": price,
+                            "event_ms": event_ms,
+                            "received_ms": int(time.time() * 1000),
+                        }
+                        _LIVE_STATE.update(status="CONNECTED", last_message=event_ms, error=None)
+                except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+                    return
+
+            def on_error(_ws, error):
+                with _LIVE_LOCK:
+                    _LIVE_STATE.update(status="RECONNECTING", error=str(error)[:240])
+
+            def on_close(_ws, _code, _message):
+                with _LIVE_LOCK:
+                    _LIVE_STATE["status"] = "RECONNECTING"
+
+            try:
+                client = websocket.WebSocketApp(
+                    LIVE_STREAM_URL,
+                    on_open=on_open,
+                    on_message=on_message,
+                    on_error=on_error,
+                    on_close=on_close,
+                )
+                client.run_forever(ping_interval=20, ping_timeout=10)
+            except Exception as exc:
+                with _LIVE_LOCK:
+                    _LIVE_STATE.update(status="RECONNECTING", error=str(exc)[:240])
+            time.sleep(delay)
+            delay = min(delay * 2, 30)
+
+    threading.Thread(target=worker, name="binance-public-trade-stream", daemon=True).start()
+
+
+def get_live_snapshot():
+    with _LIVE_LOCK:
+        return dict(_LIVE_STATE), {key: dict(value) for key, value in _LIVE_CACHE.items()}
+
+
 
 st.set_page_config(
     page_title="Binance Spot Trading Lab",
@@ -32,6 +113,30 @@ st.warning(
 st_autorefresh(interval=60_000, key="zavora_binance_dashboard_refresh")
 st.caption("Dashboard auto-refreshes every 60 seconds. Market data itself updates when the GitHub scan workflow completes (normally every 5 minutes; GitHub may delay scheduled runs).")
 st.caption("This dashboard displays the latest report committed by GitHub Actions.")
+
+st.divider()
+st.subheader("Live Binance Spot prices")
+st.caption("Public trade stream; prices update when Binance reports an actual trade. No account connection or orders.")
+_start_live_trade_stream()
+_live_state, _live_prices = get_live_snapshot()
+_live_cols = st.columns(5)
+for _index, _symbol in enumerate(LIVE_SYMBOLS):
+    _tick = _live_prices.get(_symbol)
+    if _tick:
+        _age = max(0, int(time.time() * 1000) - _tick["received_ms"])
+        _event_time = datetime.fromtimestamp(_tick["event_ms"] / 1000, tz=timezone.utc)
+        _live_cols[_index].metric(_symbol, f'{_tick["price"]:,.6g} USDT')
+        _live_cols[_index].caption(f"Trade: {_event_time:%H:%M:%S} UTC · {_age // 1000}s ago")
+    else:
+        _live_cols[_index].metric(_symbol, "Waiting for trade…")
+        _live_cols[_index].caption("No trade received yet")
+if _live_state.get("status") == "CONNECTED":
+    st.success("Binance public WebSocket connected.")
+elif _live_state.get("status") == "RECONNECTING":
+    st.warning("Binance stream reconnecting. " + (_live_state.get("error") or ""))
+else:
+    st.info("Connecting to Binance public trade stream…")
+st.caption("Feed is event-driven: a symbol updates when a trade occurs, not on a guaranteed one-second timer. Streamlit may sleep when inactive.")
 if REPORT_PATH.exists():
     try:
         report = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
