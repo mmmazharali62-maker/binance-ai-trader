@@ -136,7 +136,11 @@ for _index, _symbol in enumerate(LIVE_SYMBOLS):
         _age = max(0, int(time.time() * 1000) - _tick["received_ms"])
         _event_time = datetime.fromtimestamp(_tick["event_ms"] / 1000, tz=timezone.utc)
         _live_cols[_index].metric(_symbol, f'{_tick["price"]:,.6g} USDT')
-        _live_cols[_index].caption(f"Trade: {_event_time:%H:%M:%S} UTC · {_age // 1000}s ago")
+        _age_label = f"{_age // 1000}s ago"
+        if _age > 30_000:
+            _live_cols[_index].caption(f"Last trade: {_event_time:%H:%M:%S} UTC · {_age_label} · DELAYED")
+        else:
+            _live_cols[_index].caption(f"Last trade: {_event_time:%H:%M:%S} UTC · {_age_label}")
     else:
         _live_cols[_index].metric(_symbol, "Waiting for trade…")
         _live_cols[_index].caption("No trade received yet")
@@ -148,7 +152,7 @@ else:
     st.info("Connecting to Binance public trade stream…")
 if _live_state.get("error"):
     st.caption("Connection diagnostic: " + _live_state["error"])
-st.caption("Feed is event-driven: a symbol updates when a trade occurs, not on a guaranteed one-second timer. Streamlit may sleep when inactive.")
+st.caption("Feed is event-driven: a symbol updates when a trade occurs, not on a guaranteed one-second timer. A last trade older than 30 seconds is marked DELAYED. Streamlit may sleep when inactive.")
 if REPORT_PATH.exists():
     try:
         report = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
@@ -178,7 +182,18 @@ if report:
         st.dataframe(
             [{
                 "Pair": item["symbol"],
-                "Price (USDT)": item["price"],
+                "Live spot (USDT)": (
+                    _live_prices[item["symbol"]]["price"]
+                    if item["symbol"] in _live_prices else None
+                ),
+                "Last closed 1h (USDT)": item["price"],
+                "Live vs 1h close (%)": (
+                    round(
+                        (_live_prices[item["symbol"]]["price"] / item["price"] - 1) * 100,
+                        3,
+                    )
+                    if item["symbol"] in _live_prices and item["price"] else None
+                ),
                 "RSI 1h": item["rsi_1h"],
                 "15m trend": item["trend_15m"],
                 "4h trend": item["trend_4h"],
