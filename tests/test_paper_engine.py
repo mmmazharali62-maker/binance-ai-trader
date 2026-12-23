@@ -173,3 +173,29 @@ def test_paper_engine_resets_daily_loss_reference_on_new_utc_day():
     result = process_scan(state, [scan_item()], "2026-12-23T11:00:00+00:00")
     assert result["state"]["risk_status"]["entries_paused"] is False
     assert len(result["state"]["positions"]) == 1
+
+
+def test_new_utc_day_start_equity_uses_current_marks_for_open_positions():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-marked-equity-reset-state.json"))
+    state["quote_balance"] = 900.0
+    state["equity"] = 1000.0  # previous scan's mark
+    state["positions"] = {
+        "ETHUSDT": {
+            "entry_price": 100.0,
+            "quantity": 1.0,
+            "cost_quote": 100.0,
+            "stop_price": 90.0,
+            "target_price": 150.0,
+            "opened_at": "2026-12-22T23:00:00+00:00",
+        }
+    }
+    item = scan_item(signal="WAIT", candle="new-day-candle", price=120.0, high=121.0, low=119.0)
+    item["symbol"] = "ETHUSDT"
+    item["trade_plan"] = None
+
+    result = process_scan(state, [item], "2026-12-23T00:01:00+00:00")
+
+    assert result["state"]["risk_day_start_equity"] == pytest.approx(1020.0)
+    assert result["state"]["risk_status"]["daily_loss_limit_quote"] == pytest.approx(20.4)
