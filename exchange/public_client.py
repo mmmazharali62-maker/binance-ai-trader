@@ -25,11 +25,14 @@ class BinancePublicClient:
                 response.raise_for_status()
                 return response.json()
             except requests.RequestException as exc:
+                response_obj = getattr(exc, "response", None)
+                error_status = getattr(response_obj, "status_code", None)
+                if error_status is not None and error_status != 429 and not 500 <= int(error_status) <= 599:
+                    raise
                 last_error = exc
                 if attempt == 2:
                     break
                 retry_after = 0.0
-                response_obj = getattr(exc, "response", None)
                 if response_obj is not None:
                     try:
                         retry_after = min(5.0, max(0.0, float(response_obj.headers.get("Retry-After", 0))))
