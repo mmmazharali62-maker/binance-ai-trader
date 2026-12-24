@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T10:54:27.597248+00:00",
+  "generated_at_utc": "2026-12-24T10:55:54.498356+00:00",
   "mode": "MULTI-TIMEFRAME HISTORICAL BACKTEST ONLY",
   "research_gate": {
     "status": "NOT READY FOR REAL-MONEY TRADING",
@@ -117,6 +117,60 @@
         "average_return_pct": -3.141536,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -5.321203,
+          "oos_max_drawdown_pct": 7.382352,
+          "oos_closed_trades": 13,
+          "oos_win_rate_pct": 30.7692,
+          "oos_profit_factor": 0.500661,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -4.91935,
+          "oos_max_drawdown_pct": 7.539891,
+          "oos_closed_trades": 12,
+          "oos_win_rate_pct": 33.3333,
+          "oos_profit_factor": 0.510015,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -3.298693,
+          "oos_max_drawdown_pct": 5.624786,
+          "oos_closed_trades": 10,
+          "oos_win_rate_pct": 40.0,
+          "oos_profit_factor": 0.578778,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -8.009875,
+          "oos_max_drawdown_pct": 9.164133,
+          "oos_closed_trades": 18,
+          "oos_win_rate_pct": 22.2222,
+          "oos_profit_factor": 0.328095,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -240,6 +294,60 @@
         "average_return_pct": -3.426045,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -5.302181,
+          "oos_max_drawdown_pct": 8.365067,
+          "oos_closed_trades": 11,
+          "oos_win_rate_pct": 27.2727,
+          "oos_profit_factor": 0.517147,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -4.006472,
+          "oos_max_drawdown_pct": 7.390618,
+          "oos_closed_trades": 10,
+          "oos_win_rate_pct": 30.0,
+          "oos_profit_factor": 0.601663,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -1.868247,
+          "oos_max_drawdown_pct": 6.064825,
+          "oos_closed_trades": 7,
+          "oos_win_rate_pct": 42.8571,
+          "oos_profit_factor": 0.751627,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -6.627623,
+          "oos_max_drawdown_pct": 9.181503,
+          "oos_closed_trades": 16,
+          "oos_win_rate_pct": 37.5,
+          "oos_profit_factor": 0.411634,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -363,6 +471,60 @@
         "average_return_pct": -2.909811,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -3.990904,
+          "oos_max_drawdown_pct": 5.368692,
+          "oos_closed_trades": 11,
+          "oos_win_rate_pct": 27.2727,
+          "oos_profit_factor": 0.47561,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -4.016779,
+          "oos_max_drawdown_pct": 6.297775,
+          "oos_closed_trades": 8,
+          "oos_win_rate_pct": 37.5,
+          "oos_profit_factor": 0.489123,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -3.746225,
+          "oos_max_drawdown_pct": 5.806375,
+          "oos_closed_trades": 7,
+          "oos_win_rate_pct": 42.8571,
+          "oos_profit_factor": 0.499825,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -5.225439,
+          "oos_max_drawdown_pct": 5.899914,
+          "oos_closed_trades": 17,
+          "oos_win_rate_pct": 35.2941,
+          "oos_profit_factor": 0.438803,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -486,6 +648,60 @@
         "average_return_pct": -3.884361,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -8.065017,
+          "oos_max_drawdown_pct": 10.037416,
+          "oos_closed_trades": 13,
+          "oos_win_rate_pct": 23.0769,
+          "oos_profit_factor": 0.341911,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -8.05945,
+          "oos_max_drawdown_pct": 9.969643,
+          "oos_closed_trades": 13,
+          "oos_win_rate_pct": 23.0769,
+          "oos_profit_factor": 0.343414,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -6.818194,
+          "oos_max_drawdown_pct": 8.553351,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 33.3333,
+          "oos_profit_factor": 0.383551,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -8.357547,
+          "oos_max_drawdown_pct": 9.962723,
+          "oos_closed_trades": 17,
+          "oos_win_rate_pct": 29.4118,
+          "oos_profit_factor": 0.345265,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -609,6 +825,60 @@
         "average_return_pct": -1.453355,
         "positive_folds": 1
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -1.664867,
+          "oos_max_drawdown_pct": 4.625193,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 44.4444,
+          "oos_profit_factor": 0.718697,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -2.529716,
+          "oos_max_drawdown_pct": 5.3134,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 44.4444,
+          "oos_profit_factor": 0.63106,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -4.594014,
+          "oos_max_drawdown_pct": 7.204354,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 33.3333,
+          "oos_profit_factor": 0.299498,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -1.701369,
+          "oos_max_drawdown_pct": 4.595141,
+          "oos_closed_trades": 13,
+          "oos_win_rate_pct": 46.1538,
+          "oos_profit_factor": 0.750543,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -732,6 +1002,60 @@
         "average_return_pct": 1.909605,
         "positive_folds": 1
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -0.217176,
+          "oos_max_drawdown_pct": 8.799905,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 33.3333,
+          "oos_profit_factor": 0.798033,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -1.490009,
+          "oos_max_drawdown_pct": 7.254305,
+          "oos_closed_trades": 5,
+          "oos_win_rate_pct": 40.0,
+          "oos_profit_factor": 0.37694,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -1.119198,
+          "oos_max_drawdown_pct": 6.68265,
+          "oos_closed_trades": 4,
+          "oos_win_rate_pct": 25.0,
+          "oos_profit_factor": 0.331452,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -0.642795,
+          "oos_max_drawdown_pct": 9.539887,
+          "oos_closed_trades": 17,
+          "oos_win_rate_pct": 41.1765,
+          "oos_profit_factor": 0.956119,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -855,6 +1179,60 @@
         "average_return_pct": 0.541413,
         "positive_folds": 2
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": 0.316457,
+          "oos_max_drawdown_pct": 6.086387,
+          "oos_closed_trades": 12,
+          "oos_win_rate_pct": 41.6667,
+          "oos_profit_factor": 1.023737,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": 2.36365,
+          "oos_max_drawdown_pct": 5.365014,
+          "oos_closed_trades": 10,
+          "oos_win_rate_pct": 50.0,
+          "oos_profit_factor": 1.26421,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": 4.217501,
+          "oos_max_drawdown_pct": 6.332124,
+          "oos_closed_trades": 6,
+          "oos_win_rate_pct": 66.6667,
+          "oos_profit_factor": 2.131627,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -12.964595,
+          "oos_max_drawdown_pct": 16.698954,
+          "oos_closed_trades": 14,
+          "oos_win_rate_pct": 28.5714,
+          "oos_profit_factor": 0.361864,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -978,6 +1356,60 @@
         "average_return_pct": -1.399364,
         "positive_folds": 1
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -5.895361,
+          "oos_max_drawdown_pct": 11.301841,
+          "oos_closed_trades": 14,
+          "oos_win_rate_pct": 28.5714,
+          "oos_profit_factor": 0.474825,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": 3.272663,
+          "oos_max_drawdown_pct": 3.852878,
+          "oos_closed_trades": 7,
+          "oos_win_rate_pct": 42.8571,
+          "oos_profit_factor": 1.675177,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": 0.971481,
+          "oos_max_drawdown_pct": 5.279855,
+          "oos_closed_trades": 4,
+          "oos_win_rate_pct": 50.0,
+          "oos_profit_factor": 1.270616,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -4.260807,
+          "oos_max_drawdown_pct": 7.935955,
+          "oos_closed_trades": 17,
+          "oos_win_rate_pct": 41.1765,
+          "oos_profit_factor": 0.723187,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1101,6 +1533,60 @@
         "average_return_pct": -1.938707,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -4.235695,
+          "oos_max_drawdown_pct": 7.916962,
+          "oos_closed_trades": 11,
+          "oos_win_rate_pct": 27.2727,
+          "oos_profit_factor": 0.586406,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -2.664341,
+          "oos_max_drawdown_pct": 7.737244,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 33.3333,
+          "oos_profit_factor": 0.767375,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -3.163156,
+          "oos_max_drawdown_pct": 7.13987,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 33.3333,
+          "oos_profit_factor": 0.720315,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -1.14165,
+          "oos_max_drawdown_pct": 6.894587,
+          "oos_closed_trades": 17,
+          "oos_win_rate_pct": 41.1765,
+          "oos_profit_factor": 0.788744,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1224,6 +1710,60 @@
         "average_return_pct": 2.118101,
         "positive_folds": 3
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": 3.795392,
+          "oos_max_drawdown_pct": 6.331172,
+          "oos_closed_trades": 10,
+          "oos_win_rate_pct": 70.0,
+          "oos_profit_factor": 1.594073,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": 0.964839,
+          "oos_max_drawdown_pct": 8.152475,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 55.5556,
+          "oos_profit_factor": 1.141876,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -0.425176,
+          "oos_max_drawdown_pct": 8.782742,
+          "oos_closed_trades": 8,
+          "oos_win_rate_pct": 50.0,
+          "oos_profit_factor": 0.915412,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -6.823032,
+          "oos_max_drawdown_pct": 9.524996,
+          "oos_closed_trades": 14,
+          "oos_win_rate_pct": 28.5714,
+          "oos_profit_factor": 0.537928,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1347,6 +1887,60 @@
         "average_return_pct": -13.069591,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -22.951035,
+          "oos_max_drawdown_pct": 24.910816,
+          "oos_closed_trades": 7,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -19.462022,
+          "oos_max_drawdown_pct": 21.510548,
+          "oos_closed_trades": 5,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -9.90197,
+          "oos_max_drawdown_pct": 12.519774,
+          "oos_closed_trades": 3,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -12.37877,
+          "oos_max_drawdown_pct": 18.204832,
+          "oos_closed_trades": 10,
+          "oos_win_rate_pct": 20.0,
+          "oos_profit_factor": 0.134222,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1470,6 +2064,60 @@
         "average_return_pct": -8.368881,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -11.400833,
+          "oos_max_drawdown_pct": 20.243608,
+          "oos_closed_trades": 7,
+          "oos_win_rate_pct": 28.5714,
+          "oos_profit_factor": 0.289096,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -13.218775,
+          "oos_max_drawdown_pct": 19.445766,
+          "oos_closed_trades": 6,
+          "oos_win_rate_pct": 16.6667,
+          "oos_profit_factor": 0.224171,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -0.583966,
+          "oos_max_drawdown_pct": 7.804479,
+          "oos_closed_trades": 2,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -9.620756,
+          "oos_max_drawdown_pct": 19.853784,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 22.2222,
+          "oos_profit_factor": 0.508783,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1593,6 +2241,60 @@
         "average_return_pct": -6.694714,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -16.252143,
+          "oos_max_drawdown_pct": 18.871812,
+          "oos_closed_trades": 7,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -14.688109,
+          "oos_max_drawdown_pct": 16.873746,
+          "oos_closed_trades": 5,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -8.832932,
+          "oos_max_drawdown_pct": 11.481605,
+          "oos_closed_trades": 2,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -18.124134,
+          "oos_max_drawdown_pct": 20.224521,
+          "oos_closed_trades": 10,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1716,6 +2418,60 @@
         "average_return_pct": -12.840203,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -26.100016,
+          "oos_max_drawdown_pct": 28.411262,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -28.261294,
+          "oos_max_drawdown_pct": 30.286865,
+          "oos_closed_trades": 6,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -18.603061,
+          "oos_max_drawdown_pct": 20.509312,
+          "oos_closed_trades": 4,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -22.558815,
+          "oos_max_drawdown_pct": 24.372426,
+          "oos_closed_trades": 11,
+          "oos_win_rate_pct": 18.1818,
+          "oos_profit_factor": 0.277006,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1839,6 +2595,60 @@
         "average_return_pct": -12.24546,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -26.177431,
+          "oos_max_drawdown_pct": 30.247766,
+          "oos_closed_trades": 8,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -19.25888,
+          "oos_max_drawdown_pct": 23.255282,
+          "oos_closed_trades": 6,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -15.456911,
+          "oos_max_drawdown_pct": 18.290344,
+          "oos_closed_trades": 4,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -11.578745,
+          "oos_max_drawdown_pct": 18.293557,
+          "oos_closed_trades": 12,
+          "oos_win_rate_pct": 16.6667,
+          "oos_profit_factor": 0.372811,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -1962,6 +2772,60 @@
         "average_return_pct": -4.336708,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -3.448228,
+          "oos_max_drawdown_pct": 14.945382,
+          "oos_closed_trades": 10,
+          "oos_win_rate_pct": 30.0,
+          "oos_profit_factor": 0.840916,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -2.750126,
+          "oos_max_drawdown_pct": 14.086187,
+          "oos_closed_trades": 8,
+          "oos_win_rate_pct": 37.5,
+          "oos_profit_factor": 0.863133,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": 0.469675,
+          "oos_max_drawdown_pct": 17.510225,
+          "oos_closed_trades": 6,
+          "oos_win_rate_pct": 50.0,
+          "oos_profit_factor": 1.033965,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -6.04585,
+          "oos_max_drawdown_pct": 15.976746,
+          "oos_closed_trades": 16,
+          "oos_win_rate_pct": 37.5,
+          "oos_profit_factor": 0.829901,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -2085,6 +2949,60 @@
         "average_return_pct": 0.011598,
         "positive_folds": 1
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": 28.186408,
+          "oos_max_drawdown_pct": 17.447649,
+          "oos_closed_trades": 5,
+          "oos_win_rate_pct": 60.0,
+          "oos_profit_factor": 2.785638,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": 14.706983,
+          "oos_max_drawdown_pct": 17.571415,
+          "oos_closed_trades": 5,
+          "oos_win_rate_pct": 40.0,
+          "oos_profit_factor": 1.590258,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": 14.517079,
+          "oos_max_drawdown_pct": 12.491043,
+          "oos_closed_trades": 5,
+          "oos_win_rate_pct": 40.0,
+          "oos_profit_factor": 1.757476,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": 32.143015,
+          "oos_max_drawdown_pct": 11.453088,
+          "oos_closed_trades": 10,
+          "oos_win_rate_pct": 60.0,
+          "oos_profit_factor": 2.132312,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -2208,6 +3126,60 @@
         "average_return_pct": 8.24755,
         "positive_folds": 2
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -14.809168,
+          "oos_max_drawdown_pct": 27.17622,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 33.3333,
+          "oos_profit_factor": 0.571552,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -9.099496,
+          "oos_max_drawdown_pct": 18.215718,
+          "oos_closed_trades": 8,
+          "oos_win_rate_pct": 37.5,
+          "oos_profit_factor": 0.708762,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -10.692188,
+          "oos_max_drawdown_pct": 20.512003,
+          "oos_closed_trades": 7,
+          "oos_win_rate_pct": 42.8571,
+          "oos_profit_factor": 0.673214,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -19.039294,
+          "oos_max_drawdown_pct": 25.254794,
+          "oos_closed_trades": 14,
+          "oos_win_rate_pct": 35.7143,
+          "oos_profit_factor": 0.522063,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -2331,6 +3303,60 @@
         "average_return_pct": -5.876379,
         "positive_folds": 1
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -3.811368,
+          "oos_max_drawdown_pct": 25.86244,
+          "oos_closed_trades": 8,
+          "oos_win_rate_pct": 50.0,
+          "oos_profit_factor": 0.871513,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -18.628603,
+          "oos_max_drawdown_pct": 31.97665,
+          "oos_closed_trades": 8,
+          "oos_win_rate_pct": 37.5,
+          "oos_profit_factor": 0.486397,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -8.999836,
+          "oos_max_drawdown_pct": 24.421923,
+          "oos_closed_trades": 8,
+          "oos_win_rate_pct": 37.5,
+          "oos_profit_factor": 0.681428,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -14.074237,
+          "oos_max_drawdown_pct": 32.639512,
+          "oos_closed_trades": 11,
+          "oos_win_rate_pct": 27.2727,
+          "oos_profit_factor": 0.623414,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
@@ -2454,6 +3480,60 @@
         "average_return_pct": -16.467237,
         "positive_folds": 0
       },
+      "strategy_comparison": [
+        {
+          "name": "EMA 7/25 + RSI 14 (baseline)",
+          "fast_period": 7,
+          "slow_period": 25,
+          "rsi_period": 14,
+          "oos_return_pct": -29.500297,
+          "oos_max_drawdown_pct": 30.168363,
+          "oos_closed_trades": 7,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 9/30 + RSI 14",
+          "fast_period": 9,
+          "slow_period": 30,
+          "rsi_period": 14,
+          "oos_return_pct": -15.211986,
+          "oos_max_drawdown_pct": 22.725953,
+          "oos_closed_trades": 4,
+          "oos_win_rate_pct": 25.0,
+          "oos_profit_factor": 0.080803,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 12/36 + RSI 14",
+          "fast_period": 12,
+          "slow_period": 36,
+          "rsi_period": 14,
+          "oos_return_pct": -11.070402,
+          "oos_max_drawdown_pct": 16.341138,
+          "oos_closed_trades": 3,
+          "oos_win_rate_pct": 0.0,
+          "oos_profit_factor": 0.0,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        },
+        {
+          "name": "EMA 5/20 + RSI 10",
+          "fast_period": 5,
+          "slow_period": 20,
+          "rsi_period": 10,
+          "oos_return_pct": -26.416173,
+          "oos_max_drawdown_pct": 30.804717,
+          "oos_closed_trades": 9,
+          "oos_win_rate_pct": 22.2222,
+          "oos_profit_factor": 0.195438,
+          "fee_rate_per_side": 0.001,
+          "slippage_rate_per_side": 0.0005
+        }
+      ],
       "out_of_sample": {
         "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
         "train_fraction_pct": 70,
