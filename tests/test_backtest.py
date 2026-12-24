@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
 from backtest.engine import run_backtest
+from automation.backtest_eval import compare_strategy_parameters
 
 def test_backtest_rejects_short_history():
     df = pd.DataFrame({"close": range(1, 10), "volume": [100] * 9})
@@ -146,3 +147,18 @@ def test_backtest_rejects_invalid_indicator_parameters(kwargs):
     df = pd.DataFrame({"close": close, "volume": [100] * len(close)})
     with pytest.raises(ValueError):
         run_backtest(df, **kwargs)
+
+
+
+def test_strategy_parameter_comparison_uses_same_costs_and_oos_window():
+    close = [100 + i * 0.2 + (i % 7) * 0.1 for i in range(180)]
+    frame = pd.DataFrame({"open": close, "close": close, "volume": [100] * len(close)})
+    results = compare_strategy_parameters(frame, split_index=120)
+    assert len(results) == 4
+    assert {item["name"] for item in results} == {
+        "EMA 7/25 + RSI 14 (baseline)", "EMA 9/30 + RSI 14",
+        "EMA 12/36 + RSI 14", "EMA 5/20 + RSI 10",
+    }
+    assert all(item["fee_rate_per_side"] == 0.001 for item in results)
+    assert all(item["slippage_rate_per_side"] == 0.0005 for item in results)
+    assert all("oos_return_pct" in item and "oos_max_drawdown_pct" in item for item in results)
