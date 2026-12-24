@@ -3,7 +3,7 @@
   "mode": "PAPER ONLY",
   "real_orders_enabled": false,
   "initial_quote_balance": 1000.0,
-  "quote_balance": 844.535238290125,
+  "quote_balance": 895.693682560643,
   "positions": {
     "ETHUSDT": {
       "entry_price": 1521.91,
@@ -12,16 +12,6 @@
       "stop_price": 1492.68046787,
       "target_price": 1580.36906426,
       "opened_at": "2026-12-23T06:38:20.275821+00:00"
-    },
-    "BNBUSDT": {
-      "entry_price": 451.1,
-      "quantity": 0.11072932830857903,
-      "cost_quote": 50.0,
-      "stop_price": 445.41201316,
-      "target_price": 462.47597368,
-      "risk_budget_quote": 4.97118065,
-      "planned_stop_risk_quote": 0.67982696,
-      "opened_at": "2026-12-23T18:11:13.167556+00:00"
     },
     "SOLUSDT": {
       "entry_price": 59.08,
@@ -365,24 +355,34 @@
       "cost_quote": 50.0,
       "fee_quote": 0.05,
       "opened_at": "2026-12-23T18:11:13.167556+00:00"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "side": "PAPER_SELL",
+      "reason": "TAKE_PROFIT",
+      "price": 462.47597368,
+      "quantity": 0.11072932830857903,
+      "fee_quote": 0.05120965,
+      "pnl_quote": 1.15844427,
+      "closed_at": "2026-12-24T09:40:16.246045+00:00"
     }
   ],
   "last_processed": {
-    "BTCUSDT": "1798081200000.0",
-    "ETHUSDT": "1798081200000.0",
-    "BNBUSDT": "1798081200000.0",
-    "SOLUSDT": "1798081200000.0",
-    "XRPUSDT": "1798081200000.0"
+    "BTCUSDT": "1798099200000.0",
+    "ETHUSDT": "1798099200000.0",
+    "BNBUSDT": "1798099200000.0",
+    "SOLUSDT": "1798099200000.0",
+    "XRPUSDT": "1798099200000.0"
   },
-  "updated_at": "2026-12-24T04:06:28.126016+00:00",
-  "equity": 994.9056986,
-  "unrealized_pnl": 0.37046032,
-  "realized_pnl": -5.46476172,
+  "updated_at": "2026-12-24T09:40:16.246045+00:00",
+  "equity": 998.04600422,
+  "unrealized_pnl": 2.35232167,
+  "realized_pnl": -4.30631745,
   "risk_day_utc": "2026-12-24",
   "risk_day_start_equity": 994.9056986,
   "risk_status": {
     "utc_day": "2026-12-24",
-    "daily_realized_pnl": 0,
+    "daily_realized_pnl": 1.15844427,
     "daily_loss_limit_quote": 19.89811397,
     "consecutive_losses": 0,
     "entries_paused": false,
