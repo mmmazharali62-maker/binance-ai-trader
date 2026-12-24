@@ -102,7 +102,16 @@ def test_signal_evaluation_uses_only_watch_buy_and_records_horizons():
     stats = summarize_signal_performance(signals)
     assert stats["1h"]["evaluated"] == 1
     assert stats["1h"]["positive_rate_pct"] == 100.0
+    assert signals[0]["evaluation_1h"]["net_return_pct"] < 2.0
+    assert signals[0]["evaluation_1h"]["net_return_pct"] > 0.0
+    assert signals[0]["evaluation_1h"]["net_outcome"] == "UP"
+    assert signals[0]["evaluation_1h"]["fee_rate_per_side"] == 0.001
+    assert signals[0]["evaluation_1h"]["adverse_slippage_rate_per_side"] == 0.0005
+    assert stats["1h"]["net_evaluated"] == 1
+    assert stats["1h"]["net_positive_rate_pct"] == 100.0
+    assert stats["1h"]["average_net_return_pct"] == signals[0]["evaluation_1h"]["net_return_pct"]
     assert stats["4h"]["evaluated"] == 0
+    assert stats["4h"]["net_evaluated"] == 0
 
 
 def test_signal_evaluation_reports_lag_when_scan_misses_target_horizon():
@@ -352,3 +361,27 @@ def test_signal_evaluation_skips_legacy_records_excluded_during_migration():
     assert "evaluation_1h" not in signals[0]
     assert "evaluation_4h" not in signals[0]
     assert summarize_signal_performance(signals)["1h"]["evaluated"] == 0
+
+
+def test_flat_forward_signal_is_negative_after_round_trip_costs():
+    from automation.market_scan import evaluate_signal_history, summarize_signal_performance
+
+    signals = [{
+        "symbol": "BTCUSDT",
+        "recorded_at": "2026-12-17T12:00:00+00:00",
+        "signal": "WATCH BUY",
+        "price": 100.0,
+    }]
+    evaluate_signal_history(
+        signals,
+        [{"symbol": "BTCUSDT", "price": 100.0, "candle_time": "same-price"}],
+        "2026-12-17T13:00:00+00:00",
+    )
+    result = signals[0]["evaluation_1h"]
+    stats = summarize_signal_performance(signals)["1h"]
+
+    assert result["return_pct"] == 0.0
+    assert result["net_return_pct"] < 0.0
+    assert result["net_outcome"] == "DOWN"
+    assert stats["net_positive_rate_pct"] == 0.0
+    assert stats["average_net_return_pct"] == result["net_return_pct"]
