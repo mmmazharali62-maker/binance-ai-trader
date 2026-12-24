@@ -21,6 +21,9 @@ def run_backtest(
     slippage_rate: float = 0.0,
     initial_cash: float = 1000.0,
     start_index: int = 1,
+    fast_period: int = 7,
+    slow_period: int = 25,
+    rsi_period: int = 14,
 ) -> dict:
     """Run a simple EMA/RSI Spot strategy with next-candle fills and fee accounting.
 
@@ -34,6 +37,10 @@ def run_backtest(
         raise ValueError('slippage_rate must be finite and between 0 and 1')
     if not math.isfinite(float(initial_cash)) or initial_cash <= 0:
         raise ValueError("initial_cash must be finite and positive")
+    if any(isinstance(x, bool) or not isinstance(x, int) or x <= 0 for x in (fast_period, slow_period, rsi_period)):
+        raise ValueError("Indicator periods must be positive integers")
+    if fast_period >= slow_period:
+        raise ValueError("fast_period must be smaller than slow_period")
     if not {"close", "volume"}.issubset(candles.columns):
         raise ValueError("candles must contain close and volume columns")
     if len(candles) < 40:
@@ -70,7 +77,7 @@ def run_backtest(
         if (valid["low"] > valid[["open", "high", "close"]].min(axis=1)).any():
             raise ValueError("Low price is inconsistent with open, high, or close")
 
-    data = add_indicators(data).dropna(subset=["ema_fast", "ema_slow", "rsi"]).copy()
+    data = add_indicators(data, fast=fast_period, slow=slow_period, rsi_period=rsi_period).dropna(subset=["ema_fast", "ema_slow", "rsi"]).copy()
     if len(data) < 2:
         raise ValueError("Not enough valid candles after indicator warm-up")
     if isinstance(start_index, bool) or not isinstance(start_index, int) or not 1 <= start_index < len(data):
@@ -156,6 +163,7 @@ def run_backtest(
     return {
         "mode": "HISTORICAL BACKTEST ONLY",
         "orders_enabled": False,
+        "strategy_parameters": {"fast_ema": fast_period, "slow_ema": slow_period, "rsi_period": rsi_period},
         "initial_cash": float(initial_cash),
         "final_equity": round(final_equity, 8),
         "return_pct": round((final_equity / float(initial_cash) - 1) * 100, 6),
