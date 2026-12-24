@@ -67,22 +67,22 @@ def test_backend_uses_working_public_binance_stream_host():
 
     
 def test_live_endpoint_marks_recent_trade_data_fresh():
-import time
+    import time
 
-now_ms = int(time.time() * 1000)
-_stream_state.update(
-    status="connected",
-    connected=True,
-    last_message_ms=now_ms,
-    last_error=None,
-)
-response = client.get("/market/live")
-assert response.status_code == 200
-data = response.json()
-assert data["connected"] is True
-assert data["data_fresh"] is True
-assert data["status"] == "connected"
-assert data["age_ms"] <= data["stale_after_ms"]
+    now_ms = int(time.time() * 1000)
+    _stream_state.update(
+        status="connected",
+        connected=True,
+        last_message_ms=now_ms,
+        last_error=None,
+    )
+    response = client.get("/market/live")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["connected"] is True
+    assert data["data_fresh"] is True
+    assert data["status"] == "connected"
+    assert data["age_ms"] <= data["stale_after_ms"]
 
 
 
