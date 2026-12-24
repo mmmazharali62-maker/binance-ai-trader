@@ -60,10 +60,13 @@ async function pollBackendLive(){
   status.style.color=data.data_fresh?"var(--green)":data.status==="reconnecting"?"var(--red)":"var(--gold)";
   detail.textContent=(data.prices||[]).length+" pairs cached · "+(data.age_ms==null?"No trades received":(data.data_fresh?"last event ":"STALE · last event ")+fmt(data.age_ms/1000,0)+"s ago");
   (data.prices||[]).forEach(item=>{
-   livePrices[item.symbol]=Number(item.price);
+   const tradeTime=Number(item.trade_time_ms);const currentTradeTime=Number(symbolLastTrade[item.symbol])||0;
+   // The optional API is polled every 3s; never let its older cache overwrite a newer direct WebSocket trade.
+   if(!Number.isFinite(tradeTime)||tradeTime<=0||tradeTime<currentTradeTime)return;
+   livePrices[item.symbol]=Number(item.price);symbolLastTrade[item.symbol]=tradeTime;
    const cell=document.querySelector('[data-live-price="'+item.symbol+'"]');if(cell)cell.textContent=fmt(item.price,8);
-   const timeCell=document.querySelector('[data-live-time="'+item.symbol+'"]');if(timeCell)timeCell.textContent=item.trade_time_ms?new Date(item.trade_time_ms).toLocaleTimeString():"—";
-   const tradeTime=Number(item.trade_time_ms);const ageCell=document.querySelector('[data-live-age="'+item.symbol+'"]');if(Number.isFinite(tradeTime)&&tradeTime>0){symbolLastTrade[item.symbol]=tradeTime;if(ageCell)ageCell.textContent=Math.max(0,Math.floor((Date.now()-tradeTime)/1000))+"s";}else{delete symbolLastTrade[item.symbol];if(ageCell)ageCell.textContent="time unavailable";}
+   const timeCell=document.querySelector('[data-live-time="'+item.symbol+'"]');if(timeCell)timeCell.textContent=new Date(tradeTime).toLocaleTimeString();
+   const ageCell=document.querySelector('[data-live-age="'+item.symbol+'"]');if(ageCell)ageCell.textContent=Math.max(0,Math.floor((Date.now()-tradeTime)/1000))+"s";
   });
  }catch(error){status.textContent="OFFLINE";status.style.color="var(--red)";detail.textContent="API unreachable: "+error.message;}
 }
