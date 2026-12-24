@@ -12,6 +12,8 @@ def test_health_is_read_only():
     assert data["status"] == "ok"
     assert data["orders_enabled"] is False
     assert data["trading_mode"] == "read_only"
+    assert data["market_stream"]["status"] in {"connected", "stale", "reconnecting"}
+    assert data["market_stream"]["data_fresh"] is False or data["market_stream"]["age_ms"] is not None
 
 
 def test_prices_endpoint_returns_binance_symbols(monkeypatch):
