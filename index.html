@@ -70,12 +70,12 @@ async function fetchJsonWithFallback(paths){let failures=[];for(const path of pa
 async function load(){try{const embedded=document.getElementById("embeddedScanData");const rawEmbedded=embedded?.textContent?.trim()||"";let d;try{d=await fetchJsonWithFallback(["./data/latest.json","/binance-ai-trader/data/latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/latest.json"]);}catch(fetchError){if(rawEmbedded.startsWith("{")){d=JSON.parse(rawEmbedded);document.getElementById("updated").textContent="Using embedded fallback report · latest JSON could not be fetched";}else throw fetchError;}const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
 const ageMinutes=Math.max(0,(Date.now()-scanTime.getTime())/60000);
 const health=d.scan_health||{};
+const expected=health.symbols_expected??5, scanned=health.symbols_scanned??(d.results||[]).length;
 const ageStatus=ageMinutes<=10?"FRESH":ageMinutes<=30?"DELAYED":"STALE";
 const dataStatus=health.status||(d.errors?.length?"PARTIAL":"HEALTHY");
 const freshness=ageStatus==="STALE"?"STALE":ageStatus==="DELAYED"?"DELAYED":dataStatus;const banner=document.getElementById("reportFreshnessBanner");banner.className="fresh-banner "+(ageStatus==="STALE"?"stale":ageStatus==="DELAYED"||dataStatus!=="HEALTHY"?"partial":"fresh");banner.textContent=ageStatus==="STALE"?"⚠ SCANNER REPORT IS STALE · "+fmt(ageMinutes,0)+" minutes old. These are NOT current trading signals.":ageStatus==="DELAYED"?"Scanner report delayed · "+fmt(ageMinutes,0)+" minutes old. Treat signals cautiously.":dataStatus!=="HEALTHY"?"⚠ SCAN INCOMPLETE · "+scanned+" of "+(health.symbols_expected??5)+" symbols scanned. Treat signals cautiously.":"Scanner report fresh · "+fmt(ageMinutes,0)+" minutes old. Live prices are shown separately.";
 document.getElementById("botStatus").textContent=freshness;
 document.getElementById("botStatus").style.color=freshness==="HEALTHY"?"var(--green)":freshness==="PARTIAL"||freshness==="DELAYED"?"var(--gold)":"var(--red)";
-const expected=health.symbols_expected??5, scanned=health.symbols_scanned??(d.results||[]).length;
 document.getElementById("botStatusDetail").textContent=scanned+"/"+expected+" symbols scanned · "+(d.errors?.length||0)+" errors · "+(d.mode||"PAPER / READ-ONLY");
 document.getElementById("lastScanAge").textContent=ageMinutes<1?"Just now":fmt(ageMinutes,0)+" min ago";
 document.getElementById("lastScanTime").textContent=scanTime.toLocaleString()+" local time";
