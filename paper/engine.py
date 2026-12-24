@@ -65,12 +65,16 @@ def _risk_status(state: dict, timestamp: str) -> dict:
     ]
     daily_realized = sum(float(trade.get("pnl_quote", 0.0)) for trade in todays_exits)
     consecutive_losses = 0
-    exits = [
-        t for t in state.get("trades", [])
-        if t.get("side") == "PAPER_SELL"
-        and str(t.get("closed_at", "")).startswith(day)
-    ]
-    for trade in reversed(exits):
+    # A losing streak must carry across UTC midnight. Only the daily P/L
+    # limit resets each day; a profitable close breaks the streak.
+    all_exits = sorted(
+        (
+            trade for trade in state.get("trades", [])
+            if trade.get("side") == "PAPER_SELL" and trade.get("closed_at")
+        ),
+        key=lambda trade: str(trade.get("closed_at", "")),
+    )
+    for trade in reversed(all_exits):
         if float(trade.get("pnl_quote", 0.0)) < 0:
             consecutive_losses += 1
         else:
