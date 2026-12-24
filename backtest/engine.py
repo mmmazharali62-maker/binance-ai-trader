@@ -40,10 +40,19 @@ def run_backtest(
         raise ValueError("At least 40 candles are required")
 
     data = candles.copy()
-    for column in ("close", "volume"):
+    # If candle timestamps are supplied, reject duplicate or non-chronological rows.
+    # Sorting silently would conceal upstream data corruption and alter indicator order.
+    if "open_time" in data.columns:
+        timestamps = pd.to_numeric(data["open_time"], errors="coerce")
+        if timestamps.isna().any():
+            raise ValueError("open_time must contain valid numeric Binance timestamps")
+        if timestamps.duplicated().any():
+            raise ValueError("open_time contains duplicate candles")
+        if not timestamps.is_monotonic_increasing:
+            raise ValueError("Candles must be in strictly chronological open_time order")
+    numeric_columns = [column for column in ("open", "high", "low", "close", "volume") if column in data.columns]
+    for column in numeric_columns:
         data[column] = pd.to_numeric(data[column], errors="coerce")
-    if "open" in data.columns:
-        data["open"] = pd.to_numeric(data["open"], errors="coerce")
     data = data.dropna(subset=["close", "volume"])
     if len(data) < 40:
         raise ValueError("At least 40 valid candles are required")
@@ -51,6 +60,15 @@ def run_backtest(
         raise ValueError("Prices must be positive and volume cannot be negative")
     if "open" in data.columns and ((data["open"].dropna() <= 0).any()):
         raise ValueError("Open prices must be positive")
+    for column in ("high", "low"):
+        if column in data.columns and (data[column].dropna() <= 0).any():
+            raise ValueError(f"{column.capitalize()} prices must be positive")
+    if {"open", "high", "low"}.issubset(data.columns):
+        valid = data.dropna(subset=["open", "high", "low", "close"])
+        if (valid["high"] < valid[["open", "low", "close"]].max(axis=1)).any():
+            raise ValueError("High price is inconsistent with open, low, or close")
+        if (valid["low"] > valid[["open", "high", "close"]].min(axis=1)).any():
+            raise ValueError("Low price is inconsistent with open, high, or close")
 
     data = add_indicators(data).dropna(subset=["ema_fast", "ema_slow", "rsi"]).copy()
     if len(data) < 2:
