@@ -82,3 +82,44 @@ def test_backtest_rejects_invalid_slippage_rate():
     df = pd.DataFrame({'close': close, 'volume': [100] * len(close)})
     with pytest.raises(ValueError):
         run_backtest(df, slippage_rate=1.0)
+
+
+
+def test_backtest_rejects_duplicate_open_time():
+    close = [100 + i * 0.5 for i in range(80)]
+    open_time = list(range(80))
+    open_time[40] = open_time[39]
+    df = pd.DataFrame({
+        "open_time": open_time,
+        "close": close,
+        "volume": [100] * len(close),
+    })
+    with pytest.raises(ValueError, match="duplicate candles"):
+        run_backtest(df)
+
+
+def test_backtest_rejects_non_chronological_open_time():
+    close = [100 + i * 0.5 for i in range(80)]
+    open_time = list(range(80))
+    open_time[40], open_time[41] = open_time[41], open_time[40]
+    df = pd.DataFrame({
+        "open_time": open_time,
+        "close": close,
+        "volume": [100] * len(close),
+    })
+    with pytest.raises(ValueError, match="chronological"):
+        run_backtest(df)
+
+
+def test_backtest_rejects_inconsistent_ohlc():
+    close = [100 + i * 0.5 for i in range(80)]
+    df = pd.DataFrame({
+        "open": close,
+        "high": [value + 1 for value in close],
+        "low": [value - 1 for value in close],
+        "close": close,
+        "volume": [100] * len(close),
+    })
+    df.loc[40, "high"] = df.loc[40, "close"] - 1
+    with pytest.raises(ValueError, match="High price is inconsistent"):
+        run_backtest(df)
