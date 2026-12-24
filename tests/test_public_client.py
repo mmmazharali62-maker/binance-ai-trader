@@ -78,3 +78,26 @@ def test_does_not_retry_non_transient_client_error(monkeypatch):
     with pytest.raises(requests.HTTPError):
         client.klines("BTCUSDT", limit=1)
     assert session.calls == 1
+
+
+class ExceptionThenResponseSession:
+    def __init__(self):
+        self.calls = 0
+
+    def get(self, *args, **kwargs):
+        import requests
+        self.calls += 1
+        if self.calls == 1:
+            raise requests.ConnectionError("temporary network interruption")
+        return SequenceResponse(200)
+
+
+def test_retries_temporary_network_interruption(monkeypatch):
+    import exchange.public_client as module
+
+    monkeypatch.setattr(module.time, "sleep", lambda _seconds: None)
+    session = ExceptionThenResponseSession()
+    client = BinancePublicClient(session=session)
+    rows = client.klines("BTCUSDT", limit=1)
+    assert session.calls == 2
+    assert rows[0]["close"] == 11.0
