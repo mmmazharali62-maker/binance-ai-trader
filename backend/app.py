@@ -16,6 +16,11 @@ from fastapi.middleware.cors import CORSMiddleware
 logger = logging.getLogger(__name__)
 BINANCE_BASE = "https://api.binance.com"
 BINANCE_WS = "wss://data-stream.binance.vision/stream"
+BINANCE_WS_HOSTS = (
+    BINANCE_WS,
+    "wss://stream.binance.com:9443/stream",
+    "wss://stream.binance.com:443/stream",
+)
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 STREAMS = "/".join(f"{symbol.lower()}@trade" for symbol in SYMBOLS)
 TIMEOUT_SECONDS = 8
@@ -31,9 +36,10 @@ _stream_state: dict[str, Any] = {
 
 async def _consume_binance_trades() -> None:
     """Maintain a reconnecting public Binance trade stream; cache latest trade per pair."""
-    url = f"{BINANCE_WS}?streams={STREAMS}"
     delay = 1
+    host_index = 0
     while True:
+        url = f"{BINANCE_WS_HOSTS[host_index]}?streams={STREAMS}"
         try:
             async with websockets.connect(
                 url, ping_interval=20, ping_timeout=20, close_timeout=5
@@ -60,6 +66,7 @@ async def _consume_binance_trades() -> None:
                 status="reconnecting", connected=False, last_error=str(exc)[:240]
             )
             logger.warning("Binance trade stream disconnected: %s", exc)
+            host_index = (host_index + 1) % len(BINANCE_WS_HOSTS)
             await asyncio.sleep(delay)
             delay = min(delay * 2, 30)
 
