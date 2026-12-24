@@ -284,6 +284,15 @@ def test_scan_health_distinguishes_healthy_partial_and_failed():
     healthy = summarize_scan_health(full, [])
     assert healthy["status"] == "HEALTHY"
     assert healthy["symbols_scanned"] == len(SYMBOLS)
+    assert healthy["missing_symbols"] == []
+    assert healthy["unexpected_symbols"] == []
+
+    # A same-sized list containing an unknown market must not pass as complete.
+    substituted = [{"symbol": symbol} for symbol in SYMBOLS[:-1]] + [{"symbol": "FAKEUSDT"}]
+    invalid = summarize_scan_health(substituted, [])
+    assert invalid["status"] == "PARTIAL"
+    assert invalid["missing_symbols"] == [SYMBOLS[-1]]
+    assert invalid["unexpected_symbols"] == ["FAKEUSDT"]
 
     partial = summarize_scan_health(full[:-1], [{"symbol": SYMBOLS[-1], "error": "timeout"}])
     assert partial["status"] == "PARTIAL"
