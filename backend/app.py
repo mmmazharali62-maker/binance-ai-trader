@@ -91,12 +91,25 @@ app.add_middleware(
 
 @app.get("/health")
 def health() -> dict[str, Any]:
+    """Expose process health separately from the freshness of market data."""
+    now_ms = int(time.time() * 1000)
+    last_message_ms = _stream_state["last_message_ms"]
+    age_ms = now_ms - last_message_ms if last_message_ms is not None else None
+    data_fresh = age_ms is not None and 0 <= age_ms <= LIVE_STALE_AFTER_MS
     return {
         "status": "ok",
         "service": "read-only-market-api",
         "trading_mode": "read_only",
         "orders_enabled": False,
-        "timestamp_ms": int(time.time() * 1000),
+        "timestamp_ms": now_ms,
+        "market_stream": {
+            "status": "reconnecting" if not _stream_state["connected"] else "connected" if data_fresh else "stale",
+            "connected": _stream_state["connected"],
+            "data_fresh": data_fresh,
+            "age_ms": age_ms,
+            "cached_symbols": len(_live_prices),
+            "last_error": _stream_state["last_error"],
+        },
     }
 
 
