@@ -12,9 +12,32 @@ class BinancePublicClient:
         self.session = session or requests.Session()
 
     def _get(self, path: str, params: dict[str, Any] | None = None) -> Any:
-        response = self.session.get(f"{BASE_URL}{path}", params=params, timeout=self.timeout)
-        response.raise_for_status()
-        return response.json()
+        """GET public market data with bounded retries for transient failures."""
+        url = f"{BASE_URL}{path}"
+        last_error: Exception | None = None
+        for attempt in range(3):
+            try:
+                response = self.session.get(url, params=params, timeout=self.timeout)
+                status = int(getattr(response, "status_code", 200))
+                if status == 429 or 500 <= status <= 599:
+                    response.raise_for_status()
+                    raise requests.HTTPError(f"Transient Binance HTTP status {status}")
+                response.raise_for_status()
+                return response.json()
+            except requests.RequestException as exc:
+                last_error = exc
+                if attempt == 2:
+                    break
+                retry_after = 0.0
+                response_obj = getattr(exc, "response", None)
+                if response_obj is not None:
+                    try:
+                        retry_after = min(5.0, max(0.0, float(response_obj.headers.get("Retry-After", 0))))
+                    except (TypeError, ValueError):
+                        retry_after = 0.0
+                time.sleep(max(retry_after, 0.5 * (2 ** attempt)))
+        assert last_error is not None
+        raise last_error
 
     def klines(self, symbol: str, interval: str = "1h", limit: int = 500) -> list[dict]:
         if not 1 <= limit <= 1000:
