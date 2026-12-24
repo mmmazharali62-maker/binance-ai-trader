@@ -97,3 +97,16 @@ def test_live_endpoint_never_reports_fresh_without_a_message():
     assert data["prices"] == []
 
     _stream_state.update(status="starting", connected=False, last_message_ms=None, last_error=None)
+
+
+
+def test_prices_endpoint_returns_502_when_binance_is_unavailable(monkeypatch):
+    import requests
+
+    def fail_get(*args, **kwargs):
+        raise requests.Timeout("simulated timeout")
+
+    monkeypatch.setattr("backend.app.requests.get", fail_get)
+    response = client.get("/market/prices")
+    assert response.status_code == 502
+    assert response.json()["detail"] == "Binance REST market data unavailable"
