@@ -207,10 +207,14 @@ def summarize_paper_performance(trades: list[dict], equity_history: list[dict]) 
 
 
 def summarize_scan_health(results: list[dict], errors: list[dict]) -> dict:
-    """Report completeness separately from workflow success and data freshness."""
+    """Require the exact configured symbol set, not merely the expected count."""
+    expected = set(SYMBOLS)
     scanned = sorted({item.get("symbol") for item in results if item.get("symbol")})
     failed = sorted({item.get("symbol") for item in errors if item.get("symbol")})
-    if len(scanned) == len(SYMBOLS) and not failed:
+    scanned_set = set(scanned)
+    missing = sorted(expected - scanned_set)
+    unexpected = sorted(scanned_set - expected)
+    if scanned_set == expected and not failed:
         status = "HEALTHY"
     elif scanned:
         status = "PARTIAL"
@@ -218,9 +222,11 @@ def summarize_scan_health(results: list[dict], errors: list[dict]) -> dict:
         status = "FAILED"
     return {
         "status": status,
-        "symbols_expected": len(SYMBOLS),
+        "symbols_expected": len(expected),
         "symbols_scanned": len(scanned),
         "scanned_symbols": scanned,
+        "missing_symbols": missing,
+        "unexpected_symbols": unexpected,
         "failed_symbols": failed,
     }
 
