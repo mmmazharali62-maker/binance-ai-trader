@@ -15,6 +15,45 @@ SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 TIMEFRAMES = ("15m", "1h", "4h", "1d")
 FEE_SENSITIVITY = (0.001, 0.0015, 0.002)
 SLIPPAGE_SENSITIVITY = (0.0, 0.0005, 0.001)
+# Fixed, predeclared candidates; all are evaluated on identical candles and costs.
+STRATEGY_CANDIDATES = (
+    {"name": "EMA 7/25 + RSI 14 (baseline)", "fast_period": 7, "slow_period": 25, "rsi_period": 14},
+    {"name": "EMA 9/30 + RSI 14", "fast_period": 9, "slow_period": 30, "rsi_period": 14},
+    {"name": "EMA 12/36 + RSI 14", "fast_period": 12, "slow_period": 36, "rsi_period": 14},
+    {"name": "EMA 5/20 + RSI 10", "fast_period": 5, "slow_period": 20, "rsi_period": 10},
+)
+
+
+def compare_strategy_parameters(frame: pd.DataFrame, split_index: int) -> list[dict]:
+    """Compare fixed rule variants on the same chronological OOS candles and costs.
+
+    This is a diagnostic comparison, not an optimizer or a live-strategy selector.
+    Every candidate uses the same 70/30 split, 0.1% fee and 0.05% adverse
+    slippage per side so results are directly comparable within a pair/interval.
+    """
+    comparisons = []
+    for candidate in STRATEGY_CANDIDATES:
+        metrics = run_backtest(
+            frame,
+            fee_rate=0.001,
+            slippage_rate=0.0005,
+            initial_cash=1000.0,
+            start_index=split_index,
+            fast_period=candidate["fast_period"],
+            slow_period=candidate["slow_period"],
+            rsi_period=candidate["rsi_period"],
+        )
+        comparisons.append({
+            **candidate,
+            "oos_return_pct": metrics["return_pct"],
+            "oos_max_drawdown_pct": metrics["max_drawdown_pct"],
+            "oos_closed_trades": metrics["closed_trades"],
+            "oos_win_rate_pct": metrics["win_rate_pct"],
+            "oos_profit_factor": metrics["profit_factor"],
+            "fee_rate_per_side": 0.001,
+            "slippage_rate_per_side": 0.0005,
+        })
+    return comparisons
 
 
 def walk_forward_evaluation(
@@ -86,6 +125,7 @@ def evaluate_symbols(
             if split_index < 40 or len(prepared) - split_index < 20:
                 raise ValueError("Not enough candles for 70/30 chronological out-of-sample test")
             oos = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0, start_index=split_index)
+            strategy_comparison = compare_strategy_parameters(frame, split_index)
             walk_forward = walk_forward_evaluation(frame, len(prepared))
             split_open_time = prepared.iloc[split_index].get("open_time")
             split_time_utc = datetime.fromtimestamp(int(split_open_time) / 1000, tz=timezone.utc).isoformat() if pd.notna(split_open_time) else None
@@ -130,6 +170,7 @@ def evaluate_symbols(
                     "average_return_pct": round(sum(x["return_pct"] for x in walk_forward) / len(walk_forward), 6) if walk_forward else None,
                     "positive_folds": sum(x["return_pct"] > 0 for x in walk_forward),
                 },
+                "strategy_comparison": strategy_comparison,
                 "out_of_sample": {
                     "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
                     "train_fraction_pct": 70,
