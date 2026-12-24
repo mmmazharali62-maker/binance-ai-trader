@@ -19,6 +19,7 @@ BINANCE_WS = "wss://data-stream.binance.vision/stream"
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
 STREAMS = "/".join(f"{symbol.lower()}@trade" for symbol in SYMBOLS)
 TIMEOUT_SECONDS = 8
+LIVE_STALE_AFTER_MS = 30_000
 _live_prices: dict[str, dict[str, Any]] = {}
 _stream_state: dict[str, Any] = {
     "status": "starting",
@@ -130,16 +131,22 @@ def market_live() -> dict[str, Any]:
     """Return latest cached executed trades and WebSocket connection health."""
     now = int(time.time() * 1000)
     prices = sorted(_live_prices.values(), key=lambda item: item["symbol"])
+    last_message_ms = _stream_state["last_message_ms"]
+    age_ms = now - last_message_ms if last_message_ms is not None else None
+    data_fresh = age_ms is not None and 0 <= age_ms <= LIVE_STALE_AFTER_MS
+    status = (
+        "reconnecting" if not _stream_state["connected"]
+        else "connected" if data_fresh
+        else "stale"
+    )
     return {
         "source": "Binance Spot public WebSocket @trade",
-        "status": _stream_state["status"],
+        "status": status,
         "connected": _stream_state["connected"],
-        "last_message_ms": _stream_state["last_message_ms"],
-        "age_ms": (
-            now - _stream_state["last_message_ms"]
-            if _stream_state["last_message_ms"] is not None
-            else None
-        ),
+        "data_fresh": data_fresh,
+        "stale_after_ms": LIVE_STALE_AFTER_MS,
+        "last_message_ms": last_message_ms,
+        "age_ms": age_ms,
         "last_error": _stream_state["last_error"],
         "prices": prices,
         "orders_enabled": False,
