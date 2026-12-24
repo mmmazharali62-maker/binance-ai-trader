@@ -1,6 +1,6 @@
 # Binance Spot Market Scan
 
-- Generated (UTC): 2026-12-24T10:39:13.376744+00:00
+- Generated (UTC): 2026-12-24T10:43:40.586873+00:00
 - Mode: **PAPER / READ-ONLY**
 - Real orders: **DISABLED**
 - Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.
@@ -21,7 +21,6 @@
 - Open positions: 3
 - Realized P/L: -4.3063 USDT
 - Real Binance orders: **DISABLED**
-- XRPUSDT: simulated buy at 0.789 USDT; no real order sent
 
 ## Explainable decision notes
 

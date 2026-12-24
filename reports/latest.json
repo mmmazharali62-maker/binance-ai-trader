@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-24T10:39:13.376744+00:00",
-  "scan_duration_ms": 2867.33,
+  "generated_at_utc": "2026-12-24T10:43:40.586873+00:00",
+  "scan_duration_ms": 2736.82,
   "mode": "PAPER / READ-ONLY",
   "orders_enabled": false,
   "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
@@ -248,9 +248,7 @@
     "open_positions": 3,
     "closed_trades": 17,
     "realized_pnl": -4.30631745,
-    "events": [
-      "XRPUSDT: simulated buy at 0.789 USDT; no real order sent"
-    ]
+    "events": []
   },
   "paper_risk_status": {
     "utc_day": "2026-12-24",
@@ -889,6 +887,14 @@
     },
     {
       "timestamp": "2026-12-24T10:39:13.376744+00:00",
+      "equity": 998.38410243,
+      "quote_balance": 845.693682560643,
+      "realized_pnl": -4.30631745,
+      "unrealized_pnl": 2.69041988,
+      "open_positions": 3
+    },
+    {
+      "timestamp": "2026-12-24T10:43:40.586873+00:00",
       "equity": 998.38410243,
       "quote_balance": 845.693682560643,
       "realized_pnl": -4.30631745,
@@ -1942,7 +1948,18 @@
       "recorded_at": "2026-12-24T09:40:16.246045+00:00",
       "signal": "WATCH BUY",
       "price": 60.21,
-      "alignment_score": 80
+      "alignment_score": 80,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 60.44,
+        "mark_candle_time": "1798102800000.0",
+        "mark_observed_at": "2026-12-24T10:43:40.586873+00:00",
+        "elapsed_minutes": 63.41,
+        "evaluation_lag_minutes": 3.41,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.381996,
+        "outcome": "UP"
+      }
     },
     {
       "symbol": "XRPUSDT",
@@ -1995,12 +2012,12 @@
   ],
   "signal_performance": {
     "1h": {
-      "evaluated": 10,
-      "up": 8,
+      "evaluated": 11,
+      "up": 9,
       "down": 2,
       "flat": 0,
-      "positive_rate_pct": 80.0,
-      "average_return_pct": 0.713015,
+      "positive_rate_pct": 81.82,
+      "average_return_pct": 0.682923,
       "method": "raw close-to-close price change; excludes fees and slippage"
     },
     "4h": {
