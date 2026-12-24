@@ -50,6 +50,8 @@ def test_live_endpoint_reports_cached_trades_without_orders():
     assert response.status_code == 200
     data = response.json()
     assert data["connected"] is True
+    assert data["data_fresh"] is False
+    assert data["status"] == "stale"
     assert data["prices"][0]["symbol"] == "BTCUSDT"
     assert data["prices"][0]["price"] == 67000.5
     assert data["orders_enabled"] is False
@@ -60,3 +62,22 @@ def test_backend_uses_working_public_binance_stream_host():
     from backend.app import BINANCE_WS
 
     assert BINANCE_WS == "wss://data-stream.binance.vision/stream"
+
+    
+def test_live_endpoint_marks_recent_trade_data_fresh():
+    import time
+
+    now_ms = int(time.time() * 1000)
+    _stream_state.update(
+        status="connected",
+        connected=True,
+        last_message_ms=now_ms,
+        last_error=None,
+    )
+    response = client.get("/market/live")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["connected"] is True
+    assert data["data_fresh"] is True
+    assert data["status"] == "connected"
+    assert data["age_ms"] <= data["stale_after_ms"]
