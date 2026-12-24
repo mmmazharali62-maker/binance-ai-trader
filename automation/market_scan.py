@@ -225,6 +225,30 @@ def summarize_scan_health(results: list[dict], errors: list[dict]) -> dict:
     }
 
 
+
+def process_paper_scan_safely(
+    state: dict,
+    results: list[dict],
+    errors: list[dict],
+    timestamp: str,
+) -> dict:
+    """Do not advance paper positions or risk state on an incomplete market scan."""
+    health = summarize_scan_health(results, errors)
+    if health["status"] != "HEALTHY":
+        return {
+            "state": state,
+            "events": [
+                "Paper engine paused: scan incomplete "
+                f"({health['symbols_scanned']}/{health['symbols_expected']} symbols); "
+                "portfolio state was left unchanged."
+            ],
+            "skipped": True,
+            "scan_health": health,
+        }
+    processed = process_scan(state, results, timestamp)
+    return {**processed, "skipped": False, "scan_health": health}
+
+
 def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
     # Use Binance server time, not the runner clock, to avoid timezone/clock drift.
     server_time_ms = client.server_time()
@@ -315,7 +339,7 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
         "scan_health": summarize_scan_health(results, errors),
     }
     paper_state = load_state(paper_state_path)
-    paper_result = process_scan(paper_state, results, generated_at)
+    paper_result = process_paper_scan_safely(paper_state, results, errors, generated_at)
     save_state(paper_state_path, paper_result["state"])
     payload["paper_portfolio"] = {
         "equity": paper_result["state"]["equity"],
