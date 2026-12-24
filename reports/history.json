@@ -487,6 +487,14 @@
       "realized_pnl": -5.46476172,
       "unrealized_pnl": -0.04356294,
       "open_positions": 3
+    },
+    {
+      "timestamp": "2026-12-24T04:06:28.126016+00:00",
+      "equity": 994.9056986,
+      "quote_balance": 844.535238290125,
+      "realized_pnl": -5.46476172,
+      "unrealized_pnl": 0.37046032,
+      "open_positions": 3
     }
   ],
   "signals": [
@@ -2037,6 +2045,17 @@
         "method": "first observed scan at or after target horizon",
         "return_pct": 0.323729,
         "outcome": "UP"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 47168.4,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 487.11,
+        "evaluation_lag_minutes": 247.11,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.538583,
+        "outcome": "UP"
       }
     },
     {
@@ -2064,6 +2083,17 @@
         "method": "first observed scan at or after target horizon",
         "return_pct": 0.287356,
         "outcome": "UP"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 453.2,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 487.11,
+        "evaluation_lag_minutes": 247.11,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.176835,
+        "outcome": "UP"
       }
     },
     {
@@ -2083,6 +2113,17 @@
         "method": "first observed scan at or after target horizon",
         "return_pct": -1.007557,
         "outcome": "DOWN"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 59.11,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 487.11,
+        "evaluation_lag_minutes": 247.11,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -0.738875,
+        "outcome": "DOWN"
       }
     },
     {
@@ -2099,7 +2140,29 @@
       "recorded_at": "2026-12-23T23:56:53.664360+00:00",
       "signal": "WATCH BUY",
       "price": 47067.6,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 47168.4,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 249.57,
+        "evaluation_lag_minutes": 189.57,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.21416,
+        "outcome": "UP"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 47168.4,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 249.57,
+        "evaluation_lag_minutes": 9.57,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.21416,
+        "outcome": "UP"
+      }
     },
     {
       "symbol": "ETHUSDT",
@@ -2107,7 +2170,29 @@
       "recorded_at": "2026-12-23T23:56:53.664360+00:00",
       "signal": "WATCH BUY",
       "price": 1519.73,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 1529.91,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 249.57,
+        "evaluation_lag_minutes": 189.57,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.669856,
+        "outcome": "UP"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 1529.91,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 249.57,
+        "evaluation_lag_minutes": 9.57,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.669856,
+        "outcome": "UP"
+      }
     },
     {
       "symbol": "BNBUSDT",
@@ -2115,7 +2200,29 @@
       "recorded_at": "2026-12-23T23:56:53.664360+00:00",
       "signal": "WATCH BUY",
       "price": 453.7,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 453.2,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 249.57,
+        "evaluation_lag_minutes": 189.57,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -0.110205,
+        "outcome": "DOWN"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 453.2,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 249.57,
+        "evaluation_lag_minutes": 9.57,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": -0.110205,
+        "outcome": "DOWN"
+      }
     },
     {
       "symbol": "SOLUSDT",
@@ -2131,6 +2238,68 @@
       "recorded_at": "2026-12-23T23:56:53.664360+00:00",
       "signal": "WATCH BUY",
       "price": 0.7732,
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 0.7793,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 249.57,
+        "evaluation_lag_minutes": 189.57,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.788929,
+        "outcome": "UP"
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 0.7793,
+        "mark_candle_time": "1798081200000.0",
+        "mark_observed_at": "2026-12-24T04:06:28.126016+00:00",
+        "elapsed_minutes": 249.57,
+        "evaluation_lag_minutes": 9.57,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.788929,
+        "outcome": "UP"
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "candle_time": "1798081200000.0",
+      "recorded_at": "2026-12-24T04:06:28.126016+00:00",
+      "signal": "WATCH BUY",
+      "price": 47168.4,
+      "alignment_score": 100
+    },
+    {
+      "symbol": "ETHUSDT",
+      "candle_time": "1798081200000.0",
+      "recorded_at": "2026-12-24T04:06:28.126016+00:00",
+      "signal": "WATCH BUY",
+      "price": 1529.91,
+      "alignment_score": 100
+    },
+    {
+      "symbol": "BNBUSDT",
+      "candle_time": "1798081200000.0",
+      "recorded_at": "2026-12-24T04:06:28.126016+00:00",
+      "signal": "WAIT",
+      "price": 453.2,
+      "alignment_score": 75
+    },
+    {
+      "symbol": "SOLUSDT",
+      "candle_time": "1798081200000.0",
+      "recorded_at": "2026-12-24T04:06:28.126016+00:00",
+      "signal": "WAIT",
+      "price": 59.11,
+      "alignment_score": 75
+    },
+    {
+      "symbol": "XRPUSDT",
+      "candle_time": "1798081200000.0",
+      "recorded_at": "2026-12-24T04:06:28.126016+00:00",
+      "signal": "WATCH BUY",
+      "price": 0.7793,
       "alignment_score": 100
     }
   ],
