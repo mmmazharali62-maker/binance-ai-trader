@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import datetime, timezone
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -291,6 +292,7 @@ def analyse_symbol(client: BinancePublicClient, symbol: str) -> dict:
 
 
 def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')) -> list[dict]:
+    scan_started = time.perf_counter()
     client = BinancePublicClient(timeout=15)
     results, errors = [], []
     for symbol in SYMBOLS:
@@ -301,8 +303,10 @@ def run_scan(output_dir: Path, paper_state_path: Path = Path('paper/state.json')
 
     output_dir.mkdir(parents=True, exist_ok=True)
     generated_at = datetime.now(timezone.utc).isoformat()
+    scan_duration_ms = round((time.perf_counter() - scan_started) * 1000, 2)
     payload = {
         "generated_at_utc": generated_at,
+        "scan_duration_ms": scan_duration_ms,
         "mode": "PAPER / READ-ONLY",
         "orders_enabled": False,
         "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
