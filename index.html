@@ -63,7 +63,7 @@ async function pollBackendLive(){
    livePrices[item.symbol]=Number(item.price);
    const cell=document.querySelector('[data-live-price="'+item.symbol+'"]');if(cell)cell.textContent=fmt(item.price,8);
    const timeCell=document.querySelector('[data-live-time="'+item.symbol+'"]');if(timeCell)timeCell.textContent=item.trade_time_ms?new Date(item.trade_time_ms).toLocaleTimeString():"—";
-   symbolLastTrade[item.symbol]=Number(item.trade_time_ms)||Date.now();const ageCell=document.querySelector('[data-live-age="'+item.symbol+'"]');if(ageCell)ageCell.textContent="0s";
+   const tradeTime=Number(item.trade_time_ms);const ageCell=document.querySelector('[data-live-age="'+item.symbol+'"]');if(Number.isFinite(tradeTime)&&tradeTime>0){symbolLastTrade[item.symbol]=tradeTime;if(ageCell)ageCell.textContent=Math.max(0,Math.floor((Date.now()-tradeTime)/1000))+"s";}else{delete symbolLastTrade[item.symbol];if(ageCell)ageCell.textContent="time unavailable";}
   });
  }catch(error){status.textContent="OFFLINE";status.style.color="var(--red)";detail.textContent="API unreachable: "+error.message;}
 }
