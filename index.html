@@ -28,6 +28,8 @@
 <script src="./api-config.js"></script>
 <script>
 const fmt=(n,d=2)=>Number.isFinite(Number(n))?Number(n).toLocaleString(undefined,{maximumFractionDigits:d}):"—";
+let reportScanDate=null;
+function updateReportAge(){if(!reportScanDate||!Number.isFinite(reportScanDate.getTime()))return;const age=Math.max(0,(Date.now()-reportScanDate.getTime())/60000);document.getElementById("lastScanAge").textContent=age<1?"Just now":fmt(age,0)+" min ago";}
 const livePrices={};
 const symbols=["btcusdt","ethusdt","bnbusdt","solusdt","xrpusdt"];
 let socket,retry=1000,streamLast=0,endpointIndex=0;const symbolLastTrade={};
@@ -74,7 +76,7 @@ pollBackendLive();setInterval(pollBackendLive,3000);
 
 setInterval(()=>{if(streamLast&&Date.now()-streamLast>15000)setStreamStatus("Connected, but no trade update for 15s · checking feed",false);for(const symbol of Object.keys(symbolLastTrade)){const cell=document.querySelector('[data-live-age="'+symbol+'"]');if(cell){const age=Math.max(0,Math.floor((Date.now()-symbolLastTrade[symbol])/1000));cell.textContent=age+"s"+(age>30?" · delayed":"");}}},1000);
 async function fetchJsonWithFallback(paths){let failures=[];for(const path of paths){try{const response=await fetch(path+(path.includes("?")?"&":"?")+"ts="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return await response.json();}catch(error){failures.push(path+": "+error.message);}}throw Error(failures.join(" | "));}
-async function load(){try{const embedded=document.getElementById("embeddedScanData");const rawEmbedded=embedded?.textContent?.trim()||"";let d;try{d=await fetchJsonWithFallback(["./data/latest.json","/binance-ai-trader/data/latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/latest.json"]);}catch(fetchError){if(rawEmbedded.startsWith("{")){d=JSON.parse(rawEmbedded);document.getElementById("updated").textContent="Using embedded fallback report · latest JSON could not be fetched";}else throw fetchError;}const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);
+async function load(){try{const embedded=document.getElementById("embeddedScanData");const rawEmbedded=embedded?.textContent?.trim()||"";let d;try{d=await fetchJsonWithFallback(["./data/latest.json","/binance-ai-trader/data/latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/latest.json"]);}catch(fetchError){if(rawEmbedded.startsWith("{")){d=JSON.parse(rawEmbedded);document.getElementById("updated").textContent="Using embedded fallback report · latest JSON could not be fetched";}else throw fetchError;}const p=d.paper_portfolio||{};const scanTime=new Date(d.generated_at_utc);reportScanDate=scanTime;updateReportAge();
 const ageMinutes=Math.max(0,(Date.now()-scanTime.getTime())/60000);
 const health=d.scan_health||{};
 const expected=health.symbols_expected??5, scanned=health.symbols_scanned??(d.results||[]).length;
@@ -157,7 +159,7 @@ try{
  document.getElementById("backtestUpdated").textContent="Historical report unavailable: "+err.message;
 }
 if(d.errors?.length)document.getElementById("footnote").textContent="Some symbols could not be scanned: "+d.errors.map(e=>e.symbol).join(", ")+". No real orders are enabled.";}catch(e){document.getElementById("updated").textContent="DATA CONNECTION ERROR: "+e.message;document.getElementById("botStatus").textContent="DATA ERROR";document.getElementById("botStatus").style.color="var(--red)";document.getElementById("botStatusDetail").textContent="Could not load scan report. Refresh in a minute; diagnostic shown above.";document.getElementById("lastScanTime").textContent="Report fetch failed";document.getElementById("rows").innerHTML='<tr><td colspan="7" class="err">Scan report unavailable: '+e.message.replace(/</g,"&lt;")+'</td></tr>';}}
-load();setInterval(load,60000);
+load();setInterval(load,60000);setInterval(updateReportAge,1000);
 </script><!-- GitHub Pages deployment refresh 2026-12-17 -->
 </body></html>
 <!-- dashboard report publish trigger 2026-12-17 -->
