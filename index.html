@@ -143,9 +143,9 @@ const signalPerformance=d.signal_performance||{};
 for(const horizon of ["1h","4h"]){
  const stats=signalPerformance[horizon]||{};
  document.getElementById("eval"+horizon+"Rate").textContent=stats.positive_rate_pct==null?"Not enough data":fmt(stats.positive_rate_pct,2)+"% positive";
- document.getElementById("eval"+horizon+"Detail").textContent=fmt(stats.evaluated,0)+" evaluated · "+fmt(stats.up,0)+" up · "+fmt(stats.down,0)+" down · "+fmt(stats.flat,0)+" flat · Avg "+(stats.average_return_pct==null?"—":fmt(stats.average_return_pct,4)+"%");
+ document.getElementById("eval"+horizon+"Detail").textContent=fmt(stats.evaluated,0)+" raw evaluated · "+fmt(stats.net_evaluated||0,0)+" cost-adjusted · Net positive "+(stats.net_positive_rate_pct==null?"—":fmt(stats.net_positive_rate_pct,2)+"%")+" · Avg net "+(stats.average_net_return_pct==null?"—":fmt(stats.average_net_return_pct,4)+"%");
 }
-const evalLabel=(s,h)=>{if(s.evaluation_excluded)return "Legacy — excluded";const e=s["evaluation_"+h];if(e?.status==="EVALUATED"){const lag=Number(e.evaluation_lag_minutes||0);return e.outcome+" ("+fmt(e.return_pct,3)+"%) · "+(lag>0?fmt(lag,0)+"m late":"on time");}return s.signal==="WAIT"?"Not a trade":"Pending";};
+const evalLabel=(s,h)=>{if(s.evaluation_excluded)return "Legacy — excluded";const e=s["evaluation_"+h];if(e?.status==="EVALUATED"){const lag=Number(e.evaluation_lag_minutes||0);const net=e.net_return_pct==null?"net pending":"net "+fmt(e.net_return_pct,3)+"%";return e.outcome+" ("+fmt(e.return_pct,3)+"%) · "+net+" · "+(lag>0?fmt(lag,0)+"m late":"on time");}return s.signal==="WAIT"?"Not a trade":"Pending";};
 document.getElementById("evaluationRows").innerHTML=signalHistory.map(s=>'<tr><td><b>'+s.symbol+'</b></td><td>'+s.signal+'</td><td>'+evalLabel(s,"1h")+'</td><td>'+evalLabel(s,"4h")+'</td><td>'+new Date(s.recorded_at).toLocaleString()+'</td></tr>').join("")||'<tr><td colspan="5">No evaluated signals yet.</td></tr>';
 try{
  const bt=await fetchJsonWithFallback(["./data/backtest_latest.json","/binance-ai-trader/data/backtest_latest.json","https://raw.githubusercontent.com/mmmazharali62-maker/binance-ai-trader/main/reports/backtest_latest.json"]);
