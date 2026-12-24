@@ -30,18 +30,21 @@
 const fmt=(n,d=2)=>Number.isFinite(Number(n))?Number(n).toLocaleString(undefined,{maximumFractionDigits:d}):"—";
 const livePrices={};
 const symbols=["btcusdt","ethusdt","bnbusdt","solusdt","xrpusdt"];
-let socket,retry=1000,streamLast=0;const symbolLastTrade={};
+let socket,retry=1000,streamLast=0,endpointIndex=0;const symbolLastTrade={};
+const streamHosts=["wss://data-stream.binance.vision","wss://stream.binance.com:9443","wss://stream.binance.com:443"];
 function setStreamStatus(message,ok=false){document.getElementById("streamStatus").textContent=message;document.getElementById("streamDot").style.background=ok?"var(--green)":"var(--gold)";}
 function connectTicker(){
  try{
   // Trade streams push each executed public Spot trade, rather than periodic 24h ticker snapshots.
   const streams=symbols.map(x=>x+"@trade").join("/");
-  socket=new WebSocket("wss://data-stream.binance.vision/stream?streams="+streams);
+  const host=streamHosts[endpointIndex%streamHosts.length];
+  setStreamStatus("Connecting to Binance public feed · "+(endpointIndex+1)+"/"+streamHosts.length,false);
+  socket=new WebSocket(host+"/stream?streams="+streams);
   socket.onopen=()=>{retry=1000;setStreamStatus("Binance trade stream connected · waiting for trades",true);};
   socket.onmessage=(event)=>{try{const packet=JSON.parse(event.data);const t=packet.data;if(!t||!t.s||!t.p)return;const symbol=t.s.toUpperCase();livePrices[symbol]=Number(t.p);streamLast=Date.now();symbolLastTrade[symbol]=streamLast;const cell=document.querySelector('[data-live-price="'+symbol+'"]');if(cell)cell.textContent=fmt(livePrices[symbol],8);const timeCell=document.querySelector('[data-live-time="'+symbol+'"]');if(timeCell)timeCell.textContent=new Date(streamLast).toLocaleTimeString();document.getElementById("streamTime").textContent=" · Last trade "+new Date(streamLast).toLocaleTimeString();setStreamStatus("Binance live trade feed · 5 symbols updating",true);}catch(e){}};
-  socket.onerror=()=>{setStreamStatus("Live trade stream error · reconnecting…",false);};
-  socket.onclose=()=>{setStreamStatus("Live trade stream disconnected · reconnecting…",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);};
- }catch(e){setStreamStatus("Live trade stream unavailable · retrying",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);}
+  socket.onerror=()=>{setStreamStatus("Binance feed error · trying another public endpoint…",false);};
+  socket.onclose=()=>{endpointIndex=(endpointIndex+1)%streamHosts.length;setStreamStatus("Feed disconnected · rotating endpoint and reconnecting…",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);};
+ }catch(e){endpointIndex=(endpointIndex+1)%streamHosts.length;setStreamStatus("Binance feed unavailable · rotating endpoint…",false);setTimeout(connectTicker,retry);retry=Math.min(retry*2,30000);}
 }
 connectTicker();
 // Optional cloud API. Configure window.TRADER_API_BASE_URL in api-config.js after deployment.
