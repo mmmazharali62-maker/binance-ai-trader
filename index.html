@@ -83,7 +83,7 @@ const dataStatus=health.status||(d.errors?.length?"PARTIAL":"HEALTHY");
 const freshness=ageStatus==="STALE"?"STALE":ageStatus==="DELAYED"?"DELAYED":dataStatus;const banner=document.getElementById("reportFreshnessBanner");banner.className="fresh-banner "+(ageStatus==="STALE"?"stale":ageStatus==="DELAYED"||dataStatus!=="HEALTHY"?"partial":"fresh");banner.textContent=ageStatus==="STALE"?"⚠ SCANNER REPORT IS STALE · "+fmt(ageMinutes,0)+" minutes old. These are NOT current trading signals.":ageStatus==="DELAYED"?"Scanner report delayed · "+fmt(ageMinutes,0)+" minutes old. Treat signals cautiously.":dataStatus!=="HEALTHY"?"⚠ SCAN INCOMPLETE · "+scanned+" of "+(health.symbols_expected??5)+" symbols scanned. Treat signals cautiously.":"Scanner report fresh · "+fmt(ageMinutes,0)+" minutes old. Live prices are shown separately.";
 document.getElementById("botStatus").textContent=freshness;
 document.getElementById("botStatus").style.color=freshness==="HEALTHY"?"var(--green)":freshness==="PARTIAL"||freshness==="DELAYED"?"var(--gold)":"var(--red)";
-document.getElementById("botStatusDetail").textContent=scanned+"/"+expected+" symbols scanned · "+(d.errors?.length||0)+" errors · "+(d.mode||"PAPER / READ-ONLY");
+document.getElementById("botStatusDetail").textContent=scanned+"/"+expected+" symbols scanned · "+(d.errors?.length||0)+" errors · scan took "+(Number.isFinite(Number(d.scan_duration_ms))?fmt(Number(d.scan_duration_ms)/1000,1)+"s":"time unavailable")+" · "+(d.mode||"PAPER / READ-ONLY");
 document.getElementById("lastScanAge").textContent=ageMinutes<1?"Just now":fmt(ageMinutes,0)+" min ago";
 document.getElementById("lastScanTime").textContent=scanTime.toLocaleString()+" local time";
 const scanResults=Array.isArray(d.results)?d.results:[];
