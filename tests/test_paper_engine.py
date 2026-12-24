@@ -150,6 +150,39 @@ def test_paper_engine_pauses_after_three_consecutive_losses():
     assert "three consecutive losing paper trades" in result["state"]["risk_status"]["pause_reasons"]
 
 
+def test_consecutive_loss_streak_carries_across_utc_midnight():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-cross-day-streak-state.json"))
+    state["trades"] = [
+        {"side": "PAPER_SELL", "pnl_quote": -1.0, "closed_at": "2026-12-23T22:00:00+00:00"},
+        {"side": "PAPER_SELL", "pnl_quote": -1.0, "closed_at": "2026-12-23T23:00:00+00:00"},
+        {"side": "PAPER_SELL", "pnl_quote": -1.0, "closed_at": "2026-12-24T00:10:00+00:00"},
+    ]
+    result = process_scan(state, [scan_item()], "2026-12-24T01:00:00+00:00")
+
+    assert result["state"]["positions"] == {}
+    assert result["state"]["risk_status"]["consecutive_losses"] == 3
+    assert result["state"]["risk_status"]["entries_paused"] is True
+    assert "three consecutive losing paper trades" in result["state"]["risk_status"]["pause_reasons"]
+
+
+def test_a_profitable_close_resets_cross_day_consecutive_loss_streak():
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-cross-day-streak-reset-state.json"))
+    state["trades"] = [
+        {"side": "PAPER_SELL", "pnl_quote": -1.0, "closed_at": "2026-12-23T20:00:00+00:00"},
+        {"side": "PAPER_SELL", "pnl_quote": -1.0, "closed_at": "2026-12-23T21:00:00+00:00"},
+        {"side": "PAPER_SELL", "pnl_quote": 0.5, "closed_at": "2026-12-24T00:10:00+00:00"},
+    ]
+    result = process_scan(state, [scan_item()], "2026-12-24T01:00:00+00:00")
+
+    assert result["state"]["risk_status"]["consecutive_losses"] == 0
+    assert result["state"]["risk_status"]["entries_paused"] is False
+    assert len(result["state"]["positions"]) == 1
+
+
 def test_paper_engine_pauses_after_daily_realized_loss_limit():
     from pathlib import Path
 
