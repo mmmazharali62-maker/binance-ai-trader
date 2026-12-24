@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T10:48:34.670707+00:00",
+  "generated_at_utc": "2026-12-24T10:54:27.597248+00:00",
   "mode": "MULTI-TIMEFRAME HISTORICAL BACKTEST ONLY",
   "research_gate": {
     "status": "NOT READY FOR REAL-MONEY TRADING",
@@ -132,6 +132,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 973.4710127,
       "return_pct": -2.652899,
@@ -250,6 +255,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 971.7962049,
       "return_pct": -2.82038,
@@ -368,6 +378,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 971.54858208,
       "return_pct": -2.845142,
@@ -486,6 +501,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 966.32786597,
       "return_pct": -3.367213,
@@ -604,6 +624,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 1012.44152967,
       "return_pct": 1.244153,
@@ -722,6 +747,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 942.0902014,
       "return_pct": -5.79098,
@@ -840,6 +870,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 904.71865683,
       "return_pct": -9.528134,
@@ -958,6 +993,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 902.06834951,
       "return_pct": -9.793165,
@@ -1076,6 +1116,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 926.36712414,
       "return_pct": -7.363288,
@@ -1194,6 +1239,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 961.6325776,
       "return_pct": -3.836742,
@@ -1312,6 +1362,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 684.6312293,
       "return_pct": -31.536877,
@@ -1430,6 +1485,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 737.98835017,
       "return_pct": -26.201165,
@@ -1548,6 +1608,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 744.52291859,
       "return_pct": -25.547708,
@@ -1666,6 +1731,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 849.61912115,
       "return_pct": -15.038088,
@@ -1784,6 +1854,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 537.11906456,
       "return_pct": -46.288094,
@@ -1902,6 +1977,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 1121.55355961,
       "return_pct": 12.155356,
@@ -2020,6 +2100,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 1177.34489347,
       "return_pct": 17.734489,
@@ -2138,6 +2223,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 903.25548286,
       "return_pct": -9.674452,
@@ -2256,6 +2346,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 893.68426751,
       "return_pct": -10.631573,
@@ -2374,6 +2469,11 @@
       },
       "mode": "HISTORICAL BACKTEST ONLY",
       "orders_enabled": false,
+      "strategy_parameters": {
+        "fast_ema": 7,
+        "slow_ema": 25,
+        "rsi_period": 14
+      },
       "initial_cash": 1000.0,
       "final_equity": 498.86621677,
       "return_pct": -50.113378,
