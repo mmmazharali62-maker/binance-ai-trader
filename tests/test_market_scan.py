@@ -215,6 +215,68 @@ def test_paper_performance_handles_no_closed_trades():
     assert stats["max_sampled_drawdown_pct"] == 0.0
 
 
+
+def test_paper_engine_skips_partial_scan_without_mutating_portfolio():
+    from copy import deepcopy
+    from automation.market_scan import process_paper_scan_safely, SYMBOLS
+    from paper.engine import load_state
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-partial-paper-state.json"))
+    state["positions"]["BTCUSDT"] = {
+        "entry_price": 100.0,
+        "quantity": 0.5,
+        "cost_quote": 50.0,
+        "stop_price": 95.0,
+        "target_price": 110.0,
+        "opened_at": "2026-12-24T09:00:00+00:00",
+    }
+    before = deepcopy(state)
+    partial_results = [
+        {
+            "symbol": symbol, "price": 100.0, "high": 101.0, "low": 99.0,
+            "candle_time": "new-candle", "signal": "WATCH BUY",
+            "trade_plan": {"stop_reference": 95.0, "take_profit_reference": 110.0},
+        }
+        for symbol in SYMBOLS[:-1]
+    ]
+    errors = [{"symbol": SYMBOLS[-1], "error": "temporary API timeout"}]
+
+    result = process_paper_scan_safely(
+        state, partial_results, errors, "2026-12-24T10:00:00+00:00"
+    )
+
+    assert result["skipped"] is True
+    assert result["scan_health"]["status"] == "PARTIAL"
+    assert result["state"] == before
+    assert len(result["state"]["trades"]) == 0
+    assert "portfolio state was left unchanged" in result["events"][0]
+
+
+def test_paper_engine_processes_complete_scan():
+    from automation.market_scan import process_paper_scan_safely, SYMBOLS
+    from paper.engine import load_state
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-complete-paper-state.json"))
+    complete_results = [
+        {
+            "symbol": symbol, "price": 100.0, "high": 101.0, "low": 99.0,
+            "candle_time": "new-candle", "signal": "WAIT",
+            "trend_4h": "UP", "trade_plan": None,
+        }
+        for symbol in SYMBOLS
+    ]
+
+    result = process_paper_scan_safely(
+        state, complete_results, [], "2026-12-24T10:00:00+00:00"
+    )
+
+    assert result["skipped"] is False
+    assert result["scan_health"]["status"] == "HEALTHY"
+    assert result["state"]["updated_at"] == "2026-12-24T10:00:00+00:00"
+
+
 def test_scan_health_distinguishes_healthy_partial_and_failed():
     from automation.market_scan import summarize_scan_health, SYMBOLS
 
