@@ -54,3 +54,9 @@ def test_live_endpoint_reports_cached_trades_without_orders():
     assert data["prices"][0]["price"] == 67000.5
     assert data["orders_enabled"] is False
     _live_prices.clear()
+
+
+def test_backend_uses_working_public_binance_stream_host():
+    from backend.app import BINANCE_WS
+
+    assert BINANCE_WS == "wss://data-stream.binance.vision/stream"
