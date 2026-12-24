@@ -81,3 +81,19 @@ def test_live_endpoint_marks_recent_trade_data_fresh():
     assert data["data_fresh"] is True
     assert data["status"] == "connected"
     assert data["age_ms"] <= data["stale_after_ms"]
+
+
+
+def test_live_endpoint_never_reports_fresh_without_a_message():
+    _live_prices.clear()
+    _stream_state.update(status="connected", connected=True, last_message_ms=None, last_error=None)
+
+    response = client.get("/market/live")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["connected"] is True
+    assert data["data_fresh"] is False
+    assert data["status"] == "stale"
+    assert data["prices"] == []
+
+    _stream_state.update(status="starting", connected=False, last_message_ms=None, last_error=None)
