@@ -77,6 +77,15 @@ def evaluate_signal_history(
                 continue
             change = (mark / entry - 1.0) * 100.0
             outcome = "UP" if change > 0 else "DOWN" if change < 0 else "FLAT"
+            # Conservative illustrative round-trip costs: 0.10% fee and
+            # 0.05% adverse slippage on both entry and exit. This is a
+            # forward signal diagnostic, not a fill-level execution simulation.
+            net_factor = (
+                mark * (1.0 - 0.0005) * (1.0 - 0.001)
+                / (entry * (1.0 + 0.0005))
+            ) * (1.0 - 0.001)
+            net_change = (net_factor - 1.0) * 100.0
+            net_outcome = "UP" if net_change > 0 else "DOWN" if net_change < 0 else "FLAT"
             signal[key] = {
                 "status": "EVALUATED",
                 "mark_price": mark,
@@ -87,6 +96,10 @@ def evaluate_signal_history(
                 "method": "first observed scan at or after target horizon",
                 "return_pct": round(change, 6),
                 "outcome": outcome,
+                "net_return_pct": round(net_change, 6),
+                "net_outcome": net_outcome,
+                "fee_rate_per_side": 0.001,
+                "adverse_slippage_rate_per_side": 0.0005,
             }
 
 
@@ -103,6 +116,9 @@ def summarize_signal_performance(signals: list[dict]) -> dict:
         down = sum(item["outcome"] == "DOWN" for item in evaluated)
         flat = sum(item["outcome"] == "FLAT" for item in evaluated)
         count = len(evaluated)
+        net_evaluated = [item for item in evaluated if item.get("net_return_pct") is not None]
+        net_up = sum(item.get("net_outcome") == "UP" for item in net_evaluated)
+        net_count = len(net_evaluated)
         summary[label] = {
             "evaluated": count,
             "up": up,
@@ -110,7 +126,13 @@ def summarize_signal_performance(signals: list[dict]) -> dict:
             "flat": flat,
             "positive_rate_pct": round(up / count * 100.0, 2) if count else None,
             "average_return_pct": round(sum(item["return_pct"] for item in evaluated) / count, 6) if count else None,
-            "method": "raw close-to-close price change; excludes fees and slippage",
+            "net_evaluated": net_count,
+            "net_up": net_up,
+            "net_down": sum(item.get("net_outcome") == "DOWN" for item in net_evaluated),
+            "net_positive_rate_pct": round(net_up / net_count * 100.0, 2) if net_count else None,
+            "average_net_return_pct": round(sum(item["net_return_pct"] for item in net_evaluated) / net_count, 6) if net_count else None,
+            "net_cost_assumption": "0.10% fee + 0.05% adverse slippage per side",
+            "method": "raw close-to-close price change plus separate illustrative cost-adjusted estimate",
         }
     return summary
 
