@@ -53,9 +53,9 @@ async function pollBackendLive(){
   const response=await fetch(traderApiBase+"/market/live?ts="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw Error("HTTP "+response.status);
   const data=await response.json();
-  status.textContent=data.connected?"CONNECTED":(data.status||"CONNECTING").toUpperCase();
-  status.style.color=data.connected?"var(--green)":"var(--gold)";
-  detail.textContent=(data.prices||[]).length+" pairs cached · "+(data.age_ms==null?"No trades received":"last event "+fmt(data.age_ms/1000,0)+"s ago");
+  status.textContent=data.data_fresh?"CONNECTED":(data.status||"CONNECTING").toUpperCase();
+  status.style.color=data.data_fresh?"var(--green)":data.status==="reconnecting"?"var(--red)":"var(--gold)";
+  detail.textContent=(data.prices||[]).length+" pairs cached · "+(data.age_ms==null?"No trades received":(data.data_fresh?"last event ":"STALE · last event ")+fmt(data.age_ms/1000,0)+"s ago");
   (data.prices||[]).forEach(item=>{
    livePrices[item.symbol]=Number(item.price);
    const cell=document.querySelector('[data-live-price="'+item.symbol+'"]');if(cell)cell.textContent=fmt(item.price,8);
