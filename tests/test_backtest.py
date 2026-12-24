@@ -123,3 +123,26 @@ def test_backtest_rejects_inconsistent_ohlc():
     df.loc[40, "high"] = df.loc[40, "close"] - 1
     with pytest.raises(ValueError, match="High price is inconsistent"):
         run_backtest(df)
+
+
+
+def test_backtest_accepts_explicit_indicator_parameters():
+    close = [100 + i * 0.5 for i in range(120)]
+    df = pd.DataFrame({"open": close, "close": close, "volume": [100] * len(close)})
+    result = run_backtest(df, fast_period=9, slow_period=30, rsi_period=10)
+    assert result["strategy_parameters"] == {"fast_ema": 9, "slow_ema": 30, "rsi_period": 10}
+    assert result["orders_enabled"] is False
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"fast_period": 0},
+    {"slow_period": -1},
+    {"rsi_period": 0},
+    {"fast_period": 25, "slow_period": 25},
+    {"fast_period": 30, "slow_period": 10},
+])
+def test_backtest_rejects_invalid_indicator_parameters(kwargs):
+    close = [100 + i * 0.5 for i in range(120)]
+    df = pd.DataFrame({"close": close, "volume": [100] * len(close)})
+    with pytest.raises(ValueError):
+        run_backtest(df, **kwargs)
