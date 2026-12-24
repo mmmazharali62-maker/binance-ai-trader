@@ -60,10 +60,15 @@ def test_live_endpoint_reports_cached_trades_without_orders():
     _live_prices.clear()
 
 
-def test_backend_uses_working_public_binance_stream_host():
-    from backend.app import BINANCE_WS
+def test_backend_rotates_public_binance_stream_hosts():
+    from backend.app import BINANCE_WS, BINANCE_WS_HOSTS
 
     assert BINANCE_WS == "wss://data-stream.binance.vision/stream"
+    assert BINANCE_WS_HOSTS == (
+        "wss://data-stream.binance.vision/stream",
+        "wss://stream.binance.com:9443/stream",
+        "wss://stream.binance.com:443/stream",
+    )
 
     
 def test_live_endpoint_marks_recent_trade_data_fresh():
