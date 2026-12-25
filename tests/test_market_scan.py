@@ -137,6 +137,31 @@ def test_signal_evaluation_reports_lag_when_scan_misses_target_horizon():
     assert result["method"] == "first observed scan at or after target horizon"
 
 
+def test_signal_evaluation_excludes_scans_that_miss_the_target_window():
+    from automation.market_scan import evaluate_signal_history, summarize_signal_performance
+
+    signals = [{
+        "symbol": "BTCUSDT",
+        "recorded_at": "2026-12-17T12:00:00+00:00",
+        "signal": "WATCH BUY",
+        "price": 100.0,
+    }]
+    evaluate_signal_history(
+        signals,
+        [{"symbol": "BTCUSDT", "candle_time": "2026-12-17T18:00:00+00:00", "price": 106.0}],
+        "2026-12-17T18:00:00+00:00",
+    )
+
+    assert signals[0]["evaluation_1h"]["status"] == "MISSED_WINDOW"
+    assert signals[0]["evaluation_4h"]["status"] == "MISSED_WINDOW"
+    assert "return_pct" not in signals[0]["evaluation_1h"]
+    stats = summarize_signal_performance(signals)
+    assert stats["1h"]["evaluated"] == 0
+    assert stats["1h"]["missed_window"] == 1
+    assert stats["4h"]["evaluated"] == 0
+    assert stats["4h"]["missed_window"] == 1
+
+
 def test_signal_evaluation_does_not_use_candle_open_time_as_signal_time():
     from automation.market_scan import evaluate_signal_history
 
