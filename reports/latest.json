@@ -1,17 +1,61 @@
 {
-  "generated_at_utc": "2026-12-25T02:34:03.271519+00:00",
-  "scan_duration_ms": 3779.38,
+  "generated_at_utc": "2026-12-25T09:25:53.685516+00:00",
+  "scan_duration_ms": 3304.4,
   "mode": "PAPER / READ-ONLY",
   "orders_enabled": false,
   "analysis_type": "deterministic EMA/RSI/ATR plus explainable alignment scoring; no external LLM",
   "results": [
     {
       "symbol": "BTCUSDT",
-      "price": 49554.56,
-      "high": 49605.38,
-      "low": 49279.68,
-      "candle_time": "1798160400000.0",
-      "rsi_1h": 67.56,
+      "price": 50065.81,
+      "high": 50119.84,
+      "low": 49590.73,
+      "candle_time": "1798185600000.0",
+      "rsi_1h": 71.76,
+      "trend_15m": "UP",
+      "trend_4h": "UP",
+      "decision": {
+        "alignment_score": 60,
+        "assessment": "PARTIAL ALIGNMENT",
+        "breakdown": {
+          "trend_4h": 35,
+          "trend_15m": 25,
+          "rsi_1h": 0
+        },
+        "summary": "Momentum is extended; wait for conditions to cool rather than chase price.",
+        "reasons": [
+          "4h EMA trend is upward (+35).",
+          "15m EMA trend is upward (+25)."
+        ],
+        "warnings": [
+          "1h RSI is above 70; overbought-condition warning."
+        ],
+        "score_type": "rule-based alignment; not win probability",
+        "orders_enabled": false
+      },
+      "support": 49675.27,
+      "resistance": 50119.84,
+      "trade_plan": {
+        "entry_reference": 50065.81,
+        "stop_reference": 49378.67785708,
+        "take_profit_reference": 51440.07428584,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.372,
+        "support": 49675.27,
+        "resistance": 50119.84,
+        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
+        "is_order": false
+      },
+      "signal": "WAIT",
+      "reason": "The multi-timeframe conditions are not aligned."
+    },
+    {
+      "symbol": "ETHUSDT",
+      "price": 1593.37,
+      "high": 1596.27,
+      "low": 1573.15,
+      "candle_time": "1798185600000.0",
+      "rsi_1h": 68.68,
       "trend_15m": "UP",
       "trend_4h": "UP",
       "decision": {
@@ -34,102 +78,61 @@
         "score_type": "rule-based alignment; not win probability",
         "orders_enabled": false
       },
-      "support": 49433.16,
-      "resistance": 49605.38,
+      "support": 1574.11,
+      "resistance": 1596.27,
       "trade_plan": {
-        "entry_reference": 49554.56,
-        "stop_reference": 48837.21835269,
-        "take_profit_reference": 50989.24329462,
+        "entry_reference": 1593.37,
+        "stop_reference": 1570.77352287,
+        "take_profit_reference": 1638.56295425,
         "risk_reward": 2.0,
-        "risk_distance_pct": 1.448,
-        "support": 49433.16,
-        "resistance": 49605.38,
+        "risk_distance_pct": 1.418,
+        "support": 1574.11,
+        "resistance": 1596.27,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
       },
-      "signal": "WATCH BUY",
-      "reason": "1h momentum is positive and both 15m and 4h EMA trends confirm."
-    },
-    {
-      "symbol": "ETHUSDT",
-      "price": 1569.6,
-      "high": 1571.13,
-      "low": 1560.1,
-      "candle_time": "1798160400000.0",
-      "rsi_1h": 59.52,
-      "trend_15m": "UP",
-      "trend_4h": "UP",
-      "decision": {
-        "alignment_score": 100,
-        "assessment": "STRONG ALIGNMENT",
-        "breakdown": {
-          "trend_4h": 35,
-          "trend_15m": 25,
-          "rsi_1h": 40
-        },
-        "summary": "All configured trend and momentum checks align; monitor only, no order is implied.",
-        "reasons": [
-          "4h EMA trend is upward (+35).",
-          "15m EMA trend is upward (+25).",
-          "1h RSI is in the 50\u201365 momentum band (+40)."
-        ],
-        "warnings": [],
-        "score_type": "rule-based alignment; not win probability",
-        "orders_enabled": false
-      },
-      "support": 1567.58,
-      "resistance": 1570.51,
-      "trade_plan": {
-        "entry_reference": 1569.6,
-        "stop_reference": 1546.40625697,
-        "take_profit_reference": 1615.98748607,
-        "risk_reward": 2.0,
-        "risk_distance_pct": 1.478,
-        "support": 1567.58,
-        "resistance": 1570.51,
-        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
-        "is_order": false
-      },
-      "signal": "WATCH BUY",
-      "reason": "1h momentum is positive and both 15m and 4h EMA trends confirm."
+      "signal": "WAIT",
+      "reason": "The multi-timeframe conditions are not aligned."
     },
     {
       "symbol": "BNBUSDT",
-      "price": 464.8,
-      "high": 465.2,
-      "low": 463.0,
-      "candle_time": "1798160400000.0",
-      "rsi_1h": 59.69,
+      "price": 470.5,
+      "high": 471.2,
+      "low": 467.3,
+      "candle_time": "1798185600000.0",
+      "rsi_1h": 67.8,
       "trend_15m": "UP",
       "trend_4h": "UP",
       "decision": {
-        "alignment_score": 100,
+        "alignment_score": 80,
         "assessment": "STRONG ALIGNMENT",
         "breakdown": {
           "trend_4h": 35,
           "trend_15m": 25,
-          "rsi_1h": 40
+          "rsi_1h": 20
         },
-        "summary": "All configured trend and momentum checks align; monitor only, no order is implied.",
+        "summary": "The configured checks are mixed; wait for clearer alignment.",
         "reasons": [
           "4h EMA trend is upward (+35).",
           "15m EMA trend is upward (+25).",
-          "1h RSI is in the 50\u201365 momentum band (+40)."
+          "1h RSI is positive but approaching the upper band (+20)."
         ],
-        "warnings": [],
+        "warnings": [
+          "Momentum may be extended; avoid chasing."
+        ],
         "score_type": "rule-based alignment; not win probability",
         "orders_enabled": false
       },
-      "support": 463.4,
-      "resistance": 465.1,
+      "support": 467.4,
+      "resistance": 471.2,
       "trade_plan": {
-        "entry_reference": 464.8,
-        "stop_reference": 459.52683658,
-        "take_profit_reference": 475.34632683,
+        "entry_reference": 470.5,
+        "stop_reference": 465.45718342,
+        "take_profit_reference": 480.58563316,
         "risk_reward": 2.0,
-        "risk_distance_pct": 1.135,
-        "support": 463.4,
-        "resistance": 465.1,
+        "risk_distance_pct": 1.072,
+        "support": 467.4,
+        "resistance": 471.2,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
       },
@@ -138,54 +141,11 @@
     },
     {
       "symbol": "SOLUSDT",
-      "price": 61.48,
-      "high": 61.63,
-      "low": 61.2,
-      "candle_time": "1798160400000.0",
-      "rsi_1h": 64.58,
-      "trend_15m": "UP",
-      "trend_4h": "UP",
-      "decision": {
-        "alignment_score": 100,
-        "assessment": "STRONG ALIGNMENT",
-        "breakdown": {
-          "trend_4h": 35,
-          "trend_15m": 25,
-          "rsi_1h": 40
-        },
-        "summary": "All configured trend and momentum checks align; monitor only, no order is implied.",
-        "reasons": [
-          "4h EMA trend is upward (+35).",
-          "15m EMA trend is upward (+25).",
-          "1h RSI is in the 50\u201365 momentum band (+40)."
-        ],
-        "warnings": [],
-        "score_type": "rule-based alignment; not win probability",
-        "orders_enabled": false
-      },
-      "support": 61.32,
-      "resistance": 61.58,
-      "trade_plan": {
-        "entry_reference": 61.48,
-        "stop_reference": 60.53873185,
-        "take_profit_reference": 63.3625363,
-        "risk_reward": 2.0,
-        "risk_distance_pct": 1.531,
-        "support": 61.32,
-        "resistance": 61.58,
-        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
-        "is_order": false
-      },
-      "signal": "WATCH BUY",
-      "reason": "1h momentum is positive and both 15m and 4h EMA trends confirm."
-    },
-    {
-      "symbol": "XRPUSDT",
-      "price": 0.8165,
-      "high": 0.8169,
-      "low": 0.8106,
-      "candle_time": "1798160400000.0",
-      "rsi_1h": 67.37,
+      "price": 62.05,
+      "high": 62.12,
+      "low": 61.58,
+      "candle_time": "1798185600000.0",
+      "rsi_1h": 68.21,
       "trend_15m": "UP",
       "trend_4h": "UP",
       "decision": {
@@ -208,16 +168,61 @@
         "score_type": "rule-based alignment; not win probability",
         "orders_enabled": false
       },
-      "support": 0.813,
-      "resistance": 0.8169,
+      "support": 61.63,
+      "resistance": 62.12,
       "trade_plan": {
-        "entry_reference": 0.8165,
-        "stop_reference": 0.80354827,
-        "take_profit_reference": 0.84240346,
+        "entry_reference": 62.05,
+        "stop_reference": 61.19833396,
+        "take_profit_reference": 63.75333208,
         "risk_reward": 2.0,
-        "risk_distance_pct": 1.586,
-        "support": 0.813,
-        "resistance": 0.8169,
+        "risk_distance_pct": 1.373,
+        "support": 61.63,
+        "resistance": 62.12,
+        "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
+        "is_order": false
+      },
+      "signal": "WAIT",
+      "reason": "The multi-timeframe conditions are not aligned."
+    },
+    {
+      "symbol": "XRPUSDT",
+      "price": 0.8206,
+      "high": 0.8223,
+      "low": 0.8158,
+      "candle_time": "1798185600000.0",
+      "rsi_1h": 67.66,
+      "trend_15m": "UP",
+      "trend_4h": "UP",
+      "decision": {
+        "alignment_score": 80,
+        "assessment": "STRONG ALIGNMENT",
+        "breakdown": {
+          "trend_4h": 35,
+          "trend_15m": 25,
+          "rsi_1h": 20
+        },
+        "summary": "The configured checks are mixed; wait for clearer alignment.",
+        "reasons": [
+          "4h EMA trend is upward (+35).",
+          "15m EMA trend is upward (+25).",
+          "1h RSI is positive but approaching the upper band (+20)."
+        ],
+        "warnings": [
+          "Momentum may be extended; avoid chasing."
+        ],
+        "score_type": "rule-based alignment; not win probability",
+        "orders_enabled": false
+      },
+      "support": 0.8166,
+      "resistance": 0.8208,
+      "trade_plan": {
+        "entry_reference": 0.8206,
+        "stop_reference": 0.80897644,
+        "take_profit_reference": 0.84384713,
+        "risk_reward": 2.0,
+        "risk_distance_pct": 1.416,
+        "support": 0.8166,
+        "resistance": 0.8208,
         "method": "1.5 x ATR stop; 2R target; support/resistance shown as context",
         "is_order": false
       },
@@ -242,16 +247,12 @@
     "failed_symbols": []
   },
   "paper_portfolio": {
-    "equity": 1000.07413936,
+    "equity": 1001.95846496,
     "quote_balance": 850.2241393627232,
     "open_positions": 3,
     "closed_trades": 20,
     "realized_pnl": 0.22413935,
     "events": [
-      "BTCUSDT: simulated buy at 49554.56 USDT; no real order sent",
-      "ETHUSDT: simulated buy at 1569.6 USDT; no real order sent",
-      "BNBUSDT: simulated buy at 464.8 USDT; no real order sent",
-      "SOLUSDT: paper entry skipped; maximum open positions reached",
       "XRPUSDT: paper entry skipped; maximum open positions reached"
     ]
   },
@@ -961,54 +962,17 @@
       "realized_pnl": 0.22413935,
       "unrealized_pnl": -0.14999999,
       "open_positions": 3
+    },
+    {
+      "timestamp": "2026-12-25T09:25:53.685516+00:00",
+      "equity": 1001.95846496,
+      "quote_balance": 850.2241393627232,
+      "realized_pnl": 0.22413935,
+      "unrealized_pnl": 1.73432561,
+      "open_positions": 3
     }
   ],
   "signal_history": [
-    {
-      "symbol": "BTCUSDT",
-      "candle_time": "1797840000000.0",
-      "recorded_at": "2026-12-21T09:42:09.461398+00:00",
-      "signal": "WAIT",
-      "price": 45297.6,
-      "alignment_score": 35,
-      "evaluation_excluded": true
-    },
-    {
-      "symbol": "ETHUSDT",
-      "candle_time": "1797840000000.0",
-      "recorded_at": "2026-12-21T09:42:09.461398+00:00",
-      "signal": "WAIT",
-      "price": 1490.16,
-      "alignment_score": 35,
-      "evaluation_excluded": true
-    },
-    {
-      "symbol": "BNBUSDT",
-      "candle_time": "1797840000000.0",
-      "recorded_at": "2026-12-21T09:42:09.461398+00:00",
-      "signal": "WAIT",
-      "price": 441.5,
-      "alignment_score": 35,
-      "evaluation_excluded": true
-    },
-    {
-      "symbol": "SOLUSDT",
-      "candle_time": "1797840000000.0",
-      "recorded_at": "2026-12-21T09:42:09.461398+00:00",
-      "signal": "WAIT",
-      "price": 57.91,
-      "alignment_score": 35,
-      "evaluation_excluded": true
-    },
-    {
-      "symbol": "XRPUSDT",
-      "candle_time": "1797840000000.0",
-      "recorded_at": "2026-12-21T09:42:09.461398+00:00",
-      "signal": "WAIT",
-      "price": 0.7608,
-      "alignment_score": 35,
-      "evaluation_excluded": true
-    },
     {
       "symbol": "BTCUSDT",
       "candle_time": "1797876000000.0",
@@ -2266,7 +2230,37 @@
       "recorded_at": "2026-12-25T02:34:03.271519+00:00",
       "signal": "WATCH BUY",
       "price": 49554.56,
-      "alignment_score": 80
+      "alignment_score": 80,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 50065.81,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 351.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 1.031691,
+        "outcome": "UP",
+        "net_return_pct": 0.728949,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 50065.81,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 171.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 1.031691,
+        "outcome": "UP",
+        "net_return_pct": 0.728949,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      }
     },
     {
       "symbol": "ETHUSDT",
@@ -2274,7 +2268,37 @@
       "recorded_at": "2026-12-25T02:34:03.271519+00:00",
       "signal": "WATCH BUY",
       "price": 1569.6,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 1593.37,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 351.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 1.514399,
+        "outcome": "UP",
+        "net_return_pct": 1.21021,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 1593.37,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 171.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 1.514399,
+        "outcome": "UP",
+        "net_return_pct": 1.21021,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      }
     },
     {
       "symbol": "BNBUSDT",
@@ -2282,7 +2306,37 @@
       "recorded_at": "2026-12-25T02:34:03.271519+00:00",
       "signal": "WATCH BUY",
       "price": 464.8,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 470.5,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 351.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 1.226334,
+        "outcome": "UP",
+        "net_return_pct": 0.923009,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 470.5,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 171.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 1.226334,
+        "outcome": "UP",
+        "net_return_pct": 0.923009,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      }
     },
     {
       "symbol": "SOLUSDT",
@@ -2290,7 +2344,37 @@
       "recorded_at": "2026-12-25T02:34:03.271519+00:00",
       "signal": "WATCH BUY",
       "price": 61.48,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 62.05,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 351.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.927131,
+        "outcome": "UP",
+        "net_return_pct": 0.624702,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 62.05,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 171.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.927131,
+        "outcome": "UP",
+        "net_return_pct": 0.624702,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      }
     },
     {
       "symbol": "XRPUSDT",
@@ -2298,37 +2382,107 @@
       "recorded_at": "2026-12-25T02:34:03.271519+00:00",
       "signal": "WATCH BUY",
       "price": 0.8165,
+      "alignment_score": 80,
+      "evaluation_1h": {
+        "status": "EVALUATED",
+        "mark_price": 0.8206,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 351.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.502143,
+        "outcome": "UP",
+        "net_return_pct": 0.200988,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      },
+      "evaluation_4h": {
+        "status": "EVALUATED",
+        "mark_price": 0.8206,
+        "mark_candle_time": "1798185600000.0",
+        "mark_observed_at": "2026-12-25T09:25:53.685516+00:00",
+        "elapsed_minutes": 411.84,
+        "evaluation_lag_minutes": 171.84,
+        "method": "first observed scan at or after target horizon",
+        "return_pct": 0.502143,
+        "outcome": "UP",
+        "net_return_pct": 0.200988,
+        "net_outcome": "UP",
+        "fee_rate_per_side": 0.001,
+        "adverse_slippage_rate_per_side": 0.0005
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "candle_time": "1798185600000.0",
+      "recorded_at": "2026-12-25T09:25:53.685516+00:00",
+      "signal": "WAIT",
+      "price": 50065.81,
+      "alignment_score": 60
+    },
+    {
+      "symbol": "ETHUSDT",
+      "candle_time": "1798185600000.0",
+      "recorded_at": "2026-12-25T09:25:53.685516+00:00",
+      "signal": "WAIT",
+      "price": 1593.37,
+      "alignment_score": 80
+    },
+    {
+      "symbol": "BNBUSDT",
+      "candle_time": "1798185600000.0",
+      "recorded_at": "2026-12-25T09:25:53.685516+00:00",
+      "signal": "WATCH BUY",
+      "price": 470.5,
+      "alignment_score": 80
+    },
+    {
+      "symbol": "SOLUSDT",
+      "candle_time": "1798185600000.0",
+      "recorded_at": "2026-12-25T09:25:53.685516+00:00",
+      "signal": "WAIT",
+      "price": 62.05,
+      "alignment_score": 80
+    },
+    {
+      "symbol": "XRPUSDT",
+      "candle_time": "1798185600000.0",
+      "recorded_at": "2026-12-25T09:25:53.685516+00:00",
+      "signal": "WATCH BUY",
+      "price": 0.8206,
       "alignment_score": 80
     }
   ],
   "signal_performance": {
     "1h": {
-      "evaluated": 19,
-      "up": 16,
+      "evaluated": 24,
+      "up": 21,
       "down": 3,
       "flat": 0,
-      "positive_rate_pct": 84.21,
-      "average_return_pct": 0.8617,
-      "net_evaluated": 8,
-      "net_up": 6,
+      "positive_rate_pct": 87.5,
+      "average_return_pct": 0.898917,
+      "net_evaluated": 13,
+      "net_up": 11,
       "net_down": 2,
-      "net_positive_rate_pct": 75.0,
-      "average_net_return_pct": 0.80455,
+      "net_positive_rate_pct": 84.62,
+      "average_net_return_pct": 0.778789,
       "net_cost_assumption": "0.10% fee + 0.05% adverse slippage per side",
       "method": "raw close-to-close price change plus separate illustrative cost-adjusted estimate"
     },
     "4h": {
-      "evaluated": 19,
-      "up": 17,
+      "evaluated": 24,
+      "up": 22,
       "down": 2,
       "flat": 0,
-      "positive_rate_pct": 89.47,
-      "average_return_pct": 1.527676,
-      "net_evaluated": 9,
-      "net_up": 9,
+      "positive_rate_pct": 91.67,
+      "average_return_pct": 1.426148,
+      "net_evaluated": 14,
+      "net_up": 14,
       "net_down": 0,
       "net_positive_rate_pct": 100.0,
-      "average_net_return_pct": 2.084593,
+      "average_net_return_pct": 1.603514,
       "net_cost_assumption": "0.10% fee + 0.05% adverse slippage per side",
       "method": "raw close-to-close price change plus separate illustrative cost-adjusted estimate"
     }
