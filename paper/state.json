@@ -3,8 +3,39 @@
   "mode": "PAPER ONLY",
   "real_orders_enabled": false,
   "initial_quote_balance": 1000.0,
-  "quote_balance": 1000.2241393627232,
-  "positions": {},
+  "quote_balance": 850.2241393627232,
+  "positions": {
+    "BTCUSDT": {
+      "entry_price": 49554.56,
+      "quantity": 0.0010079798912552146,
+      "cost_quote": 50.0,
+      "stop_price": 48837.21835269,
+      "target_price": 50989.24329462,
+      "risk_budget_quote": 5.0011207,
+      "planned_stop_risk_quote": 0.77306596,
+      "opened_at": "2026-12-25T02:34:03.271519+00:00"
+    },
+    "ETHUSDT": {
+      "entry_price": 1569.6,
+      "quantity": 0.03182339449541285,
+      "cost_quote": 50.0,
+      "stop_price": 1546.40625697,
+      "target_price": 1615.98748607,
+      "risk_budget_quote": 5.0008707,
+      "planned_stop_risk_quote": 0.78810363,
+      "opened_at": "2026-12-25T02:34:03.271519+00:00"
+    },
+    "BNBUSDT": {
+      "entry_price": 464.8,
+      "quantity": 0.10746557659208263,
+      "cost_quote": 50.0,
+      "stop_price": 459.52683658,
+      "target_price": 475.34632683,
+      "risk_budget_quote": 5.0006207,
+      "planned_stop_risk_quote": 0.61668355,
+      "opened_at": "2026-12-25T02:34:03.271519+00:00"
+    }
+  },
   "trades": [
     {
       "symbol": "SOLUSDT",
@@ -385,25 +416,52 @@
       "fee_quote": 0.05111128,
       "pnl_quote": 1.06016861,
       "closed_at": "2026-12-24T17:50:23.809119+00:00"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "side": "PAPER_BUY",
+      "price": 49554.56,
+      "quantity": 0.001007979891,
+      "cost_quote": 50.0,
+      "fee_quote": 0.05,
+      "opened_at": "2026-12-25T02:34:03.271519+00:00"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "side": "PAPER_BUY",
+      "price": 1569.6,
+      "quantity": 0.031823394495,
+      "cost_quote": 50.0,
+      "fee_quote": 0.05,
+      "opened_at": "2026-12-25T02:34:03.271519+00:00"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "side": "PAPER_BUY",
+      "price": 464.8,
+      "quantity": 0.107465576592,
+      "cost_quote": 50.0,
+      "fee_quote": 0.05,
+      "opened_at": "2026-12-25T02:34:03.271519+00:00"
     }
   ],
   "last_processed": {
-    "BTCUSDT": "1798146000000.0",
-    "ETHUSDT": "1798146000000.0",
-    "BNBUSDT": "1798146000000.0",
-    "SOLUSDT": "1798146000000.0",
-    "XRPUSDT": "1798146000000.0"
+    "BTCUSDT": "1798160400000.0",
+    "ETHUSDT": "1798160400000.0",
+    "BNBUSDT": "1798160400000.0",
+    "SOLUSDT": "1798160400000.0",
+    "XRPUSDT": "1798160400000.0"
   },
-  "updated_at": "2026-12-24T22:14:11.965417+00:00",
-  "equity": 1000.22413936,
-  "unrealized_pnl": 1e-08,
+  "updated_at": "2026-12-25T02:34:03.271519+00:00",
+  "equity": 1000.07413936,
+  "unrealized_pnl": -0.14999999,
   "realized_pnl": 0.22413935,
-  "risk_day_utc": "2026-12-24",
-  "risk_day_start_equity": 994.9056986,
+  "risk_day_utc": "2026-12-25",
+  "risk_day_start_equity": 1000.22413936,
   "risk_status": {
-    "utc_day": "2026-12-24",
-    "daily_realized_pnl": 5.68890107,
-    "daily_loss_limit_quote": 19.89811397,
+    "utc_day": "2026-12-25",
+    "daily_realized_pnl": 0,
+    "daily_loss_limit_quote": 20.00448279,
     "consecutive_losses": 0,
     "entries_paused": false,
     "pause_reasons": []
