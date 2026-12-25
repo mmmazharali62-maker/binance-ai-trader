@@ -21,6 +21,7 @@ from paper.engine import load_state, process_scan, save_state
 from strategy.decision import score_setup
 
 SYMBOLS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT")
+SIGNAL_EVALUATION_MAX_LAG_MS = 15 * 60 * 1000
 
 
 def keep_closed_candles(frame: pd.DataFrame, server_time_ms: int) -> pd.DataFrame:
@@ -44,9 +45,10 @@ def evaluate_signal_history(
     never from candle_time (the candle's opening timestamp). This prevents a
     newly generated signal from being evaluated prematurely just because its
     source hourly candle opened an hour earlier.
-    If a scheduled scan is delayed, evaluation_lag_minutes records the delay.
-    Returns are raw price changes, not fee-adjusted trade P/L or a probability
-    of future profit.
+    A result is accepted only when the first scan arrives within 15 minutes
+    after its target horizon. Later scans are marked MISSED_WINDOW and excluded
+    from performance statistics instead of mislabeling a late price as a 1h/4h result.
+    Returns are illustrative price changes, not a probability of future profit.
     """
     current = {item["symbol"]: item for item in results}
     try:
@@ -74,6 +76,17 @@ def evaluate_signal_history(
         for label, horizon_ms in (("1h", 3_600_000), ("4h", 14_400_000)):
             key = f"evaluation_{label}"
             if key in signal or elapsed < horizon_ms:
+                continue
+            lag_ms = elapsed - horizon_ms
+            if lag_ms > SIGNAL_EVALUATION_MAX_LAG_MS:
+                signal[key] = {
+                    "status": "MISSED_WINDOW",
+                    "mark_observed_at": observed_at,
+                    "elapsed_minutes": round(elapsed / 60_000.0, 2),
+                    "evaluation_lag_minutes": round(lag_ms / 60_000.0, 2),
+                    "max_allowed_lag_minutes": SIGNAL_EVALUATION_MAX_LAG_MS / 60_000.0,
+                    "method": "target horizon missed; late price excluded from performance statistics",
+                }
                 continue
             change = (mark / entry - 1.0) * 100.0
             outcome = "UP" if change > 0 else "DOWN" if change < 0 else "FLAT"
@@ -116,11 +129,16 @@ def summarize_signal_performance(signals: list[dict]) -> dict:
         down = sum(item["outcome"] == "DOWN" for item in evaluated)
         flat = sum(item["outcome"] == "FLAT" for item in evaluated)
         count = len(evaluated)
+        missed_window = sum(
+            signal.get(f"evaluation_{label}", {}).get("status") == "MISSED_WINDOW"
+            for signal in signals if signal.get("signal") == "WATCH BUY"
+        )
         net_evaluated = [item for item in evaluated if item.get("net_return_pct") is not None]
         net_up = sum(item.get("net_outcome") == "UP" for item in net_evaluated)
         net_count = len(net_evaluated)
         summary[label] = {
             "evaluated": count,
+            "missed_window": missed_window,
             "up": up,
             "down": down,
             "flat": flat,
