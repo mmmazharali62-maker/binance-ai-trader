@@ -232,3 +232,58 @@ def test_new_utc_day_start_equity_uses_current_marks_for_open_positions():
 
     assert result["state"]["risk_day_start_equity"] == pytest.approx(1020.0)
     assert result["state"]["risk_status"]["daily_loss_limit_quote"] == pytest.approx(20.4)
+
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"price": 0.0},
+        {"price": -1.0},
+        {"price": float("nan")},
+        {"price": float("inf")},
+        {"high": 98.0},
+        {"low": 102.0},
+        {"high": float("nan")},
+        {"low": 0.0},
+    ],
+)
+def test_invalid_market_candle_is_rejected_without_mutating_paper_state(changes):
+    from copy import deepcopy
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-invalid-market-data-state.json"))
+    before = deepcopy(state)
+    item = scan_item()
+    item.update(changes)
+
+    with pytest.raises(ValueError):
+        process_scan(state, [item], "2026-12-26T08:00:00+00:00")
+
+    assert state == before
+
+
+def test_duplicate_symbols_in_one_scan_are_rejected_atomically():
+    from copy import deepcopy
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-duplicate-symbol-state.json"))
+    before = deepcopy(state)
+    with pytest.raises(ValueError, match="duplicate symbol"):
+        process_scan(
+            state,
+            [scan_item(candle="c1"), scan_item(candle="c2")],
+            "2026-12-26T08:00:00+00:00",
+        )
+    assert state == before
+
+
+def test_invalid_scan_timestamp_is_rejected_before_state_changes():
+    from copy import deepcopy
+    from pathlib import Path
+
+    state = load_state(Path("nonexistent-invalid-timestamp-state.json"))
+    before = deepcopy(state)
+    with pytest.raises(ValueError, match="ISO-8601"):
+        process_scan(state, [scan_item()], "not-a-date")
+    assert state == before
