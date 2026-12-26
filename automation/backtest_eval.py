@@ -56,6 +56,48 @@ def compare_strategy_parameters(frame: pd.DataFrame, split_index: int) -> list[d
     return comparisons
 
 
+
+def evaluate_untouched_holdout(
+    frame: pd.DataFrame,
+    holdout_start_index: int,
+    fee_rate: float = 0.001,
+    slippage_rate: float = 0.0005,
+) -> dict:
+    """Evaluate the final chronological 20% once, after all research comparisons.
+
+    This final segment is excluded from parameter comparison and walk-forward
+    analysis. It is a one-time research check, not a source for tuning.
+    """
+    if not isinstance(holdout_start_index, int) or holdout_start_index < 40 or holdout_start_index >= len(frame) - 10:
+        raise ValueError("holdout_start_index must leave at least 40 history and 10 holdout candles")
+    metrics = run_backtest(
+        frame,
+        fee_rate=fee_rate,
+        slippage_rate=slippage_rate,
+        initial_cash=1000.0,
+        start_index=holdout_start_index,
+    )
+    trades = metrics.get("trades", [])
+    if any(
+        trade.get("entry_index", -1) < holdout_start_index
+        or trade.get("exit_index", -1) < holdout_start_index
+        for trade in trades
+    ):
+        raise AssertionError("A holdout trade used a candle before the holdout window")
+    return {
+        "method": "single untouched final 20% chronological holdout; excluded from parameter comparison and walk-forward analysis",
+        "history_fraction_pct": round(holdout_start_index / len(frame) * 100, 2),
+        "test_candles": len(metrics["equity_curve"]),
+        "return_pct": metrics["return_pct"],
+        "max_drawdown_pct": metrics["max_drawdown_pct"],
+        "closed_trades": metrics["closed_trades"],
+        "win_rate_pct": metrics["win_rate_pct"],
+        "profit_factor": metrics["profit_factor"],
+        "fee_rate_per_side": fee_rate,
+        "slippage_rate_per_side": slippage_rate,
+    }
+
+
 def walk_forward_evaluation(
     frame: pd.DataFrame,
     prepared_candles: int,
@@ -121,12 +163,24 @@ def evaluate_symbols(
                 raise ValueError("Fewer than 40 fully closed candles available")
             metrics = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0)
             prepared = add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"])
-            split_index = int(len(prepared) * 0.70)
-            if split_index < 40 or len(prepared) - split_index < 20:
-                raise ValueError("Not enough candles for 70/30 chronological out-of-sample test")
-            oos = run_backtest(frame, fee_rate=0.001, initial_cash=1000.0, start_index=split_index)
-            strategy_comparison = compare_strategy_parameters(frame, split_index)
-            walk_forward = walk_forward_evaluation(frame, len(prepared))
+            validation_start_index = int(len(prepared) * 0.70)
+            holdout_start_index = int(len(prepared) * 0.80)
+            if validation_start_index < 40 or holdout_start_index - validation_start_index < 10 or len(prepared) - holdout_start_index < 10:
+                raise ValueError("Not enough candles for chronological 70/10/20 train-validation-holdout evaluation")
+            holdout_open_time = prepared.iloc[holdout_start_index].get("open_time")
+            raw_holdout_start = int(frame.index[frame["open_time"] >= holdout_open_time][0]) if "open_time" in frame.columns else holdout_start_index
+            research_frame = frame.iloc[:raw_holdout_start].copy()
+            validation = run_backtest(
+                research_frame, fee_rate=0.001, slippage_rate=0.0005,
+                initial_cash=1000.0, start_index=validation_start_index,
+            )
+            strategy_comparison = compare_strategy_parameters(research_frame, validation_start_index)
+            walk_forward = walk_forward_evaluation(research_frame, len(add_indicators(research_frame).dropna(subset=["ema_fast", "ema_slow", "rsi"])))
+            untouched_holdout = evaluate_untouched_holdout(
+                frame, holdout_start_index, fee_rate=0.001, slippage_rate=0.0005
+            )
+            split_index = validation_start_index
+            oos = validation
             split_open_time = prepared.iloc[split_index].get("open_time")
             split_time_utc = datetime.fromtimestamp(int(split_open_time) / 1000, tz=timezone.utc).isoformat() if pd.notna(split_open_time) else None
             fee_sensitivity = {}
@@ -171,9 +225,11 @@ def evaluate_symbols(
                     "positive_folds": sum(x["return_pct"] > 0 for x in walk_forward),
                 },
                 "strategy_comparison": strategy_comparison,
+                "untouched_holdout": untouched_holdout,
                 "out_of_sample": {
-                    "method": "chronological 70/30 split; indicators use prior history; no training-period trades carried into test",
+                    "method": "chronological validation window from 70% to 80%; final 20% is held out and excluded from tuning and walk-forward checks",
                     "train_fraction_pct": 70,
+                    "validation_end_fraction_pct": 80,
                     "test_start_time_utc": split_time_utc,
                     "test_candles": int(len(prepared) - split_index),
                     "return_pct": oos["return_pct"],
@@ -238,6 +294,12 @@ def evaluate_multiple_timeframes(
     average_oos_return = (
         sum(slippage_returns) / len(slippage_returns) if slippage_returns else None
     )
+    holdout_returns = [
+        float(item["untouched_holdout"]["return_pct"])
+        for item in combined if item.get("untouched_holdout")
+    ]
+    holdout_positive = sum(value > 0 for value in holdout_returns)
+    holdout_average = sum(holdout_returns) / len(holdout_returns) if holdout_returns else None
     walk_forward_returns = [
         float(fold["return_pct"])
         for item in combined
@@ -259,6 +321,10 @@ def evaluate_multiple_timeframes(
         gate_reasons.append("Fewer than 60% of pair/timeframe results are positive after slippage.")
     if total_oos_trades < 100:
         gate_reasons.append("Fewer than 100 out-of-sample closed trades were observed.")
+    if holdout_average is None or holdout_average <= 0:
+        gate_reasons.append("Average untouched final-holdout return after fees and slippage is not positive.")
+    if holdout_returns and holdout_positive / len(holdout_returns) < 0.60:
+        gate_reasons.append("Fewer than 60% of untouched final-holdout pair/timeframe results are positive.")
     if walk_forward_average is None or walk_forward_average <= 0:
         gate_reasons.append("Average three-fold walk-forward return after fees and slippage is not positive.")
     if walk_forward_returns and walk_forward_positive / len(walk_forward_returns) < 0.60:
@@ -272,6 +338,9 @@ def evaluate_multiple_timeframes(
         "positive_rate_pct": round(positive_results / len(slippage_returns) * 100, 2) if slippage_returns else None,
         "average_oos_return_pct": round(average_oos_return, 4) if average_oos_return is not None else None,
         "total_oos_closed_trades": total_oos_trades,
+        "untouched_holdout_evaluations": len(holdout_returns),
+        "untouched_holdout_positive_evaluations": holdout_positive,
+        "untouched_holdout_average_return_pct": round(holdout_average, 4) if holdout_average is not None else None,
         "walk_forward_folds": len(walk_forward_returns),
         "walk_forward_positive_folds": walk_forward_positive,
         "walk_forward_average_return_pct": round(walk_forward_average, 4) if walk_forward_average is not None else None,
@@ -289,8 +358,15 @@ def evaluate_multiple_timeframes(
         "strategy": "EMA 7/25 + RSI 14; prior closed candle signal, next candle open fill",
         "results": combined,
         "errors": errors,
+        "validation_design": {
+            "training_fraction_pct": 70,
+            "validation_fraction_pct": 10,
+            "untouched_final_holdout_fraction_pct": 20,
+            "holdout_used_for_parameter_selection": False,
+            "holdout_used_for_walk_forward": False,
+        },
         "disclaimer": (
-            "Historical research only. Includes a three-fold expanding-history walk-forward diagnostic; "
+            "Historical research only. Includes a final untouched 20% chronological holdout excluded from parameter comparisons and walk-forward analysis, plus a three-fold expanding-history walk-forward diagnostic; "
         "each fold starts with fresh virtual cash and trades are not carried between folds. "
         "Each timeframe covers a different calendar span "
             "at the same candle count. Results are not directly comparable across unequal "
