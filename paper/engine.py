@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -176,10 +177,29 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
                 proceeds = gross - fee
                 state["quote_balance"] += proceeds
                 pnl = proceeds - float(position["cost_quote"])
+                entry_price = float(position["entry_price"])
+                quantity = float(position["quantity"])
+                entry_notional = entry_price * quantity
+                entry_fee = max(0.0, float(position["cost_quote"]) - entry_notional)
+                gross_pnl = (exit_price - entry_price) * quantity
+                total_fees = entry_fee + fee
+                trade_id = position.get("trade_id") or uuid.uuid4().hex
                 state["trades"].append({
-                    "symbol": symbol, "side": "PAPER_SELL", "reason": exit_reason,
-                    "price": exit_price, "quantity": position["quantity"],
-                    "fee_quote": round(fee, 8), "pnl_quote": round(pnl, 8),
+                    "trade_id": trade_id,
+                    "symbol": symbol,
+                    "side": "PAPER_SELL",
+                    "reason": exit_reason,
+                    "entry_price": entry_price,
+                    "exit_price": exit_price,
+                    "price": exit_price,
+                    "quantity": round(quantity, 12),
+                    "entry_notional_quote": round(entry_notional, 8),
+                    "gross_pnl_quote": round(gross_pnl, 8),
+                    "entry_fee_quote": round(entry_fee, 8),
+                    "exit_fee_quote": round(fee, 8),
+                    "total_fees_quote": round(total_fees, 8),
+                    "pnl_quote": round(pnl, 8),
+                    "opened_at": position.get("opened_at"),
                     "closed_at": timestamp,
                 })
                 del state["positions"][symbol]
@@ -221,7 +241,9 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
             events.append(f"{symbol}: paper entry skipped; planned risk exceeds risk budget")
             continue
         state["quote_balance"] -= allocation
+        trade_id = uuid.uuid4().hex
         state["positions"][symbol] = {
+            "trade_id": trade_id,
             "entry_price": price,
             "quantity": quantity,
             "cost_quote": allocation,
@@ -232,9 +254,17 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
             "opened_at": timestamp,
         }
         state["trades"].append({
-            "symbol": symbol, "side": "PAPER_BUY", "price": price,
-            "quantity": round(quantity, 12), "cost_quote": round(allocation, 8),
-            "fee_quote": round(fee, 8), "opened_at": timestamp,
+            "trade_id": trade_id,
+            "symbol": symbol,
+            "side": "PAPER_BUY",
+            "price": price,
+            "entry_price": price,
+            "quantity": round(quantity, 12),
+            "cost_quote": round(allocation, 8),
+            "entry_notional_quote": round(quantity * price, 8),
+            "entry_fee_quote": round(fee, 8),
+            "fee_quote": round(fee, 8),
+            "opened_at": timestamp,
         })
         events.append(f"{symbol}: simulated buy at {price:.8g} USDT; no real order sent")
 
