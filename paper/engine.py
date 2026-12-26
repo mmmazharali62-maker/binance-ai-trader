@@ -197,6 +197,7 @@ def process_scan(state: dict, results: list[dict], timestamp: str | None = None)
                     "gross_pnl_quote": round(gross_pnl, 8),
                     "entry_fee_quote": round(entry_fee, 8),
                     "exit_fee_quote": round(fee, 8),
+                    "fee_quote": round(fee, 8),  # legacy dashboard/report compatibility
                     "total_fees_quote": round(total_fees, 8),
                     "pnl_quote": round(pnl, 8),
                     "opened_at": position.get("opened_at"),
