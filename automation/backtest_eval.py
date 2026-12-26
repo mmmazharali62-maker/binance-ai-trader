@@ -68,8 +68,9 @@ def evaluate_untouched_holdout(
     This final segment is excluded from parameter comparison and walk-forward
     analysis. It is a one-time research check, not a source for tuning.
     """
-    if not isinstance(holdout_start_index, int) or holdout_start_index < 40 or holdout_start_index >= len(frame) - 10:
-        raise ValueError("holdout_start_index must leave at least 40 history and 10 holdout candles")
+    prepared_length = len(add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"]))
+    if not isinstance(holdout_start_index, int) or holdout_start_index < 40 or holdout_start_index >= prepared_length - 1:
+        raise ValueError("holdout_start_index must leave at least 40 history and one holdout candle")
     metrics = run_backtest(
         frame,
         fee_rate=fee_rate,
@@ -84,7 +85,6 @@ def evaluate_untouched_holdout(
         for trade in trades
     ):
         raise AssertionError("A holdout trade used a candle before the holdout window")
-    prepared_length = len(add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"]))
     return {
         "method": "single untouched final 20% chronological holdout; excluded from parameter comparison and walk-forward analysis",
         "history_fraction_pct": round(holdout_start_index / prepared_length * 100, 2),
@@ -115,11 +115,21 @@ def walk_forward_evaluation(
     windows = ((0.50, 2 / 3), (2 / 3, 5 / 6), (5 / 6, 1.0))
     for number, (start_fraction, end_fraction) in enumerate(windows, start=1):
         raw_end = int(len(frame) * end_fraction)
-        start_index = int(prepared_candles * start_fraction)
-        if raw_end < 40 or start_index < 1:
+        raw_start = int(len(frame) * start_fraction)
+        fold_frame = frame.iloc[:raw_end].copy()
+        prepared_fold = add_indicators(fold_frame).dropna(subset=["ema_fast", "ema_slow", "rsi"])
+        if raw_end < 40 or prepared_fold.empty:
+            continue
+        start_open_time = frame.iloc[raw_start].get("open_time") if raw_start < len(frame) else None
+        start_index = (
+            int((prepared_fold["open_time"] < start_open_time).sum())
+            if start_open_time is not None and "open_time" in prepared_fold.columns
+            else int(len(prepared_fold) * start_fraction)
+        )
+        if start_index < 1 or start_index >= len(prepared_fold):
             continue
         fold = run_backtest(
-            frame.iloc[:raw_end].copy(),
+            fold_frame,
             fee_rate=fee_rate,
             slippage_rate=slippage_rate,
             initial_cash=1000.0,
@@ -166,7 +176,7 @@ def evaluate_symbols(
             prepared = add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"])
             validation_start_index = int(len(prepared) * 0.70)
             holdout_start_index = int(len(prepared) * 0.80)
-            if validation_start_index < 40 or holdout_start_index - validation_start_index < 10 or len(prepared) - holdout_start_index < 10:
+            if validation_start_index < 40 or holdout_start_index <= validation_start_index or holdout_start_index >= len(prepared) - 1:
                 raise ValueError("Not enough candles for chronological 70/10/20 train-validation-holdout evaluation")
             holdout_open_time = prepared.iloc[holdout_start_index].get("open_time")
             raw_holdout_start = int(frame.index[frame["open_time"] >= holdout_open_time][0]) if "open_time" in frame.columns else holdout_start_index
