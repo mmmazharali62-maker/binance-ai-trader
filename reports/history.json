@@ -615,6 +615,14 @@
       "realized_pnl": 0.22413935,
       "unrealized_pnl": 1.11586925,
       "open_positions": 3
+    },
+    {
+      "timestamp": "2026-12-26T07:48:47.320465+00:00",
+      "equity": 998.97138508,
+      "quote_balance": 850.2241393627232,
+      "realized_pnl": 0.22413935,
+      "unrealized_pnl": -1.25275427,
+      "open_positions": 3
     }
   ],
   "signals": [
@@ -3382,7 +3390,23 @@
       "recorded_at": "2026-12-26T01:41:11.443816+00:00",
       "signal": "WATCH BUY",
       "price": 49914.87,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 307.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 127.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      }
     },
     {
       "symbol": "ETHUSDT",
@@ -3390,7 +3414,23 @@
       "recorded_at": "2026-12-26T01:41:11.443816+00:00",
       "signal": "WATCH BUY",
       "price": 1588.51,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 307.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 127.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      }
     },
     {
       "symbol": "BNBUSDT",
@@ -3398,7 +3438,23 @@
       "recorded_at": "2026-12-26T01:41:11.443816+00:00",
       "signal": "WATCH BUY",
       "price": 467.6,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 307.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 127.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      }
     },
     {
       "symbol": "SOLUSDT",
@@ -3406,7 +3462,23 @@
       "recorded_at": "2026-12-26T01:41:11.443816+00:00",
       "signal": "WATCH BUY",
       "price": 61.23,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 307.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 127.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      }
     },
     {
       "symbol": "XRPUSDT",
@@ -3414,7 +3486,63 @@
       "recorded_at": "2026-12-26T01:41:11.443816+00:00",
       "signal": "WATCH BUY",
       "price": 0.8173,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 307.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-26T07:48:47.320465+00:00",
+        "elapsed_minutes": 367.6,
+        "evaluation_lag_minutes": 127.6,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "candle_time": "1798264800000.0",
+      "recorded_at": "2026-12-26T07:48:47.320465+00:00",
+      "signal": "WAIT",
+      "price": 48976.05,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "ETHUSDT",
+      "candle_time": "1798264800000.0",
+      "recorded_at": "2026-12-26T07:48:47.320465+00:00",
+      "signal": "WAIT",
+      "price": 1559.35,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "BNBUSDT",
+      "candle_time": "1798264800000.0",
+      "recorded_at": "2026-12-26T07:48:47.320465+00:00",
+      "signal": "WAIT",
+      "price": 463.0,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "SOLUSDT",
+      "candle_time": "1798264800000.0",
+      "recorded_at": "2026-12-26T07:48:47.320465+00:00",
+      "signal": "WAIT",
+      "price": 59.84,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "XRPUSDT",
+      "candle_time": "1798264800000.0",
+      "recorded_at": "2026-12-26T07:48:47.320465+00:00",
+      "signal": "WAIT",
+      "price": 0.8026,
+      "alignment_score": 35
     }
   ],
   "signal_evaluation_version": 3
