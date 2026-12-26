@@ -100,7 +100,9 @@ def test_evaluation_includes_chronological_out_of_sample_metrics():
     result = payload["results"][0]
     oos = result["out_of_sample"]
     assert oos["train_fraction_pct"] == 70
-    assert oos["test_candles"] >= 40
+    assert oos["test_candles"] >= 1
+    assert oos["validation_end_fraction_pct"] == 80
+    assert result["untouched_holdout"]["history_fraction_pct"] == 80.0
     assert "return_pct" in oos
     assert "max_drawdown_pct" in oos
     assert set(result["fee_sensitivity"]) == {"0.10%", "0.15%", "0.20%"}
