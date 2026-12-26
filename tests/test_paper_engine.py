@@ -83,6 +83,7 @@ def test_persistent_engine_uses_stop_first_if_both_levels_hit():
 
     state = load_state(Path("nonexistent-paper-test-state.json"))
     opened = process_scan(state, [scan_item()], "2026-12-17T12:00:00+00:00")
+    opened_quantity = opened["state"]["positions"]["BTCUSDT"]["quantity"]
     closed = process_scan(
         opened["state"],
         [scan_item(signal="WAIT", candle="c2", price=100.0, high=111.0, low=94.0)],
@@ -97,7 +98,7 @@ def test_persistent_engine_uses_stop_first_if_both_levels_hit():
     assert closed_trade["closed_at"] == "2026-12-17T13:00:00+00:00"
     assert closed_trade["entry_price"] == pytest.approx(100.0)
     assert closed_trade["exit_price"] == pytest.approx(95.0)
-    assert closed_trade["quantity"] == pytest.approx(opened["state"]["positions"]["BTCUSDT"]["quantity"])
+    assert closed_trade["quantity"] == pytest.approx(opened_quantity)
     assert closed_trade["gross_pnl_quote"] == pytest.approx(
         (closed_trade["exit_price"] - closed_trade["entry_price"]) * closed_trade["quantity"]
     )
