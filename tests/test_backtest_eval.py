@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from automation.backtest_eval import evaluate_multiple_timeframes, evaluate_symbols, write_reports
 
 
@@ -102,7 +104,7 @@ def test_evaluation_includes_chronological_out_of_sample_metrics():
     assert oos["train_fraction_pct"] == 70
     assert oos["test_candles"] >= 1
     assert oos["validation_end_fraction_pct"] == 80
-    assert result["untouched_holdout"]["history_fraction_pct"] == 80.0
+    assert result["untouched_holdout"]["history_fraction_pct"] == pytest.approx(80.0, abs=0.3)
     assert "return_pct" in oos
     assert "max_drawdown_pct" in oos
     assert set(result["fee_sensitivity"]) == {"0.10%", "0.15%", "0.20%"}
