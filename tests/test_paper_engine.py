@@ -89,8 +89,24 @@ def test_persistent_engine_uses_stop_first_if_both_levels_hit():
         "2026-12-17T13:00:00+00:00",
     )
     assert closed["state"]["positions"] == {}
-    assert closed["state"]["trades"][-1]["reason"] == "STOP_LOSS"
-    assert closed["state"]["trades"][-1]["side"] == "PAPER_SELL"
+    closed_trade = closed["state"]["trades"][-1]
+    assert closed_trade["reason"] == "STOP_LOSS"
+    assert closed_trade["side"] == "PAPER_SELL"
+    assert closed_trade["trade_id"] == opened["state"]["trades"][0]["trade_id"]
+    assert closed_trade["opened_at"] == "2026-12-17T12:00:00+00:00"
+    assert closed_trade["closed_at"] == "2026-12-17T13:00:00+00:00"
+    assert closed_trade["entry_price"] == pytest.approx(100.0)
+    assert closed_trade["exit_price"] == pytest.approx(95.0)
+    assert closed_trade["quantity"] == pytest.approx(opened["state"]["positions"]["BTCUSDT"]["quantity"])
+    assert closed_trade["gross_pnl_quote"] == pytest.approx(
+        (closed_trade["exit_price"] - closed_trade["entry_price"]) * closed_trade["quantity"]
+    )
+    assert closed_trade["total_fees_quote"] == pytest.approx(
+        closed_trade["entry_fee_quote"] + closed_trade["exit_fee_quote"]
+    )
+    assert closed_trade["pnl_quote"] == pytest.approx(
+        closed_trade["gross_pnl_quote"] - closed_trade["total_fees_quote"]
+    )
 
 
 def test_persistent_engine_never_buys_wait_signal():
