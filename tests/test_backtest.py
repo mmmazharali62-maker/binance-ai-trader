@@ -2,6 +2,7 @@ import pandas as pd
 import pytest
 from backtest.engine import run_backtest
 from automation.backtest_eval import compare_strategy_parameters, evaluate_untouched_holdout
+from strategy.indicators import add_indicators
 
 def test_backtest_rejects_short_history():
     df = pd.DataFrame({"close": range(1, 10), "volume": [100] * 9})
@@ -168,7 +169,8 @@ def test_strategy_parameter_comparison_uses_same_costs_and_oos_window():
 def test_untouched_holdout_only_trades_after_final_split_and_reports_costs():
     close = [100 + i * 0.2 + (i % 9) * 0.15 for i in range(240)]
     frame = pd.DataFrame({"open": close, "close": close, "volume": [100] * len(close)})
-    split = 192
+    prepared_length = len(add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"]))
+    split = int(prepared_length * 0.80)
     result = evaluate_untouched_holdout(frame, holdout_start_index=split)
     assert result["history_fraction_pct"] == 80.0
     assert result["test_candles"] > 0
