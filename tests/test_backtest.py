@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 from backtest.engine import run_backtest
-from automation.backtest_eval import compare_strategy_parameters
+from automation.backtest_eval import compare_strategy_parameters, evaluate_untouched_holdout
 
 def test_backtest_rejects_short_history():
     df = pd.DataFrame({"close": range(1, 10), "volume": [100] * 9})
@@ -162,3 +162,23 @@ def test_strategy_parameter_comparison_uses_same_costs_and_oos_window():
     assert all(item["fee_rate_per_side"] == 0.001 for item in results)
     assert all(item["slippage_rate_per_side"] == 0.0005 for item in results)
     assert all("oos_return_pct" in item and "oos_max_drawdown_pct" in item for item in results)
+
+
+
+def test_untouched_holdout_only_trades_after_final_split_and_reports_costs():
+    close = [100 + i * 0.2 + (i % 9) * 0.15 for i in range(240)]
+    frame = pd.DataFrame({"open": close, "close": close, "volume": [100] * len(close)})
+    split = 192
+    result = evaluate_untouched_holdout(frame, holdout_start_index=split)
+    assert result["history_fraction_pct"] == 80.0
+    assert result["test_candles"] > 0
+    assert result["fee_rate_per_side"] == 0.001
+    assert result["slippage_rate_per_side"] == 0.0005
+    assert "untouched final 20%" in result["method"]
+
+
+def test_untouched_holdout_rejects_invalid_split():
+    close = [100 + i * 0.2 for i in range(120)]
+    frame = pd.DataFrame({"open": close, "close": close, "volume": [100] * len(close)})
+    with pytest.raises(ValueError):
+        evaluate_untouched_holdout(frame, holdout_start_index=10)
