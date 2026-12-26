@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -102,9 +103,46 @@ def mark_to_market(state: dict, prices: dict[str, float]) -> float:
     return round(equity, 8)
 
 
+def _validate_scan_results(results: list[dict], timestamp: str) -> None:
+    """Reject malformed market data before any portfolio state is mutated."""
+    if not isinstance(results, list):
+        raise ValueError("scan results must be a list")
+    try:
+        datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+    except (TypeError, ValueError) as exc:
+        raise ValueError("scan timestamp must be a valid ISO-8601 timestamp") from exc
+
+    seen_symbols = set()
+    for index, item in enumerate(results):
+        if not isinstance(item, dict):
+            raise ValueError(f"scan result {index} must be an object")
+        symbol = item.get("symbol")
+        if not isinstance(symbol, str) or not symbol.strip():
+            raise ValueError(f"scan result {index} has an invalid symbol")
+        if symbol in seen_symbols:
+            raise ValueError(f"duplicate symbol in scan results: {symbol}")
+        seen_symbols.add(symbol)
+
+        values = {}
+        for field in ("price", "high", "low"):
+            try:
+                value = float(item[field])
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"{symbol}: {field} must be a finite positive number") from exc
+            if not math.isfinite(value) or value <= 0:
+                raise ValueError(f"{symbol}: {field} must be a finite positive number")
+            values[field] = value
+
+        if values["high"] < values["low"]:
+            raise ValueError(f"{symbol}: candle high is below candle low")
+        if not values["low"] <= values["price"] <= values["high"]:
+            raise ValueError(f"{symbol}: price must lie within candle low/high")
+
+
 def process_scan(state: dict, results: list[dict], timestamp: str | None = None) -> dict:
-    """Process each hourly candle once; conservative stop-first if SL and TP both touched."""
+    """Process each hourly candle once; reject invalid scans before changing state."""
     timestamp = timestamp or datetime.now(timezone.utc).isoformat()
+    _validate_scan_results(results, timestamp)
     events = []
     # Establish a new UTC day's opening equity using current marks, not the
     # previous scan's potentially stale mark-to-market value.
