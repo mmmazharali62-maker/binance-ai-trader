@@ -80,7 +80,7 @@ async function pollBinanceRestPrices(){
  if(Date.now()-streamLast>10000)setStreamStatus("Binance live feed unavailable · REST fallback failed: "+lastError,false);
 }
 pollBinanceRestPrices();setInterval(pollBinanceRestPrices,5000);
-function openScanWorkflow(){window.open("https://github.com/mmmazharali62-maker/binance-ai-trader/actions/workflows/market-scan.yml","_blank","noopener");}
+function openScanWorkflow(){window.open("https://github.com/mmmazharali62-maker/binance-ai-trader/actions","_blank","noopener");}
 // Optional cloud API. Configure window.TRADER_API_BASE_URL in api-config.js after deployment.
 const traderApiBase=(window.TRADER_API_BASE_URL||"").trim().replace(/\/$/,"");
 async function pollBackendLive(){
