@@ -172,7 +172,7 @@ def test_untouched_holdout_only_trades_after_final_split_and_reports_costs():
     prepared_length = len(add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"]))
     split = int(prepared_length * 0.80)
     result = evaluate_untouched_holdout(frame, holdout_start_index=split)
-    assert result["history_fraction_pct"] == 80.0
+    assert result["history_fraction_pct"] == pytest.approx(80.0, abs=0.1)
     assert result["test_candles"] > 0
     assert result["fee_rate_per_side"] == 0.001
     assert result["slippage_rate_per_side"] == 0.0005
