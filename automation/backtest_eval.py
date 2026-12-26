@@ -84,9 +84,10 @@ def evaluate_untouched_holdout(
         for trade in trades
     ):
         raise AssertionError("A holdout trade used a candle before the holdout window")
+    prepared_length = len(add_indicators(frame).dropna(subset=["ema_fast", "ema_slow", "rsi"]))
     return {
         "method": "single untouched final 20% chronological holdout; excluded from parameter comparison and walk-forward analysis",
-        "history_fraction_pct": round(holdout_start_index / len(frame) * 100, 2),
+        "history_fraction_pct": round(holdout_start_index / prepared_length * 100, 2),
         "test_candles": len(metrics["equity_curve"]),
         "return_pct": metrics["return_pct"],
         "max_drawdown_pct": metrics["max_drawdown_pct"],
