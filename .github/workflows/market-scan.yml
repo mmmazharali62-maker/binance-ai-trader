@@ -1,5 +1,7 @@
 name: Frequent Binance market scan
 
+# Refresh trigger: a workflow-file push starts an immediate scan as well as the 5-minute schedule.
+
 on:
   workflow_dispatch:
   push:
