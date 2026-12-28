@@ -719,6 +719,14 @@
       "realized_pnl": 0.22413935,
       "unrealized_pnl": 0.72303904,
       "open_positions": 3
+    },
+    {
+      "timestamp": "2026-12-28T02:27:35.378606+00:00",
+      "equity": 998.8653752,
+      "quote_balance": 899.4018464730306,
+      "realized_pnl": -0.59815354,
+      "unrealized_pnl": -0.53647126,
+      "open_positions": 2
     }
   ],
   "signals": [
@@ -4198,6 +4206,14 @@
         "evaluation_lag_minutes": 158.33,
         "max_allowed_lag_minutes": 15.0,
         "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-28T02:27:35.378606+00:00",
+        "elapsed_minutes": 433.72,
+        "evaluation_lag_minutes": 193.72,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
       }
     },
     {
@@ -4212,6 +4228,14 @@
         "mark_observed_at": "2026-12-27T22:52:12.259017+00:00",
         "elapsed_minutes": 218.33,
         "evaluation_lag_minutes": 158.33,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-28T02:27:35.378606+00:00",
+        "elapsed_minutes": 433.72,
+        "evaluation_lag_minutes": 193.72,
         "max_allowed_lag_minutes": 15.0,
         "method": "target horizon missed; late price excluded from performance statistics"
       }
@@ -4230,6 +4254,14 @@
         "evaluation_lag_minutes": 158.33,
         "max_allowed_lag_minutes": 15.0,
         "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-28T02:27:35.378606+00:00",
+        "elapsed_minutes": 433.72,
+        "evaluation_lag_minutes": 193.72,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
       }
     },
     {
@@ -4244,6 +4276,14 @@
         "mark_observed_at": "2026-12-27T22:52:12.259017+00:00",
         "elapsed_minutes": 218.33,
         "evaluation_lag_minutes": 158.33,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2026-12-28T02:27:35.378606+00:00",
+        "elapsed_minutes": 433.72,
+        "evaluation_lag_minutes": 193.72,
         "max_allowed_lag_minutes": 15.0,
         "method": "target horizon missed; late price excluded from performance statistics"
       }
@@ -4294,6 +4334,46 @@
       "recorded_at": "2026-12-27T22:52:12.259017+00:00",
       "signal": "WAIT",
       "price": 0.7985,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "BTCUSDT",
+      "candle_time": "1798419600000.0",
+      "recorded_at": "2026-12-28T02:27:35.378606+00:00",
+      "signal": "WAIT",
+      "price": 48812.09,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "ETHUSDT",
+      "candle_time": "1798419600000.0",
+      "recorded_at": "2026-12-28T02:27:35.378606+00:00",
+      "signal": "WAIT",
+      "price": 1565.34,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "BNBUSDT",
+      "candle_time": "1798419600000.0",
+      "recorded_at": "2026-12-28T02:27:35.378606+00:00",
+      "signal": "WAIT",
+      "price": 462.0,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "SOLUSDT",
+      "candle_time": "1798419600000.0",
+      "recorded_at": "2026-12-28T02:27:35.378606+00:00",
+      "signal": "WAIT",
+      "price": 59.42,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "XRPUSDT",
+      "candle_time": "1798419600000.0",
+      "recorded_at": "2026-12-28T02:27:35.378606+00:00",
+      "signal": "WAIT",
+      "price": 0.7841,
       "alignment_score": 35
     }
   ],

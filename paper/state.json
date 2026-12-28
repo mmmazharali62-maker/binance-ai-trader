@@ -3,18 +3,8 @@
   "mode": "PAPER ONLY",
   "real_orders_enabled": false,
   "initial_quote_balance": 1000.0,
-  "quote_balance": 850.2241393627232,
+  "quote_balance": 899.4018464730306,
   "positions": {
-    "BTCUSDT": {
-      "entry_price": 49554.56,
-      "quantity": 0.0010079798912552146,
-      "cost_quote": 50.0,
-      "stop_price": 48837.21835269,
-      "target_price": 50989.24329462,
-      "risk_budget_quote": 5.0011207,
-      "planned_stop_risk_quote": 0.77306596,
-      "opened_at": "2026-12-25T02:34:03.271519+00:00"
-    },
     "ETHUSDT": {
       "entry_price": 1569.6,
       "quantity": 0.03182339449541285,
@@ -443,26 +433,45 @@
       "cost_quote": 50.0,
       "fee_quote": 0.05,
       "opened_at": "2026-12-25T02:34:03.271519+00:00"
+    },
+    {
+      "trade_id": "bfa004867d2045499e16417cca9f899c",
+      "symbol": "BTCUSDT",
+      "side": "PAPER_SELL",
+      "reason": "STOP_LOSS",
+      "entry_price": 49554.56,
+      "exit_price": 48837.21835269,
+      "price": 48837.21835269,
+      "quantity": 0.001007979891,
+      "entry_notional_quote": 49.95,
+      "gross_pnl_quote": -0.72306596,
+      "entry_fee_quote": 0.05,
+      "exit_fee_quote": 0.04922693,
+      "fee_quote": 0.04922693,
+      "total_fees_quote": 0.09922693,
+      "pnl_quote": -0.82229289,
+      "opened_at": "2026-12-25T02:34:03.271519+00:00",
+      "closed_at": "2026-12-28T02:27:35.378606+00:00"
     }
   ],
   "last_processed": {
-    "BTCUSDT": "1798405200000.0",
-    "ETHUSDT": "1798405200000.0",
-    "BNBUSDT": "1798405200000.0",
-    "SOLUSDT": "1798405200000.0",
-    "XRPUSDT": "1798405200000.0"
+    "BTCUSDT": "1798419600000.0",
+    "ETHUSDT": "1798419600000.0",
+    "BNBUSDT": "1798419600000.0",
+    "SOLUSDT": "1798419600000.0",
+    "XRPUSDT": "1798419600000.0"
   },
-  "updated_at": "2026-12-27T22:52:12.259017+00:00",
-  "equity": 1000.94717839,
-  "unrealized_pnl": 0.72303904,
-  "realized_pnl": 0.22413935,
-  "risk_day_utc": "2026-12-27",
-  "risk_day_start_equity": 1000.16325731,
+  "updated_at": "2026-12-28T02:27:35.378606+00:00",
+  "equity": 998.8653752,
+  "unrealized_pnl": -0.53647126,
+  "realized_pnl": -0.59815354,
+  "risk_day_utc": "2026-12-28",
+  "risk_day_start_equity": 998.88927326,
   "risk_status": {
-    "utc_day": "2026-12-27",
-    "daily_realized_pnl": 0,
-    "daily_loss_limit_quote": 20.00326515,
-    "consecutive_losses": 0,
+    "utc_day": "2026-12-28",
+    "daily_realized_pnl": -0.82229289,
+    "daily_loss_limit_quote": 19.97778547,
+    "consecutive_losses": 1,
     "entries_paused": false,
     "pause_reasons": []
   }
