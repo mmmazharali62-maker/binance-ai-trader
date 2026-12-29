@@ -1,6 +1,6 @@
 # Binance Spot Market Scan
 
-- Generated (UTC): 2026-12-28T20:44:03.004633+00:00
+- Generated (UTC): 2026-12-29T03:14:17.658486+00:00
 - Mode: **PAPER / READ-ONLY**
 - Real orders: **DISABLED**
 - Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.
@@ -8,11 +8,11 @@
 
 | Pair | Price (USDT) | RSI 1h | 15m | 4h | Alignment | Result |
 |---|---:|---:|---|---|---:|---|
-| BTCUSDT | 48593.23 | 45.88 | UP | DOWN | 25/100 | WAIT |
-| ETHUSDT | 1549.99 | 46.67 | UP | DOWN | 25/100 | WAIT |
-| BNBUSDT | 459 | 45.19 | UP | DOWN | 25/100 | WAIT |
-| SOLUSDT | 59.22 | 47.96 | UP | DOWN | 25/100 | WAIT |
-| XRPUSDT | 0.7629 | 27.10 | UP | DOWN | 25/100 | WAIT |
+| BTCUSDT | 48890.06 | 53.17 | UP | DOWN | 65/100 | WAIT |
+| ETHUSDT | 1574.09 | 60.57 | UP | DOWN | 65/100 | WAIT |
+| BNBUSDT | 462.2 | 55.22 | UP | DOWN | 65/100 | WAIT |
+| SOLUSDT | 60.03 | 60.24 | UP | DOWN | 65/100 | WAIT |
+| XRPUSDT | 0.7679 | 42.00 | UP | DOWN | 25/100 | WAIT |
 
 ## Paper portfolio (virtual funds only)
 
@@ -24,18 +24,14 @@
 
 ## Explainable decision notes
 
-- **BTCUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
+- **BTCUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 65/100 (PARTIAL ALIGNMENT).
   - Risk flag: 4h trend is not upward.
-  - Risk flag: 1h RSI is below the preferred momentum band.
-- **ETHUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
+- **ETHUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 65/100 (PARTIAL ALIGNMENT).
   - Risk flag: 4h trend is not upward.
-  - Risk flag: 1h RSI is below the preferred momentum band.
-- **BNBUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
+- **BNBUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 65/100 (PARTIAL ALIGNMENT).
   - Risk flag: 4h trend is not upward.
-  - Risk flag: 1h RSI is below the preferred momentum band.
-- **SOLUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
+- **SOLUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 65/100 (PARTIAL ALIGNMENT).
   - Risk flag: 4h trend is not upward.
-  - Risk flag: 1h RSI is below the preferred momentum band.
 - **XRPUSDT** — The higher-timeframe trend is down; the setup is not suitable for a Spot buy watchlist. Score 25/100 (WEAK ALIGNMENT).
   - Risk flag: 4h trend is not upward.
   - Risk flag: 1h RSI is below the preferred momentum band.
@@ -50,8 +46,8 @@
 
 ## Illustrative risk plans (not orders)
 
-- **BTCUSDT**: entry ref 48593.23, stop ref 48047.52723474, target ref 49684.63553051; support 48548.27, resistance 48604.3.
-- **ETHUSDT**: entry ref 1549.99, stop ref 1531.22353822, target ref 1587.52292355; support 1542.18, resistance 1551.17.
-- **BNBUSDT**: entry ref 459.0, stop ref 454.78585193, target ref 467.42829614; support 458.3, resistance 459.1.
-- **SOLUSDT**: entry ref 59.22, stop ref 58.50802124, target ref 60.64395752; support 59.07, resistance 59.23.
-- **XRPUSDT**: entry ref 0.7629, stop ref 0.75411604, target ref 0.78046791; support 0.7624, resistance 0.7635.
+- **BTCUSDT**: entry ref 48890.06, stop ref 48334.30621022, target ref 50001.56757957; support 48836.87, resistance 48916.79.
+- **ETHUSDT**: entry ref 1574.09, stop ref 1553.92933815, target ref 1614.4113237; support 1571.79, resistance 1579.16.
+- **BNBUSDT**: entry ref 462.2, stop ref 457.88014019, target ref 470.83971963; support 461.6, resistance 462.7.
+- **SOLUSDT**: entry ref 60.03, stop ref 59.252409, target ref 61.58518201; support 59.88, resistance 60.07.
+- **XRPUSDT**: entry ref 0.7679, stop ref 0.75887212, target ref 0.78595577; support 0.7674, resistance 0.768.
