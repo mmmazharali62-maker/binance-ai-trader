@@ -855,6 +855,14 @@
       "realized_pnl": -2.10153593,
       "unrealized_pnl": 1e-08,
       "open_positions": 0
+    },
+    {
+      "timestamp": "2027-01-01T21:43:15.809784+00:00",
+      "equity": 997.89846408,
+      "quote_balance": 997.8984640785487,
+      "realized_pnl": -2.10153593,
+      "unrealized_pnl": 1e-08,
+      "open_positions": 0
     }
   ],
   "signals": [
@@ -5173,7 +5181,23 @@
       "recorded_at": "2027-01-01T15:18:18.159018+00:00",
       "signal": "WATCH BUY",
       "price": 1607.39,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2027-01-01T21:43:15.809784+00:00",
+        "elapsed_minutes": 384.96,
+        "evaluation_lag_minutes": 324.96,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2027-01-01T21:43:15.809784+00:00",
+        "elapsed_minutes": 384.96,
+        "evaluation_lag_minutes": 144.96,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      }
     },
     {
       "symbol": "BNBUSDT",
@@ -5189,7 +5213,23 @@
       "recorded_at": "2027-01-01T15:18:18.159018+00:00",
       "signal": "WATCH BUY",
       "price": 60.44,
-      "alignment_score": 100
+      "alignment_score": 100,
+      "evaluation_1h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2027-01-01T21:43:15.809784+00:00",
+        "elapsed_minutes": 384.96,
+        "evaluation_lag_minutes": 324.96,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      },
+      "evaluation_4h": {
+        "status": "MISSED_WINDOW",
+        "mark_observed_at": "2027-01-01T21:43:15.809784+00:00",
+        "elapsed_minutes": 384.96,
+        "evaluation_lag_minutes": 144.96,
+        "max_allowed_lag_minutes": 15.0,
+        "method": "target horizon missed; late price excluded from performance statistics"
+      }
     },
     {
       "symbol": "XRPUSDT",
@@ -5197,6 +5237,46 @@
       "recorded_at": "2027-01-01T15:18:18.159018+00:00",
       "signal": "WAIT",
       "price": 0.7439,
+      "alignment_score": 0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "candle_time": "1798833600000.0",
+      "recorded_at": "2027-01-01T21:43:15.809784+00:00",
+      "signal": "WAIT",
+      "price": 48862.52,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "ETHUSDT",
+      "candle_time": "1798833600000.0",
+      "recorded_at": "2027-01-01T21:43:15.809784+00:00",
+      "signal": "WAIT",
+      "price": 1605.54,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "BNBUSDT",
+      "candle_time": "1798833600000.0",
+      "recorded_at": "2027-01-01T21:43:15.809784+00:00",
+      "signal": "WAIT",
+      "price": 462.7,
+      "alignment_score": 35
+    },
+    {
+      "symbol": "SOLUSDT",
+      "candle_time": "1798833600000.0",
+      "recorded_at": "2027-01-01T21:43:15.809784+00:00",
+      "signal": "WAIT",
+      "price": 60.5,
+      "alignment_score": 75
+    },
+    {
+      "symbol": "XRPUSDT",
+      "candle_time": "1798833600000.0",
+      "recorded_at": "2027-01-01T21:43:15.809784+00:00",
+      "signal": "WAIT",
+      "price": 0.7477,
       "alignment_score": 0
     }
   ],
