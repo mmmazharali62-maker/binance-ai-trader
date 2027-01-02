@@ -472,20 +472,20 @@
     }
   ],
   "last_processed": {
-    "BTCUSDT": "1798833600000.0",
-    "ETHUSDT": "1798833600000.0",
-    "BNBUSDT": "1798833600000.0",
-    "SOLUSDT": "1798833600000.0",
-    "XRPUSDT": "1798833600000.0"
+    "BTCUSDT": "1798851600000.0",
+    "ETHUSDT": "1798851600000.0",
+    "BNBUSDT": "1798851600000.0",
+    "SOLUSDT": "1798851600000.0",
+    "XRPUSDT": "1798851600000.0"
   },
-  "updated_at": "2027-01-01T21:43:15.809784+00:00",
+  "updated_at": "2027-01-02T02:13:12.470273+00:00",
   "equity": 997.89846408,
   "unrealized_pnl": 1e-08,
   "realized_pnl": -2.10153593,
-  "risk_day_utc": "2027-01-01",
+  "risk_day_utc": "2027-01-02",
   "risk_day_start_equity": 997.89846408,
   "risk_status": {
-    "utc_day": "2027-01-01",
+    "utc_day": "2027-01-02",
     "daily_realized_pnl": 0,
     "daily_loss_limit_quote": 19.95796928,
     "consecutive_losses": 3,
