@@ -1,6 +1,6 @@
 # Binance Spot Market Scan
 
-- Generated (UTC): 2027-01-02T09:05:14.845322+00:00
+- Generated (UTC): 2027-01-02T16:09:52.452005+00:00
 - Mode: **PAPER / READ-ONLY**
 - Real orders: **DISABLED**
 - Analysis: EMA 7/25 + RSI 14; 15m/1h/4h trend check; ATR risk references.
@@ -8,11 +8,11 @@
 
 | Pair | Price (USDT) | RSI 1h | 15m | 4h | Alignment | Result |
 |---|---:|---:|---|---|---:|---|
-| BTCUSDT | 46950.5 | 29.60 | DOWN | DOWN | 0/100 | WAIT |
-| ETHUSDT | 1523.83 | 26.62 | DOWN | DOWN | 0/100 | WAIT |
-| BNBUSDT | 446.5 | 31.13 | DOWN | DOWN | 0/100 | WAIT |
-| SOLUSDT | 57.5 | 32.72 | DOWN | DOWN | 0/100 | WAIT |
-| XRPUSDT | 0.7172 | 29.66 | DOWN | DOWN | 0/100 | WAIT |
+| BTCUSDT | 46929.09 | 35.87 | DOWN | DOWN | 0/100 | WAIT |
+| ETHUSDT | 1496.9 | 23.25 | DOWN | DOWN | 0/100 | WAIT |
+| BNBUSDT | 446.4 | 37.03 | DOWN | DOWN | 0/100 | WAIT |
+| SOLUSDT | 57.14 | 32.25 | DOWN | DOWN | 0/100 | WAIT |
+| XRPUSDT | 0.7142 | 29.77 | DOWN | DOWN | 0/100 | WAIT |
 
 ## Paper portfolio (virtual funds only)
 
@@ -55,8 +55,8 @@
 
 ## Illustrative risk plans (not orders)
 
-- **BTCUSDT**: entry ref 46950.5, stop ref 46350.6729047, target ref 48150.15419059; support 46827.94, resistance 47021.38.
-- **ETHUSDT**: entry ref 1523.83, stop ref 1501.96253216, target ref 1567.56493569; support 1522.68, resistance 1527.22.
-- **BNBUSDT**: entry ref 446.5, stop ref 441.66391439, target ref 456.17217122; support 445.7, resistance 447.1.
-- **SOLUSDT**: entry ref 57.5, stop ref 56.60748849, target ref 59.28502303; support 57.35, resistance 57.6.
-- **XRPUSDT**: entry ref 0.7172, stop ref 0.70860583, target ref 0.73438835; support 0.7171, resistance 0.7174.
+- **BTCUSDT**: entry ref 46929.09, stop ref 46299.73132404, target ref 48187.80735193; support 46916.16, resistance 46946.16.
+- **ETHUSDT**: entry ref 1496.9, stop ref 1472.28098088, target ref 1546.13803824; support 1490.89, resistance 1508.01.
+- **BNBUSDT**: entry ref 446.4, stop ref 441.24947932, target ref 456.70104135; support 446.2, resistance 447.1.
+- **SOLUSDT**: entry ref 57.14, stop ref 56.27853896, target ref 58.86292208; support 56.78, resistance 57.37.
+- **XRPUSDT**: entry ref 0.7142, stop ref 0.70533812, target ref 0.73192376; support 0.714, resistance 0.7173.
